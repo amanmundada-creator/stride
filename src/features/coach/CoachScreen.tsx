@@ -9,6 +9,7 @@ import { Card } from '../../ui/Card'
 import { TopBar } from '../../ui/TopBar'
 import { IconCheck } from '../../ui/icons'
 import { getCoach } from './coach'
+import { PremiumGate, usePremium } from '../pricing/PremiumGate'
 import { decide, refreshWeekly } from './suggestionsRepo'
 
 const ORDER: StoredSuggestion['kind'][] = ['lighter_week', 'ease', 'raise', 'avoid_day', 'move_reminder', 'add_step']
@@ -62,6 +63,15 @@ function SuggestionCard({ s }: { s: StoredSuggestion }) {
 }
 
 export function CoachScreen() {
+  return (
+    <div className="pb-10">
+      <TopBar title="This week’s check-in" />
+      <PremiumGate feature="weekly_checkin"><CoachBody /></PremiumGate>
+    </div>
+  )
+}
+
+function CoachBody() {
   const today = todayKey()
   const wk = weekKey(today)
   const profile = useProfile()
@@ -71,8 +81,7 @@ export function CoachScreen() {
   const monday = addDays(today, -((fromKey(today).getDay() + 6) % 7))
 
   return (
-    <div className="pb-10">
-      <TopBar title="This week’s check-in" />
+    <div>
       <p className="text-muted">Week of {formatShort(monday)}. Ideas based on the last 7 days. Approve what fits; skip what doesn&rsquo;t.</p>
       <p className="mt-2 text-xs text-muted">
         {getCoach().label}. Sees your goals and which steps you completed{profile?.aiMayReadMood ? ', plus mood scores' : ''}. Never your journal.{' '}
@@ -97,6 +106,11 @@ export function CoachScreen() {
 
 /** Small card on Today when there are undecided suggestions this week. */
 export function CoachTeaser() {
+  const premium = usePremium()
+  return premium ? <CoachTeaserInner /> : null
+}
+
+function CoachTeaserInner() {
   const today = todayKey()
   useEffect(() => { void refreshWeekly(today) }, [today])
   const pending = useLiveQuery(() => db.suggestions.where('weekKey').equals(weekKey(today)).filter((s) => s.status === 'pending').count(), [today])

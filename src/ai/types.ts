@@ -49,6 +49,11 @@ export interface DailySuggestion {
   why: string
 }
 
+export interface DayDraft {
+  date: DateKey
+  items: DailySuggestion[]
+}
+
 export interface GoalPlan {
   goalId: string
   headline: string
@@ -68,4 +73,6 @@ export interface AiCoach {
   plan(input: CoachInput, goalId: string, today: DateKey): Promise<GoalPlan>
   weekly(input: CoachInput, today: DateKey): Promise<Suggestion[]>
   daily(input: CoachInput, forDate: DateKey): Promise<DailySuggestion[]>
+  /** Three steps for each day of the week starting `weekStart` (a Monday). */
+  weekDraft(input: CoachInput, weekStart: DateKey): Promise<DayDraft[]>
 }

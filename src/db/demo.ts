@@ -1,12 +1,13 @@
 // Demo mode: 60 days of realistic, deterministic data so every screen has something to show.
-import { db, type Profile } from './schema'
-import { addDays, fromKey, todayKey } from '../shared/dates'
+import { db, type FocusSession, type HabitLog, type Profile, type RoutineRun, type WeeklyReviewRecord } from './schema'
+import { addDays, fromKey, todayKey, weekKey } from '../shared/dates'
 import type { DailyGoal, GoalAnswers, GoalCategory, MoodEntry, MoodLevel, YearlyGoal } from '../shared/types'
 import { createCryptoMeta, encryptText } from '../journal/crypto'
 import { keyStore } from '../journal/keyStore'
 import type { JournalContent, JournalRecord } from '../journal/types'
 import { generateMilestones, weeklyStepsFor } from '../features/goals/milestones'
 import { defaultReminders } from '../features/reminders/reminders'
+import { DEFAULT_ROUTINES } from '../features/routines/routines'
 
 export const DEMO_PASSPHRASE = 'demo-stride'
 export const DEMO_DAYS = 60
@@ -93,6 +94,9 @@ export async function seedDemo(iterations?: number) {
   const profile: Profile = {
     id: 'me', name: 'Aarav', age: 17, createdAt: fromKey(start).getTime(), onboarded: true, demo: true,
     aiMayReadMood: false, lockAfterMinutes: 5, reminders: defaultReminders(), cryptoMeta: meta,
+    subscription: { plan: 'yearly', method: 'upi_autopay', startedAt: fromKey(start).getTime(), renewsAt: fromKey(start).getTime() + 365 * 86_400_000, autopay: true },
+    inviteCode: 'STR-AR7K',
+    partner: { name: 'Riya', code: 'STR-RY4M', connectedAt: fromKey(addDays(start, 10)).getTime() },
   }
 
   const goals: YearlyGoal[] = GOALS.map((g) => ({
@@ -158,6 +162,52 @@ export async function seedDemo(iterations?: number) {
     journal.push({ id: `demo-j-${i}`, date, createdAt: t, updatedAt: t, iv: sealed.iv, ciphertext: sealed.ciphertext })
   }
 
+  // Routines, habits, focus sessions and weekly reviews.
+  const routines = [{ id: 'morning' as const, items: DEFAULT_ROUTINES.morning() }, { id: 'evening' as const, items: DEFAULT_ROUTINES.evening() }]
+  const runs: RoutineRun[] = []
+  const habits: HabitLog[] = []
+  const focus: FocusSession[] = []
+  for (let i = 0; i < DEMO_DAYS; i++) {
+    const date = addDays(start, i)
+    const isToday = date === today
+    for (const r of routines) {
+      const p = r.id === 'morning' ? 0.62 : 0.45
+      if (isToday && (r.id === 'evening' || nowHour < 9)) continue
+      if (rand() < p + 0.15) {
+        const full = rand() < p
+        const ids = full ? r.items.map((it) => it.id) : r.items.slice(0, 2 + Math.floor(rand() * 2)).map((it) => it.id)
+        runs.push({ id: `${r.id}:${date}`, date, kind: r.id, doneItemIds: ids, completedAt: full ? fromKey(date).getTime() + (r.id === 'morning' ? 7 : 22) * 3600_000 : undefined })
+      }
+    }
+    if (rand() < 0.8 && !(isToday && nowHour < 10)) {
+      habits.push({ id: `water:${date}`, habit: 'water', date, value: 3 + Math.floor(rand() * 7), source: 'manual' })
+      habits.push({ id: `sleep:${date}`, habit: 'sleep', date, value: Math.round((6 + rand() * 2.8) * 2) / 2, source: 'manual' })
+      habits.push({ id: `screen:${date}`, habit: 'screen', date, value: Math.round((2 + rand() * 4) * 2) / 2, source: 'manual' })
+      if (rand() < 0.7) habits.push({ id: `steps:${date}`, habit: 'steps', date, value: Math.round((2500 + rand() * 8000) / 100) * 100, source: rand() < 0.5 ? 'health_mock' : 'manual' })
+      habits.push({ id: `no_sugar:${date}`, habit: 'no_sugar', date, value: rand() < 0.55 ? 1 : 0, source: 'manual' })
+    }
+    if (!isToday && rand() < 0.42) {
+      const study = daily.find((d) => d.date === date && d.yearlyGoalId === 'demo-boards')
+      focus.push({ id: `demo-f-${i}`, date, minutes: rand() < 0.7 ? 25 : 45, dailyGoalId: study?.id, at: fromKey(date).getTime() + 18 * 3600_000 })
+    }
+  }
+  const REVIEWS = [
+    { worked: 'Running before school. Mornings are quieter.', change: 'Stop studying in bed, it turns into scrolling.' },
+    { worked: 'Library on Saturday was great for maths.', change: 'Plan lighter on tuition days.' },
+    { worked: 'Phone outside the room 4 nights out of 7.', change: 'Start chemistry earlier in the week.' },
+    { worked: 'Guitar every evening for 15 min, even short sessions.', change: 'Sleep earlier before tests.' },
+    { worked: 'Breaking big chapters into small steps.', change: 'Be kinder to myself on off days.' },
+    { worked: 'Walk with Riya on Sunday.', change: 'Fewer steps on busy days, not zero.' },
+  ]
+  const reviews: WeeklyReviewRecord[] = []
+  for (let w = 1; w <= REVIEWS.length; w++) {
+    const sunday = addDays(today, -((fromKey(today).getDay() + 7) % 7) - 7 * (w - 1))
+    if (sunday < start || sunday >= today) continue
+    const sealed = await encryptText(key, JSON.stringify(REVIEWS[w - 1]))
+    const t = fromKey(sunday).getTime() + 19 * 3600_000
+    reviews.push({ id: weekKey(sunday), weekKey: weekKey(sunday), createdAt: t, updatedAt: t, iv: sealed.iv, ciphertext: sealed.ciphertext })
+  }
+
   await db.transaction('rw', db.tables, async () => {
     await Promise.all(db.tables.map((t) => t.clear()))
     await db.profile.put(profile)
@@ -166,6 +216,11 @@ export async function seedDemo(iterations?: number) {
     await db.dailyGoals.bulkAdd(daily)
     await db.moods.bulkAdd(moods)
     await db.journalEntries.bulkAdd(journal)
+    await db.routines.bulkPut(routines)
+    await db.routineRuns.bulkAdd(runs)
+    await db.habitLogs.bulkAdd(habits)
+    await db.focusSessions.bulkAdd(focus)
+    await db.weeklyReviews.bulkAdd(reviews)
   })
   keyStore.set(key)
 }

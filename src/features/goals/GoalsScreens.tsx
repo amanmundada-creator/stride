@@ -13,6 +13,7 @@ import { CATEGORIES } from './categories'
 import { GoalBuilder } from './GoalBuilder'
 import { currentMonthIndex, deleteGoal, formatPercent, progressFor } from './goalsRepo'
 import { GoalPlanCard } from '../coach/GoalPlanCard'
+import { PremiumGate } from '../pricing/PremiumGate'
 import { ResourceCard } from '../resources/ResourcesScreen'
 import { matchResources } from '../resources/resources'
 import { MIN_GOALS } from '../onboarding/Onboarding'
@@ -44,7 +45,7 @@ export function GoalsList() {
         </span>
         <IconArrow className="text-accent-text" />
       </Link>
-      <div className="mb-5 grid grid-cols-2 gap-2">
+      <div className="mb-5 grid grid-cols-3 gap-2">
         <Link to="/coach" className="rounded-[20px] bg-surface p-4 ring-1 ring-line hoverable">
           <span className="block font-medium">Weekly check-in</span>
           <span className="text-sm text-muted">Coach ideas</span>
@@ -52,6 +53,10 @@ export function GoalsList() {
         <Link to="/resources" className="rounded-[20px] bg-surface p-4 ring-1 ring-line hoverable">
           <span className="block font-medium">Reading</span>
           <span className="text-sm text-muted">Short practical tips</span>
+        </Link>
+        <Link to="/weekly" className="rounded-[20px] bg-surface p-4 ring-1 ring-line hoverable">
+          <span className="block font-medium">Weekly review</span>
+          <span className="text-sm text-muted">Look back</span>
         </Link>
       </div>
       <ul className="space-y-3">
@@ -112,7 +117,7 @@ export function GoalDetail() {
       </Card>
       <p className="mt-3 text-sm text-muted">Started {days === 0 ? 'today' : `${days} day${days === 1 ? '' : 's'} ago`}. Each step moves you {formatPercent(p.perStep)}% closer.</p>
 
-      <GoalPlanCard goalId={goal.id} />
+      <PremiumGate feature="coach_plan" compact><GoalPlanCard goalId={goal.id} /></PremiumGate>
 
       <h2 className="mt-8 mb-4 font-display text-xl font-semibold">Month by month</h2>
       <ol>

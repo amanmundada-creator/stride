@@ -17,4 +17,5 @@ export const IconSnow = (p: SVGProps<SVGSVGElement>) => (<svg {...base(p)}><path
 export const IconFlame = (p: SVGProps<SVGSVGElement>) => (<svg {...base(p)}><path d="M12 21c3.6 0 6-2.4 6-5.8 0-3.6-2.6-5.4-3.6-8.7-.3-1-.4-2.1-.4-3-2.7 1.4-4.2 4-4.2 6.3-1-.6-1.6-1.6-1.8-2.6C6.8 8.8 6 10.9 6 13.2 6 18.6 8.4 21 12 21Z" /></svg>)
 export const IconBell = (p: SVGProps<SVGSVGElement>) => (<svg {...base(p)}><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2h-15L6 16.5Z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></svg>)
 export const IconArrow = (p: SVGProps<SVGSVGElement>) => (<svg {...base(p)}><path d="M5 12h14M13 6l6 6-6 6" /></svg>)
+export const IconTogether = (p: SVGProps<SVGSVGElement>) => (<svg {...base(p)}><circle cx="8.5" cy="9" r="3" /><circle cx="16" cy="9.5" r="2.5" /><path d="M3 19c.8-3 3-4.5 5.5-4.5S13.2 16 14 19M14.5 14.6c.5-.1 1-.1 1.5-.1 2.2 0 4 1.3 5 4.5" /></svg>)
 export const IconCheck = (p: SVGProps<SVGSVGElement>) => (<svg {...base(p)}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>)

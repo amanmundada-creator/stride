@@ -9,6 +9,7 @@ import { MoodPicker } from '../mood/MoodPicker'
 import { Button } from '../../ui/Button'
 import { TopBar } from '../../ui/TopBar'
 import { cx } from '../../ui/cx'
+import { QuietBackdrop } from '../../ui/QuietBackdrop'
 import { CATEGORIES } from '../goals/categories'
 import { setDailyGoals, type DraftGoal } from './dailyRepo'
 import { checkGoalSafety } from '../../ai/guardrails'
@@ -16,6 +17,7 @@ import type { DailySuggestion } from '../../ai/types'
 import { GuardNotice } from '../goals/GuardNotice'
 import { buildCoachInput } from '../coach/buildCoachInput'
 import { getCoach } from '../coach/coach'
+import { usePremium } from '../pricing/PremiumGate'
 
 type Step = 'journal' | 'goals' | 'done'
 
@@ -93,12 +95,14 @@ export function PlanFlow() {
   const [drafts, setDrafts] = useState<DraftGoal[] | null>(null)
   const [saving, setSaving] = useState(false)
   const [ideas, setIdeas] = useState<DailySuggestion[]>([])
+  const premium = usePremium()
 
   useEffect(() => {
+    if (!premium) return
     let live = true
     void buildCoachInput().then((input) => getCoach().daily(input, target)).then((s) => live && setIdeas(s)).catch(() => {})
     return () => { live = false }
-  }, [target])
+  }, [target, premium])
 
   // Prefill from anything already set for the target day; otherwise spread across goals.
   useEffect(() => {
@@ -113,7 +117,8 @@ export function PlanFlow() {
   const ready = drafts?.every((d) => d.title.trim() && d.yearlyGoalId && checkGoalSafety(d.title).level !== 'block')
 
   return (
-    <div className={cx('flex min-h-dvh flex-col', step === 'journal' && '-mx-5 bg-quiet px-5')}>
+    <div className="flex min-h-dvh flex-col">
+      {step === 'journal' && <QuietBackdrop />}
       <TopBar
         quiet={step === 'journal'}
         title={step === 'journal' ? undefined : step === 'goals' ? (forToday ? 'Today’s three' : 'Tomorrow’s three') : undefined}

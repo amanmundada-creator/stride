@@ -10,6 +10,7 @@ import { IconLock } from '../../ui/icons'
 import { MOOD_LABELS } from '../mood/moodRepo'
 import { MoodFace } from '../mood/MoodPicker'
 import { computeReview } from './stats'
+import { PremiumGate, usePremium } from '../pricing/PremiumGate'
 
 const pct = (x: number) => `${Math.round(x * 100)}%`
 const one = (x: number) => x.toFixed(1)
@@ -24,6 +25,12 @@ function Stat({ value, label }: { value: string | number; label: string }) {
 }
 
 export function YearInReview() {
+  const premium = usePremium()
+  if (premium === false) return <><TopBar title="Your year so far" /><PremiumGate feature="insights">{null}</PremiumGate></>
+  return premium ? <YearInReviewBody /> : null
+}
+
+function YearInReviewBody() {
   const daily = useAllDailyGoals()
   const goals = useGoals()
   const moods = useLiveQuery(() => db.moods.toArray(), [])

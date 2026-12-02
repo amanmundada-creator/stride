@@ -3,13 +3,14 @@ import { NavLink, Navigate, Outlet, useLocation } from 'react-router'
 import { useProfile } from '../db/hooks'
 import { keyStore } from '../journal/keyStore'
 import { useReminderClock } from '../features/reminders/ReminderBanners'
-import { IconGoals, IconJournal, IconToday, IconYou } from '../ui/icons'
+import { IconGoals, IconJournal, IconToday, IconTogether, IconYou } from '../ui/icons'
 import { cx } from '../ui/cx'
 
 const tabs = [
   { to: '/', label: 'Today', Icon: IconToday, end: true },
   { to: '/goals', label: 'Goals', Icon: IconGoals, end: false },
   { to: '/journal', label: 'Journal', Icon: IconJournal, end: false },
+  { to: '/together', label: 'Together', Icon: IconTogether, end: false },
   { to: '/you', label: 'You', Icon: IconYou, end: false },
 ]
 
@@ -43,14 +44,14 @@ export function TabLayout() {
         className="fixed inset-x-0 bottom-0 z-20 mx-auto max-w-[430px] border-t border-line bg-bg/92 backdrop-blur-md"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
-        <ul className="grid grid-cols-4">
+        <ul className="grid grid-cols-5">
           {tabs.map(({ to, label, Icon, end }) => (
             <li key={to}>
               <NavLink
                 to={to}
                 end={end}
                 className={({ isActive }) =>
-                  cx('flex h-16 flex-col items-center justify-center gap-1 text-[12px] font-medium transition-colors', isActive ? 'text-accent-text' : 'text-muted')
+                  cx('flex h-16 flex-col items-center justify-center gap-1 text-[11.5px] font-medium transition-colors', isActive ? 'text-accent-text' : 'text-muted')
                 }
               >
                 <Icon />

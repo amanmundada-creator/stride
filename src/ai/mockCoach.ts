@@ -7,7 +7,7 @@ import {
   WEEKDAY_NAMES, WEEKDAY_SHORT, busiestWindow, formatMetric, inRange, lastWeek, milestoneFor, minutesPerStep,
   rate, stepOf, unitOf, weekdayOf, weekdayRates,
 } from './patterns'
-import type { AiCoach, CoachInput, DailySuggestion, GoalPlan, Suggestion } from './types'
+import type { AiCoach, CoachInput, DailySuggestion, DayDraft, GoalPlan, Suggestion } from './types'
 
 const PRIORITY: Suggestion['kind'][] = ['lighter_week', 'ease', 'raise', 'avoid_day', 'move_reminder', 'add_step']
 export const MAX_WEEKLY_SUGGESTIONS = 4
@@ -30,6 +30,17 @@ function templateStep(goal: YearlyGoal, minutes: number | null, lighter: boolean
     case 'skill': return pick([`${m ?? 20} min practice on one small thing`, `${m ?? 15} min learning something new`, `${m ?? 20} min working on a small project`])
     default: return `${m ?? 20} min on ${goal.title.toLowerCase()}`
   }
+}
+
+/** Prefers a step the user has finished at least twice for this goal; otherwise a template sized to this month's plan. */
+function stepTitle(input: CoachInput, g: YearlyGoal, forDate: DateKey, seed: number, used: Set<string>, lighter: boolean) {
+  const counts = new Map<string, number>()
+  input.completions.filter((s) => s.date < forDate && s.yearlyGoalId === g.id && s.completedAt).forEach((s) => counts.set(s.title, (counts.get(s.title) ?? 0) + 1))
+  const proven = lighter ? undefined : [...counts.entries()].filter(([t, n]) => n >= 2 && !used.has(t)).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[seed % 2] ??
+    [...counts.entries()].filter(([t, n]) => n >= 2 && !used.has(t)).sort((a, b) => b[1] - a[1])[0]
+  if (proven) return { title: proven[0], proven: proven[1] }
+  const m = milestoneFor(g, input.milestones, forDate)
+  return { title: templateStep(g, minutesPerStep(g, m), lighter, seed), proven: 0 }
 }
 
 export class MockCoach implements AiCoach {
@@ -228,5 +239,36 @@ export class MockCoach implements AiCoach {
       out.push({ yearlyGoalId: g.id, title, why: reasons.join(' ') })
     }
     return out
+  }
+
+  async weekDraft(input: CoachInput, weekStart: DateKey): Promise<DayDraft[]> {
+    if (!input.goals.length) return []
+    const prefs = input.preferences ?? { avoidDays: [], focusGoalIds: [], lighter: false }
+    const plans = new Map(await Promise.all(input.goals.map(async (g) => [g.id, await this.plan(input, g.id, weekStart)] as const)))
+    const assigned = new Map(input.goals.map((g) => [g.id, 0]))
+    const days: DayDraft[] = []
+    for (let i = 0; i < 7; i++) {
+      const date = addDays(weekStart, i)
+      const wd = weekdayOf(date)
+      const allowed = input.goals.filter((g) => !prefs.avoidDays.some((a) => a.goalId === g.id && a.weekday === wd))
+      const pool = allowed.length ? allowed : input.goals
+      const byNeed = (a: YearlyGoal, b: YearlyGoal) => (assigned.get(a.id)! - a.weeklySteps) - (assigned.get(b.id)! - b.weeklySteps)
+      const preferred = pool.filter((g) => plans.get(g.id)!.bestDays.includes(WEEKDAY_SHORT[wd]!)).sort(byNeed)
+      const rest = pool.filter((g) => !preferred.includes(g)).sort(byNeed)
+      const chosen: YearlyGoal[] = [...preferred, ...rest].slice(0, 3)
+      while (chosen.length < 3) chosen.push(pool[chosen.length % pool.length]!)
+      const used = new Set<string>()
+      const items = chosen.map((g, j) => {
+        assigned.set(g.id, assigned.get(g.id)! + 1)
+        const { title, proven } = stepTitle(input, g, date, i + j, used, prefs.lighter)
+        used.add(title)
+        const why = plans.get(g.id)!.bestDays.includes(WEEKDAY_SHORT[wd]!)
+          ? `${WEEKDAY_NAMES[wd]} is one of your best days for \u201c${g.title}\u201d.`
+          : `Keeps \u201c${g.title}\u201d at ${g.weeklySteps} steps this week.`
+        return { yearlyGoalId: g.id, title, why: proven ? `${why} You\u2019ve finished this ${proven} times.` : why }
+      })
+      days.push({ date, items: items.filter((it) => isSafeCoachText(it.title)) })
+    }
+    return days
   }
 }

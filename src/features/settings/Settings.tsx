@@ -10,6 +10,10 @@ import { Button } from '../../ui/Button'
 import { Card } from '../../ui/Card'
 import { cx } from '../../ui/cx'
 import { Toggle } from '../../ui/Toggle'
+import { PlanCard } from '../pricing/PlanCard'
+import { PremiumGate } from '../pricing/PremiumGate'
+import { BackupCard } from '../backup/BackupCard'
+import { ProgressCard } from '../badges/ProgressCard'
 import { IconArrow } from '../../ui/icons'
 
 function Section({ title, children, id }: { title: string; children: React.ReactNode; id?: string }) {
@@ -49,6 +53,11 @@ export function Settings() {
     <div className="pt-8">
       <h1 className="font-display text-3xl font-semibold">You</h1>
       <p className="mt-1 text-muted">{profile.name}, {profile.age}{profile.demo && ' · demo mode'}</p>
+      <ProgressCard />
+
+      <Section title="Your plan" id="plan">
+        <PlanCard />
+      </Section>
 
       <Section title="Appearance">
         <Segmented<ThemePref> label="Theme" value={theme} onChange={setThemePref}
@@ -124,6 +133,7 @@ export function Settings() {
 
       <Section title="Your data">
         <div className="space-y-2">
+          <PremiumGate feature="backup"><BackupCard /></PremiumGate>
           <Button variant="secondary" block disabled={!!busy} onClick={async () => { setBusy('export'); downloadText(`stride-export-${todayKey()}.json`, await exportAll()); setBusy(null) }}>
             Export my data
           </Button>

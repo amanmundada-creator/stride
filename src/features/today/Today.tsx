@@ -16,6 +16,8 @@ import { useStreak } from '../streaks/useStreak'
 import { MoodPicker } from '../mood/MoodPicker'
 import { WellbeingCard } from '../wellbeing/WellbeingCard'
 import { CoachTeaser } from '../coach/CoachScreen'
+import { SundayCard } from '../weekly/WeeklyReview'
+import { YourDay } from './YourDay'
 
 function greeting(h = new Date().getHours()) {
   if (h < 5) return 'Still up'
@@ -120,6 +122,8 @@ export function Today() {
       )}
 
       <CoachTeaser />
+      <SundayCard />
+      <YourDay />
 
       <Card className="mt-8"><MoodPicker date={today} /></Card>
 

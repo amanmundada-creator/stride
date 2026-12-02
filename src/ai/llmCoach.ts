@@ -13,7 +13,7 @@ import { isSafeCoachText } from './guardrails'
 import { minimizeInput } from './minimize'
 import { MockCoach } from './mockCoach'
 import { formatMetric, stepOf, unitOf } from './patterns'
-import type { AiCoach, CoachInput, DailySuggestion, GoalPlan, Suggestion, SuggestionPayload } from './types'
+import type { AiCoach, CoachInput, DailySuggestion, DayDraft, GoalPlan, Suggestion, SuggestionPayload } from './types'
 import { weekKey } from '../shared/dates'
 
 export interface LlmCoachOptions {
@@ -107,6 +107,11 @@ export class LlmCoach implements AiCoach {
     } catch {
       return this.fallback.daily(input, forDate)
     }
+  }
+
+  /** Week drafts use the rule-based schedule; the model isn't needed to spread steps across days. */
+  async weekDraft(input: CoachInput, weekStart: string): Promise<DayDraft[]> {
+    return this.fallback.weekDraft(input, weekStart)
   }
 
   /** Accepts a model suggestion only if it is well-formed, safe, and within the coach's limits. */

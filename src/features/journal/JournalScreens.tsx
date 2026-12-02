@@ -11,10 +11,11 @@ import type { JournalEntry } from '../../journal/types'
 import { highlightParts, searchEntries, snippet } from '../../journal/search'
 import { formatLong, formatShort, todayKey } from '../../shared/dates'
 import { TopBar } from '../../ui/TopBar'
+import { QuietBackdrop } from '../../ui/QuietBackdrop'
 import { IconClose, IconLock, IconPlus } from '../../ui/icons'
 
 function QuietShell({ children }: { children: React.ReactNode }) {
-  return <div className="-mx-5 min-h-dvh bg-quiet px-5">{children}</div>
+  return <div className="min-h-dvh"><QuietBackdrop />{children}</div>
 }
 
 export function JournalHome() {
