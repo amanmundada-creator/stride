@@ -11,6 +11,11 @@ import { TopBar } from '../../ui/TopBar'
 import { cx } from '../../ui/cx'
 import { CATEGORIES } from '../goals/categories'
 import { setDailyGoals, type DraftGoal } from './dailyRepo'
+import { checkGoalSafety } from '../../ai/guardrails'
+import type { DailySuggestion } from '../../ai/types'
+import { GuardNotice } from '../goals/GuardNotice'
+import { buildCoachInput } from '../coach/buildCoachInput'
+import { getCoach } from '../coach/coach'
 
 type Step = 'journal' | 'goals' | 'done'
 
@@ -28,6 +33,7 @@ function GoalSlot({ index, draft, goals, onChange }: { index: number; draft: Dra
         maxLength={70}
         className="mt-1 h-12 w-full bg-transparent text-lg font-medium text-ink placeholder:text-muted/60 focus:outline-none"
       />
+      {draft.title.trim().length >= 3 && <GuardNotice compact result={checkGoalSafety(draft.title)} />}
       <div role="radiogroup" aria-label={`Which yearly goal does step ${index + 1} move forward?`} className="mt-2 flex flex-wrap gap-2">
         {goals.map((g) => {
           const on = g.id === draft.yearlyGoalId
@@ -49,6 +55,34 @@ function GoalSlot({ index, draft, goals, onChange }: { index: number; draft: Dra
   )
 }
 
+function CoachIdeas({ ideas, goals, canUse, onUse }: { ideas: DailySuggestion[]; goals: YearlyGoal[]; canUse: boolean; onUse: (s: DailySuggestion) => void }) {
+  const [why, setWhy] = useState<string | null>(null)
+  if (!ideas.length) return null
+  return (
+    <section aria-labelledby="ideas-h" className="rounded-[22px] bg-accent-soft/60 p-4">
+      <h2 id="ideas-h" className="text-sm font-medium">Ideas from your coach</h2>
+      <ul className="mt-3 space-y-2">
+        {ideas.map((s) => (
+          <li key={s.title} className="rounded-2xl bg-surface ring-1 ring-line">
+            <div className="flex items-center gap-2 p-1 pl-4">
+              <span className="min-w-0 flex-1 py-2">
+                <span className="block font-medium leading-snug">{s.title}</span>
+                <span className="block truncate text-sm text-muted">{goals.find((g) => g.id === s.yearlyGoalId)?.title}</span>
+              </span>
+              <button type="button" disabled={!canUse} onClick={() => onUse(s)} aria-label={`Use: ${s.title}`}
+                className="h-11 shrink-0 rounded-xl bg-accent px-4 text-sm font-semibold text-accent-ink disabled:opacity-40">Use</button>
+            </div>
+            <button type="button" onClick={() => setWhy(why === s.title ? null : s.title)} aria-expanded={why === s.title}
+              className="w-full px-4 pb-3 text-left text-xs font-medium text-accent-text">Why this?</button>
+            {why === s.title && <p className="fade-in px-4 pb-4 text-sm text-muted">{s.why}</p>}
+          </li>
+        ))}
+      </ul>
+      {!canUse && <p className="mt-2 text-xs text-muted">All three steps are filled. Clear one to use an idea.</p>}
+    </section>
+  )
+}
+
 export function PlanFlow() {
   const nav = useNavigate()
   const [params] = useSearchParams()
@@ -58,6 +92,13 @@ export function PlanFlow() {
   const [step, setStep] = useState<Step>(forToday ? 'goals' : 'journal')
   const [drafts, setDrafts] = useState<DraftGoal[] | null>(null)
   const [saving, setSaving] = useState(false)
+  const [ideas, setIdeas] = useState<DailySuggestion[]>([])
+
+  useEffect(() => {
+    let live = true
+    void buildCoachInput().then((input) => getCoach().daily(input, target)).then((s) => live && setIdeas(s)).catch(() => {})
+    return () => { live = false }
+  }, [target])
 
   // Prefill from anything already set for the target day; otherwise spread across goals.
   useEffect(() => {
@@ -69,7 +110,7 @@ export function PlanFlow() {
     })
   }, [goals, drafts, target])
 
-  const ready = drafts?.every((d) => d.title.trim() && d.yearlyGoalId)
+  const ready = drafts?.every((d) => d.title.trim() && d.yearlyGoalId && checkGoalSafety(d.title).level !== 'block')
 
   return (
     <div className={cx('flex min-h-dvh flex-col', step === 'journal' && '-mx-5 bg-quiet px-5')}>
@@ -104,6 +145,15 @@ export function PlanFlow() {
           }}
         >
           <p className="text-muted">{formatLong(target)}. Pick three small steps, each tied to a yearly goal. Small enough that you&rsquo;d do them on a tired day.</p>
+          <CoachIdeas
+            ideas={ideas.filter((s) => !drafts.some((d) => d.title.trim() === s.title))}
+            goals={goals}
+            canUse={drafts.some((d) => !d.title.trim())}
+            onUse={(s) => setDrafts((ds) => {
+              const i = ds!.findIndex((d) => !d.title.trim())
+              return i < 0 ? ds : ds!.map((d, j) => (j === i ? { title: s.title, yearlyGoalId: s.yearlyGoalId, source: 'ai' } : d))
+            })}
+          />
           {drafts.map((d, i) => (
             <GoalSlot key={i} index={i} draft={d} goals={goals} onChange={(nd) => setDrafts((ds) => ds!.map((x, j) => (j === i ? nd : x)))} />
           ))}

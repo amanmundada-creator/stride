@@ -9,6 +9,8 @@ import type { CurrentLevel, GoalCategory, PastAttempts, YearlyGoal } from '../..
 import { CATEGORIES, CATEGORY_ORDER } from './categories'
 import { createGoal } from './goalsRepo'
 import { generateMilestones, weeklyStepsFor } from './milestones'
+import { checkGoalSafety } from '../../ai/guardrails'
+import { GuardNotice } from './GuardNotice'
 
 type Step = 'category' | 'questions' | 'preview'
 
@@ -51,8 +53,10 @@ export function GoalBuilder({ onSaved, onCancel }: { onSaved: (g: YearlyGoal) =>
     )
   }
 
+  const safety = checkGoalSafety(title)
+
   if (step === 'questions' && meta) {
-    const ready = title.trim().length >= 3 && level && past
+    const ready = title.trim().length >= 3 && level && past && safety.level !== 'block'
     return (
       <form className="fade-in space-y-7" onSubmit={(e) => { e.preventDefault(); if (ready) setStep('preview') }}>
         <div>
@@ -60,7 +64,14 @@ export function GoalBuilder({ onSaved, onCancel }: { onSaved: (g: YearlyGoal) =>
           <h2 className="font-display text-2xl font-semibold">A few quick questions</h2>
           <p className="mt-1 text-muted">Honest answers make a plan you can actually keep.</p>
         </div>
-        <Field label="Your goal for the year" placeholder={meta.titlePlaceholder} value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} autoFocus />
+        <div>
+          <Field label="Your goal for the year" placeholder={meta.titlePlaceholder} value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} autoFocus />
+          {title.trim().length >= 3 && safety.level !== 'ok' && (
+            <div className="mt-3">
+              <GuardNotice result={safety} onUseAlternative={(alt) => { setTitle(alt); if (safety.level === 'block') setCategory('diet') }} />
+            </div>
+          )}
+        </div>
         <Choice<CurrentLevel>
           label="Where are you right now?"
           value={level}

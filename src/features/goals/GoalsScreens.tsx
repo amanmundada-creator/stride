@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../../db/schema'
 import { useAllDailyGoals, useGoals, useMilestones } from '../../db/hooks'
-import { daysBetween, fromKey, monthName, todayKey } from '../../shared/dates'
+import { daysBetween, monthName, todayKey } from '../../shared/dates'
 import { Button } from '../../ui/Button'
 import { Card } from '../../ui/Card'
 import { TopBar } from '../../ui/TopBar'
@@ -11,7 +11,10 @@ import { IconArrow, IconPlus } from '../../ui/icons'
 import { cx } from '../../ui/cx'
 import { CATEGORIES } from './categories'
 import { GoalBuilder } from './GoalBuilder'
-import { deleteGoal, formatPercent, progressFor } from './goalsRepo'
+import { currentMonthIndex, deleteGoal, formatPercent, progressFor } from './goalsRepo'
+import { GoalPlanCard } from '../coach/GoalPlanCard'
+import { ResourceCard } from '../resources/ResourcesScreen'
+import { matchResources } from '../resources/resources'
 import { MIN_GOALS } from '../onboarding/Onboarding'
 
 function useDoneCounts() {
@@ -21,12 +24,6 @@ function useDoneCounts() {
     all?.forEach((g) => g.completedAt && m.set(g.yearlyGoalId, (m.get(g.yearlyGoalId) ?? 0) + 1))
     return m
   }, [all])
-}
-
-export function currentMonthIndex(startDate: string, today = todayKey()) {
-  const s = fromKey(startDate)
-  const t = fromKey(today)
-  return Math.max(0, Math.min(11, (t.getFullYear() - s.getFullYear()) * 12 + t.getMonth() - s.getMonth()))
 }
 
 export function GoalsList() {
@@ -47,6 +44,16 @@ export function GoalsList() {
         </span>
         <IconArrow className="text-accent-text" />
       </Link>
+      <div className="mb-5 grid grid-cols-2 gap-2">
+        <Link to="/coach" className="rounded-[20px] bg-surface p-4 ring-1 ring-line hoverable">
+          <span className="block font-medium">Weekly check-in</span>
+          <span className="text-sm text-muted">Coach ideas</span>
+        </Link>
+        <Link to="/resources" className="rounded-[20px] bg-surface p-4 ring-1 ring-line hoverable">
+          <span className="block font-medium">Reading</span>
+          <span className="text-sm text-muted">Short practical tips</span>
+        </Link>
+      </div>
       <ul className="space-y-3">
         {goals?.map((g) => {
           const p = progressFor(g, done.get(g.id) ?? 0)
@@ -105,6 +112,8 @@ export function GoalDetail() {
       </Card>
       <p className="mt-3 text-sm text-muted">Started {days === 0 ? 'today' : `${days} day${days === 1 ? '' : 's'} ago`}. Each step moves you {formatPercent(p.perStep)}% closer.</p>
 
+      <GoalPlanCard goalId={goal.id} />
+
       <h2 className="mt-8 mb-4 font-display text-xl font-semibold">Month by month</h2>
       <ol>
         {milestones?.map((m, i) => {
@@ -125,6 +134,12 @@ export function GoalDetail() {
           )
         })}
       </ol>
+
+      <h2 className="mt-4 mb-3 font-display text-xl font-semibold">Worth a read this month</h2>
+      <ul className="space-y-3">
+        {matchResources(goal, todayKey()).map((r) => <li key={r.id}><ResourceCard r={r} /></li>)}
+      </ul>
+      <Link to="/resources" className="mt-3 flex min-h-12 items-center justify-center rounded-2xl text-sm font-medium text-accent-text hoverable">All reading</Link>
 
       <div className="mt-6 space-y-2">
         {!confirming ? (

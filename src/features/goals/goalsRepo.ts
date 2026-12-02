@@ -1,6 +1,6 @@
 import { db } from '../../db/schema'
 import { newId } from '../../shared/id'
-import { todayKey } from '../../shared/dates'
+import { fromKey, todayKey } from '../../shared/dates'
 import type { GoalAnswers, GoalCategory, YearlyGoal } from '../../shared/types'
 import { generateMilestones, weeklyStepsFor, yearlySteps } from './milestones'
 
@@ -37,3 +37,9 @@ export function progressFor(goal: YearlyGoal, doneCount: number): GoalProgress {
 }
 
 export const formatPercent = (p: number) => (p < 1 ? p.toFixed(1) : p < 10 ? p.toFixed(1).replace(/\.0$/, '') : Math.round(p).toString())
+
+export function currentMonthIndex(startDate: string, today = todayKey()) {
+  const s = fromKey(startDate)
+  const t = fromKey(today)
+  return Math.max(0, Math.min(11, (t.getFullYear() - s.getFullYear()) * 12 + t.getMonth() - s.getMonth()))
+}

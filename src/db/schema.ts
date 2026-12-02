@@ -2,6 +2,7 @@ import Dexie, { type EntityTable } from 'dexie'
 import type { DailyGoal, DateKey, Milestone, MoodEntry, YearlyGoal } from '../shared/types'
 import type { JournalRecord } from '../journal/types'
 import type { CryptoMeta } from '../journal/crypto'
+import type { Suggestion } from '../ai/types'
 
 export type ThemePref = 'system' | 'light' | 'dark'
 
@@ -34,6 +35,12 @@ export interface ReminderFire {
   dismissed: boolean
 }
 
+export interface StoredSuggestion extends Suggestion {
+  status: 'pending' | 'approved' | 'rejected'
+  createdAt: number
+  decidedAt?: number
+}
+
 export class StrideDB extends Dexie {
   profile!: EntityTable<Profile, 'id'>
   yearlyGoals!: EntityTable<YearlyGoal, 'id'>
@@ -42,6 +49,7 @@ export class StrideDB extends Dexie {
   journalEntries!: EntityTable<JournalRecord, 'id'>
   moods!: EntityTable<MoodEntry, 'id'>
   reminderFires!: EntityTable<ReminderFire, 'id'>
+  suggestions!: EntityTable<StoredSuggestion, 'id'>
 
   constructor(name = 'stride') {
     super(name)
@@ -54,6 +62,7 @@ export class StrideDB extends Dexie {
       moods: 'id, &date',
       reminderFires: 'id, date',
     })
+    this.version(2).stores({ suggestions: 'id, weekKey, status, kind' })
   }
 }
 

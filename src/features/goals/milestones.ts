@@ -3,7 +3,7 @@
 import { addMonths } from '../../shared/dates'
 import type { DateKey, GoalAnswers, GoalCategory, Milestone } from '../../shared/types'
 
-type Stage = 'foundation' | 'build' | 'strengthen' | 'sustain'
+export type Stage = 'foundation' | 'build' | 'strengthen' | 'sustain'
 
 interface CategoryPlan {
   metricLabel: string
@@ -114,7 +114,7 @@ export function rampMonths(a: GoalAnswers): number {
   return clamp(base + (a.pastAttempts === 'tried_stopped' ? 2 : 0), 3, 11)
 }
 
-function stageFor(i: number, ramp: number): Stage {
+export function stageFor(i: number, ramp: number): Stage {
   if (i >= ramp) return 'sustain'
   if (i < Math.ceil(ramp / 3)) return 'foundation'
   if (i < Math.ceil((2 * ramp) / 3)) return 'build'

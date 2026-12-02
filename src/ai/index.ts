@@ -1,12 +1,7 @@
-// The AI coach is built in Phase 3. The input type is fixed now so the boundary
-// exists from day one: the coach only ever receives goal data, completion data,
-// and (if the user allows it) mood scores. See tsconfig.ai.json and eslint.config.js.
-import type { DailyGoal, Milestone, MoodEntry, YearlyGoal } from '../shared/types'
-
-export interface CoachInput {
-  goals: YearlyGoal[]
-  milestones: Milestone[]
-  completions: DailyGoal[]
-  /** Present only when the user has switched on "Let the coach see my mood". */
-  moods?: MoodEntry[]
-}
+// The AI layer. It may import only from src/ai and src/shared. ESLint and
+// tsconfig.ai.json (noResolve) both enforce this, and src/ai/isolation.test.ts
+// proves no journal text can reach it.
+export type { AiCoach, CoachInput, CoachPreferences, DailySuggestion, GoalPlan, Suggestion, SuggestionKind, SuggestionPayload } from './types'
+export { MockCoach } from './mockCoach'
+export { LlmCoach, type LlmCoachOptions } from './llmCoach'
+export { checkGoalSafety, isSafeCoachText, type SafetyResult } from './guardrails'
