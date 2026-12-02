@@ -42,8 +42,8 @@ export async function checkReminders(now = new Date()) {
       const copy = REMINDER_COPY[r.kind]
       try {
         const reg = await navigator.serviceWorker?.getRegistration()
-        if (reg) await reg.showNotification(copy.title, { body: copy.body, icon: '/pwa-192x192.png', tag: r.id, data: { to: copy.to } })
-        else new Notification(copy.title, { body: copy.body, icon: '/pwa-192x192.png', tag: r.id })
+        if (reg) await reg.showNotification(copy.title, { body: copy.body, icon: `${import.meta.env.BASE_URL}pwa-192x192.png`, tag: r.id, data: { to: copy.to } })
+        else new Notification(copy.title, { body: copy.body, icon: `${import.meta.env.BASE_URL}pwa-192x192.png`, tag: r.id })
       } catch {
         // The in-app banner still shows.
       }
