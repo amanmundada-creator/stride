@@ -1,0 +1,9 @@
+{
+  // The AI layer is compiled on its own and can only see src/ai and src/shared.
+  // noResolve stops TypeScript from pulling in files outside "include", so an
+  // import from src/journal or src/db fails with "Cannot find module".
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "types": [], "lib": ["ES2023", "DOM"], "noResolve": true },
+  "include": ["src/ai", "src/shared"],
+  "exclude": ["src/ai/**/*.test.ts"]
+}

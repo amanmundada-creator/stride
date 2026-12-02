@@ -1,0 +1,153 @@
+// Demo mode: 60 days of realistic, deterministic data so every screen has something to show.
+import { db, type Profile } from './schema'
+import { addDays, fromKey, todayKey } from '../shared/dates'
+import type { DailyGoal, GoalAnswers, GoalCategory, MoodEntry, MoodLevel, YearlyGoal } from '../shared/types'
+import { createCryptoMeta, encryptText } from '../journal/crypto'
+import { keyStore } from '../journal/keyStore'
+import type { JournalContent, JournalRecord } from '../journal/types'
+import { generateMilestones, weeklyStepsFor } from '../features/goals/milestones'
+import { defaultReminders } from '../features/reminders/reminders'
+
+export const DEMO_PASSPHRASE = 'demo-stride'
+export const DEMO_DAYS = 60
+
+function mulberry32(seed: number) {
+  return () => {
+    seed |= 0; seed = (seed + 0x6d2b79f5) | 0
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+interface DemoGoalSpec {
+  id: string; category: GoalCategory; title: string; answers: GoalAnswers
+  steps: string[]; hour: [number, number]; weight: number; baseRate: number
+}
+
+const GOALS: DemoGoalSpec[] = [
+  { id: 'demo-run', category: 'fitness', title: 'Run 5K without stopping', answers: { currentLevel: 'beginner', hoursPerWeek: 3, pastAttempts: 'tried_stopped' },
+    steps: ['20 min run-walk', 'Easy 2 km jog', 'Bodyweight circuit, 15 min', 'Stretch for 10 min', 'Run 3 × 5 min'], hour: [6, 7], weight: 3, baseRate: 0.78 },
+  { id: 'demo-boards', category: 'study', title: 'Score 90%+ in Class 12 boards', answers: { currentLevel: 'some', hoursPerWeek: 12, pastAttempts: 'ongoing' },
+    steps: ['Physics: 1 hr on rotational motion', 'Maths past paper, section A', 'Chemistry: revise p-block', 'Maths: 20 integration problems', 'English: one letter-writing practice', 'Physics numericals, 45 min'], hour: [17, 21], weight: 4, baseRate: 0.66 },
+  { id: 'demo-sleep', category: 'sleep', title: 'In bed by 11 pm', answers: { currentLevel: 'beginner', hoursPerWeek: 7, pastAttempts: 'tried_stopped' },
+    steps: ['Phone charging outside room by 10:30', 'Lights out by 11', 'No reels after 10 pm'], hour: [22, 23], weight: 2, baseRate: 0.6 },
+  { id: 'demo-guitar', category: 'skill', title: 'Play 5 songs on guitar', answers: { currentLevel: 'beginner', hoursPerWeek: 3, pastAttempts: 'never' },
+    steps: ['Practise G–C–D changes, 20 min', 'Learn the intro to a new song', 'Strumming pattern, 15 min', 'Play one full song slowly'], hour: [18, 20], weight: 2, baseRate: 0.74 },
+]
+
+const JOURNAL: JournalContent[] = [
+  { body: 'Ran without stopping for 6 minutes today. Doesn’t sound like much but last month I couldn’t do 2. Legs feel like jelly.' },
+  { body: 'Physics test went okay. Rotational motion still feels like magic. Asked Sharma sir a doubt after class and he was actually nice about it.' },
+  { body: 'Didn’t do much today. Felt tired since morning. Watched reels till late, which I know is the reason. Trying again tomorrow.', prompts: { drained: 'Scrolling. Group chat drama.' } },
+  { body: 'Mumma made poha and we talked for a while at breakfast. Small thing but it set the day right.', prompts: { wentWell: 'Breakfast with Mumma. Finished the maths paper.' } },
+  { body: 'Practised the G to C change for 20 min. Fingertips hurt. Riya said it gets better after two weeks.' },
+  { body: 'Mock test result came. 71 in chemistry. I expected more. Not going to spiral about it, I know which chapters to fix.', prompts: { drained: 'Comparing marks with everyone in the class group.' } },
+  { body: 'Slept at 10:50!! First time in forever. Woke up before the alarm.' },
+  { body: 'Cricket in the colony after a long time. Forgot how much I like just playing without it being "exercise".' },
+  { body: 'Bad day. Everything felt heavy. Wrote this just so I show up. That’s enough for today.' },
+  { body: 'Revised p-block with Aditya over video call. Teaching him the trends helped me remember them better.', prompts: { wentWell: 'Study call with Aditya.' } },
+  { body: 'Power cut in the evening so no studying after 7. Sat on the terrace instead. It was peaceful.' },
+  { body: 'Got through the full intro of Wonderwall slowly. Played it for Didi, she laughed but in a nice way.' },
+  { body: 'Exam stress is real this week. Chest feels tight when I think about the syllabus. Making a list helped a little.', prompts: { drained: 'Thinking about the whole syllabus at once.' } },
+  { body: 'Took the day slower. Walked instead of ran. Still counts.' },
+  { body: 'Teacher said my answer writing has improved. Holding on to that one.', prompts: { wentWell: 'Feedback on answer writing.' } },
+  { body: 'Stayed up late again for no reason. Need to keep the phone outside the room. Writing it here so I actually do it.' },
+  { body: 'Ran 2 km in one go! Stopped once at the gate but that’s it. Uncle at the park gave a thumbs up lol.' },
+  { body: 'Family function all day. No study, no run. That’s fine. Saw cousins after months.' },
+  { body: 'Maths integration is finally clicking. 18 out of 20 right.', prompts: { wentWell: 'Integration practice.' } },
+  { body: 'Felt lonely in the evening. Messaged Riya and we talked for an hour. Glad I reached out.' },
+  { body: 'Sunday. Planned the week, cleaned my desk, did nothing else. Kind of needed it.' },
+  { body: 'Third night in a row in bed by 11. Mornings are so much easier.' },
+  { body: 'Chemistry practical viva tomorrow. Nervous but prepared.' },
+  { body: 'Didn’t want to run but went anyway for 10 min. Ended up doing 20.', prompts: { wentWell: 'Showed up even when I didn’t want to.' } },
+]
+
+/** Wipes the database and fills it with 60 days of demo data. Leaves the journal unlocked. */
+export async function seedDemo(iterations?: number) {
+  const rand = mulberry32(17)
+  const today = todayKey()
+  const start = addDays(today, -(DEMO_DAYS - 1))
+  const nowHour = new Date().getHours()
+
+  const { key, meta } = await createCryptoMeta(DEMO_PASSPHRASE, iterations)
+
+  const profile: Profile = {
+    id: 'me', name: 'Aarav', age: 17, createdAt: fromKey(start).getTime(), onboarded: true, demo: true,
+    aiMayReadMood: false, lockAfterMinutes: 5, reminders: defaultReminders(), cryptoMeta: meta,
+  }
+
+  const goals: YearlyGoal[] = GOALS.map((g) => ({
+    id: g.id, category: g.category, title: g.title, answers: g.answers,
+    weeklySteps: weeklyStepsFor(g.category, g.answers), startDate: start, createdAt: fromKey(start).getTime(),
+  }))
+  const milestones = GOALS.flatMap((g) => generateMilestones(g.id, g.category, g.answers, start))
+
+  const pickGoal = () => {
+    const total = GOALS.reduce((s, g) => s + g.weight, 0)
+    let r = rand() * total
+    for (const g of GOALS) { if ((r -= g.weight) <= 0) return g }
+    return GOALS[0]!
+  }
+
+  // Days with nothing done, to exercise the freeze and a kind reset.
+  const offDays = new Set([DEMO_DAYS - 41, DEMO_DAYS - 28, DEMO_DAYS - 27, DEMO_DAYS - 12].map((i) => addDays(start, i)))
+  const roughPatch = (i: number) => i >= DEMO_DAYS - 34 && i <= DEMO_DAYS - 26 // exam-stress stretch
+
+  const daily: DailyGoal[] = []
+  const moods: MoodEntry[] = []
+  for (let i = 0; i < DEMO_DAYS; i++) {
+    const date = addDays(start, i)
+    const dow = fromKey(date).getDay()
+    const weekend = dow === 0 || dow === 6
+    const chosen: DemoGoalSpec[] = []
+    while (chosen.length < 3) {
+      const g = pickGoal()
+      if (chosen.filter((c) => c.id === g.id).length < (g.category === 'study' ? 2 : 1)) chosen.push(g)
+    }
+    let doneToday = 0
+    chosen.forEach((g, order) => {
+      let p = g.baseRate - (weekend ? 0.12 : 0) - (roughPatch(i) ? 0.35 : 0) + Math.min(0.12, i * 0.002)
+      if (g.category === 'study' && weekend) p -= 0.1
+      const isToday = date === today
+      let done = !offDays.has(date) && rand() < p
+      if (isToday) done = order === 0 && nowHour >= 8 // one done so far today
+      const [h0, h1] = g.hour
+      const at = new Date(fromKey(date))
+      at.setHours(h0 + Math.floor(rand() * (h1 - h0 + 1)), Math.floor(rand() * 60))
+      if (done) doneToday++
+      daily.push({
+        id: `demo-d-${i}-${order}`, date, order, yearlyGoalId: g.id, source: 'user',
+        title: g.steps[Math.floor(rand() * g.steps.length)]!,
+        completedAt: done ? at.getTime() : undefined,
+      })
+    })
+    if (date !== today || nowHour >= 9) {
+      const base = 2.4 + doneToday * 0.55 + (weekend ? 0.3 : 0) - (roughPatch(i) ? 1.1 : 0) + (rand() - 0.5) * 1.4
+      if (rand() > 0.08) moods.push({ id: `demo-m-${i}`, date, level: Math.max(1, Math.min(5, Math.round(base))) as MoodLevel, at: fromKey(date).getTime() + 21 * 3600_000 })
+    }
+  }
+
+  // ~45 journal entries spread over the 60 days, encrypted like real ones.
+  const journal: JournalRecord[] = []
+  let j = 0
+  for (let i = 0; i < DEMO_DAYS - 1; i++) {
+    if (rand() < 0.25) continue
+    const date = addDays(start, i)
+    const content = JOURNAL[j++ % JOURNAL.length]!
+    const sealed = await encryptText(key, JSON.stringify(content))
+    const t = fromKey(date).getTime() + 22 * 3600_000
+    journal.push({ id: `demo-j-${i}`, date, createdAt: t, updatedAt: t, iv: sealed.iv, ciphertext: sealed.ciphertext })
+  }
+
+  await db.transaction('rw', db.tables, async () => {
+    await Promise.all(db.tables.map((t) => t.clear()))
+    await db.profile.put(profile)
+    await db.yearlyGoals.bulkAdd(goals)
+    await db.milestones.bulkAdd(milestones)
+    await db.dailyGoals.bulkAdd(daily)
+    await db.moods.bulkAdd(moods)
+    await db.journalEntries.bulkAdd(journal)
+  })
+  keyStore.set(key)
+}
