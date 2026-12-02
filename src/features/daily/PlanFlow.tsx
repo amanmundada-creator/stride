@@ -5,6 +5,7 @@ import { useGoals } from '../../db/hooks'
 import { addDays, formatLong, todayKey } from '../../shared/dates'
 import type { YearlyGoal } from '../../shared/types'
 import { JournalEditor } from '../../journal/JournalEditor'
+import { MoodPicker } from '../mood/MoodPicker'
 import { Button } from '../../ui/Button'
 import { TopBar } from '../../ui/TopBar'
 import { cx } from '../../ui/cx'
@@ -86,7 +87,7 @@ export function PlanFlow() {
 
       {step === 'journal' && (
         <div className="fade-in flex flex-1 flex-col pb-8">
-          <JournalEditor date={todayKey()} saveLabel="Save and plan tomorrow" onSaved={() => setStep('goals')} onSkip={() => setStep('goals')} />
+          <JournalEditor date={todayKey()} above={<MoodPicker date={todayKey()} title="First, how are you feeling?" />} saveLabel="Save and plan tomorrow" onSaved={() => setStep('goals')} onSkip={() => setStep('goals')} />
         </div>
       )}
 

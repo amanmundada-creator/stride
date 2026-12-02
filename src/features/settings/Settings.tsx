@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { db, type ThemePref } from '../../db/schema'
 import { useProfile } from '../../db/hooks'
 import { seedDemo } from '../../db/demo'
@@ -9,10 +9,12 @@ import { setThemePref, useThemePref } from '../../app/theme'
 import { Button } from '../../ui/Button'
 import { Card } from '../../ui/Card'
 import { cx } from '../../ui/cx'
+import { Toggle } from '../../ui/Toggle'
+import { IconArrow } from '../../ui/icons'
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, children, id }: { title: string; children: React.ReactNode; id?: string }) {
   return (
-    <section className="mt-8">
+    <section className="mt-8 scroll-mt-6" id={id}>
       <h2 className="mb-3 font-display text-lg font-semibold">{title}</h2>
       {children}
     </section>
@@ -41,7 +43,7 @@ export function Settings() {
   const [busy, setBusy] = useState<string | null>(null)
   const [perm, setPerm] = useState(typeof Notification !== 'undefined' ? Notification.permission : 'denied')
   if (!profile) return null
-  const loadDemo = async () => { setBusy('demo'); await seedDemo(); setBusy(null); nav('/') }
+  const loadDemo = async () => { setBusy('demo'); localStorage.removeItem('stride.demoWellbeing'); await seedDemo(); setBusy(null); nav('/') }
 
   return (
     <div className="pt-8">
@@ -74,6 +76,33 @@ export function Settings() {
         </p>
         {perm === 'default' && (
           <Button variant="secondary" block className="mt-3" onClick={async () => setPerm(await Notification.requestPermission())}>Turn on phone notifications</Button>
+        )}
+      </Section>
+
+      <Section title="Mood and the coach" id="mood">
+        <Card>
+          <label className="flex cursor-pointer items-start justify-between gap-4">
+            <span>
+              <span className="block font-medium">Let the coach see my mood scores</span>
+              <span className="mt-1 block text-sm text-muted">Only the 1 to 5 score, never your journal. It can help the coach suggest lighter days when you&rsquo;re low. Off unless you turn it on.</span>
+            </span>
+            <Toggle checked={profile.aiMayReadMood} onChange={(v) => db.profile.update('me', { aiMayReadMood: v })} label="Let the coach see my mood scores" />
+          </label>
+        </Card>
+      </Section>
+
+      <Section title="Support">
+        <Link to="/support" className="flex items-center justify-between rounded-[22px] bg-surface p-5 ring-1 ring-line hoverable">
+          <span>
+            <span className="block font-medium">Someone to talk to</span>
+            <span className="text-sm text-muted">Free, confidential helplines in India</span>
+          </span>
+          <IconArrow className="text-accent-text" />
+        </Link>
+        {profile.demo && (
+          <Button variant="ghost" block className="mt-2" onClick={() => { localStorage.setItem('stride.demoWellbeing', '1'); localStorage.removeItem('stride.wellbeingSnoozeUntil'); nav('/') }}>
+            Demo: preview the wellbeing check on Today
+          </Button>
         )}
       </Section>
 

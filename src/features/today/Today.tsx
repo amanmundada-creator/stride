@@ -13,6 +13,8 @@ import { formatPercent, progressFor } from '../goals/goalsRepo'
 import { ReminderBanners } from '../reminders/ReminderBanners'
 import { streakMessage } from '../streaks/streaks'
 import { useStreak } from '../streaks/useStreak'
+import { MoodPicker } from '../mood/MoodPicker'
+import { WellbeingCard } from '../wellbeing/WellbeingCard'
 
 function greeting(h = new Date().getHours()) {
   if (h < 5) return 'Still up'
@@ -76,7 +78,7 @@ export function Today() {
       <p className="text-sm text-muted">{formatLong(today)}</p>
       <h1 className="font-display text-[32px] leading-tight font-semibold">{greeting(hour)}, {profile.name}</h1>
 
-      <div className="mt-5"><ReminderBanners /></div>
+      <div className="mt-5 space-y-3"><WellbeingCard /><ReminderBanners /></div>
 
       <Card className="mt-4 flex items-center gap-5">
         <ProgressRing value={todays.length ? doneCount / 3 : 0} size={104} label={`${doneCount} of 3 done today`}>
@@ -115,6 +117,8 @@ export function Today() {
           <IconArrow className="text-accent-text" />
         </Link>
       )}
+
+      <Card className="mt-8"><MoodPicker date={today} /></Card>
 
       <h2 className="mt-8 mb-3 font-display text-xl font-semibold">Tonight</h2>
       {tomorrows?.length ? (

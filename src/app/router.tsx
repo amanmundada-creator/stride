@@ -6,6 +6,8 @@ import { GoalDetail, GoalsList, NewGoal } from '../features/goals/GoalsScreens'
 import { PlanFlow } from '../features/daily/PlanFlow'
 import { JournalHome, JournalRead, JournalWrite } from '../features/journal/JournalScreens'
 import { Settings } from '../features/settings/Settings'
+import { Support } from '../features/wellbeing/Support'
+import { YearInReview } from '../features/review/YearInReview'
 
 export const router = createBrowserRouter([
   { path: '/welcome', element: <Onboarding /> },
@@ -29,6 +31,8 @@ export const router = createBrowserRouter([
           { path: 'plan', element: <PlanFlow /> },
           { path: 'journal/write', element: <JournalWrite /> },
           { path: 'journal/:id', element: <JournalRead /> },
+          { path: 'support', element: <Support /> },
+          { path: 'review', element: <YearInReview /> },
         ],
       },
     ],

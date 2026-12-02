@@ -7,7 +7,7 @@ import { daysBetween, fromKey, monthName, todayKey } from '../../shared/dates'
 import { Button } from '../../ui/Button'
 import { Card } from '../../ui/Card'
 import { TopBar } from '../../ui/TopBar'
-import { IconPlus } from '../../ui/icons'
+import { IconArrow, IconPlus } from '../../ui/icons'
 import { cx } from '../../ui/cx'
 import { CATEGORIES } from './categories'
 import { GoalBuilder } from './GoalBuilder'
@@ -40,6 +40,13 @@ export function GoalsList() {
           <IconPlus width={20} height={20} /> Add
         </Link>
       </header>
+      <Link to="/review" className="mb-4 flex items-center justify-between rounded-[22px] bg-accent-soft px-5 py-4 hoverable">
+        <span>
+          <span className="block font-display text-lg font-semibold">Your year so far</span>
+          <span className="text-sm text-muted">Mood trends, best days, what&rsquo;s working</span>
+        </span>
+        <IconArrow className="text-accent-text" />
+      </Link>
       <ul className="space-y-3">
         {goals?.map((g) => {
           const p = progressFor(g, done.get(g.id) ?? 0)

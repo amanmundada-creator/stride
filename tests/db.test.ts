@@ -81,3 +81,27 @@ describe('demo seed', () => {
     expect(a).toEqual(b)
   })
 })
+
+describe('mood', () => {
+  it('keeps one mood per day, separate from the journal', async () => {
+    const { setMood } = await import('../src/features/mood/moodRepo')
+    await setMood(todayKey(), 2)
+    await setMood(todayKey(), 4)
+    const all = await db.moods.toArray()
+    expect(all).toHaveLength(1)
+    expect(all[0]!.level).toBe(4)
+    expect(await db.journalEntries.count()).toBe(0)
+  })
+
+  it('journal entries with prompts round-trip through the repo', async () => {
+    const { createCryptoMeta } = await import('../src/journal/crypto')
+    const { saveEntry, loadEntry } = await import('../src/journal/repo')
+    const { key } = await createCryptoMeta('pw-123456', 1000)
+    keyStore.set(key)
+    const id = await saveEntry(todayKey(), { body: 'hello', prompts: { wentWell: 'run', drained: 'exams' } })
+    const id2 = await saveEntry(todayKey(), { body: 'hello, edited' }, id)
+    expect(id2).toBe(id)
+    expect(await loadEntry(id)).toMatchObject({ body: 'hello, edited' })
+    expect(await db.journalEntries.count()).toBe(1)
+  })
+})
