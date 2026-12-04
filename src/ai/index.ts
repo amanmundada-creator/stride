@@ -5,3 +5,4 @@ export type { AiCoach, DayDraft, CoachInput, CoachPreferences, DailySuggestion, 
 export { MockCoach } from './mockCoach'
 export { COACH_SYSTEM_PROMPT, buildCoachUserMessage, finalizeCoachNote, isStruggling, ruleBasedNote, validateSummary, type CoachPurpose, type CoachSummary } from './coachNote'
 export { checkGoalSafety, isSafeCoachText, type SafetyResult } from './guardrails'
+export { describePatterns, type PatternInsight } from './patterns'

@@ -2,12 +2,10 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, type StoredSuggestion } from '../../db/schema'
-import { addDays, formatShort, fromKey, todayKey, weekKey } from '../../shared/dates'
+import { todayKey, weekKey } from '../../shared/dates'
 import { Button } from '../../ui/Button'
 import { Card } from '../../ui/Card'
-import { TopBar } from '../../ui/TopBar'
 import { IconCheck, IconChevron } from '../../ui/icons'
-import { CoachNote } from './CoachNote'
 import { decide, refreshWeekly } from './suggestionsRepo'
 
 const ORDER: StoredSuggestion['kind'][] = ['lighter_week', 'ease', 'raise', 'avoid_day', 'move_reminder', 'add_step']
@@ -60,43 +58,31 @@ function SuggestionCard({ s }: { s: StoredSuggestion }) {
   )
 }
 
-export function CoachScreen() {
-  return (
-    <div className="pb-10">
-      <TopBar title="This week’s check-in" />
-      <CoachBody />
-    </div>
-  )
-}
-
-function CoachBody() {
+/** Coach adjustments for this week: approve or reject, each with "Why am I seeing this?". Lives in the Sunday review. */
+export function WeeklyAdjustments() {
   const today = todayKey()
   const wk = weekKey(today)
   const [ready, setReady] = useState(false)
   useEffect(() => { void refreshWeekly(today).finally(() => setReady(true)) }, [today])
   const list = useLiveQuery(() => db.suggestions.where('weekKey').equals(wk).toArray(), [wk])
-  const monday = addDays(today, -((fromKey(today).getDay() + 6) % 7))
+  // Arriving from a link to #adjustments (Today's card, the old /coach URL): scroll here once loaded.
+  useEffect(() => {
+    if (ready && list && window.location.hash === '#adjustments') document.getElementById('adjustments')?.scrollIntoView({ block: 'start' })
+  }, [ready, list])
 
+  if (!ready || !list) return <p className="mt-4 text-muted" aria-live="polite">Looking at your week&hellip;</p>
+  if (list.length === 0) {
+    return (
+      <Card className="mt-4">
+        <p className="font-display text-lg font-semibold">Nothing to change this week</p>
+        <p className="mt-1 text-muted">Your plan fits how things are going. Keep going.</p>
+      </Card>
+    )
+  }
   return (
-    <div>
-      <p className="text-muted">Week of {formatShort(monday)}. Ideas based on the last 7 days. Approve what fits; skip what doesn&rsquo;t.</p>
-      <div className="mt-5"><CoachNote purpose="weekly_review" /></div>
-      <h2 className="mt-8 font-display text-xl font-semibold">Adjustments for this week</h2>
-      <p className="mt-1 text-sm text-muted">Worked out on this device from which steps you completed.</p>
-
-      {!ready || !list ? (
-        <p className="mt-8 text-muted" aria-live="polite">Looking at your week&hellip;</p>
-      ) : list.length === 0 ? (
-        <Card className="mt-6">
-          <p className="font-display text-lg font-semibold">Nothing to change this week</p>
-          <p className="mt-1 text-muted">Your plan fits how things are going. Keep going.</p>
-        </Card>
-      ) : (
-        <ul className="mt-6 space-y-3">
-          {[...list].sort((a, b) => Number(a.status !== 'pending') - Number(b.status !== 'pending') || ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind)).map((s) => <SuggestionCard key={s.id} s={s} />)}
-        </ul>
-      )}
-    </div>
+    <ul className="mt-4 space-y-3">
+      {[...list].sort((a, b) => Number(a.status !== 'pending') - Number(b.status !== 'pending') || ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind)).map((s) => <SuggestionCard key={s.id} s={s} />)}
+    </ul>
   )
 }
 
@@ -111,10 +97,10 @@ function CoachTeaserInner() {
   const pending = useLiveQuery(() => db.suggestions.where('weekKey').equals(weekKey(today)).filter((s) => s.status === 'pending').count(), [today])
   if (!pending) return null
   return (
-    <Link to="/coach" className="fade-in mt-8 flex items-center justify-between gap-4 rounded-[22px] bg-surface p-5 lg:mt-0 ring-1 ring-line hoverable">
+    <Link to="/weekly#adjustments" className="fade-in mt-8 flex items-center justify-between gap-4 rounded-[22px] bg-surface p-5 lg:mt-0 ring-1 ring-line hoverable">
       <span>
-        <span className="block font-medium">Your weekly check-in</span>
-        <span className="block text-sm text-balance text-muted">{pending} idea{pending === 1 ? '' : 's'} from your coach for this week</span>
+        <span className="block font-medium">Your weekly review</span>
+        <span className="block text-sm text-balance text-muted">{pending} adjustment{pending === 1 ? '' : 's'} from your coach to look at</span>
       </span>
       <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-sm font-semibold text-accent-ink tnum">{pending}</span>
     </Link>

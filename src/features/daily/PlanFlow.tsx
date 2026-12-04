@@ -61,22 +61,22 @@ function CoachIdeas({ ideas, goals, canUse, onUse }: { ideas: DailySuggestion[];
   const [why, setWhy] = useState<string | null>(null)
   if (!ideas.length) return null
   return (
-    <section aria-labelledby="ideas-h" className="rounded-[22px] bg-accent-soft/60 p-4">
-      <h2 id="ideas-h" className="text-sm font-medium">Ideas from your coach</h2>
-      <ul className="mt-3 space-y-2">
+    <section aria-labelledby="ideas-h">
+      <h2 id="ideas-h" className="mb-2 font-display text-lg font-semibold">Ideas for tomorrow</h2>
+      <ul data-list className="divide-y divide-line overflow-hidden rounded-[22px] bg-surface ring-1 ring-line">
         {ideas.map((s) => (
-          <li key={s.title} className="rounded-2xl bg-surface ring-1 ring-line">
-            <div className="flex items-center gap-2 p-1 pl-4">
-              <span className="min-w-0 flex-1 py-2">
+          <li key={s.title} className="py-3 pr-3 pl-5">
+            <div className="flex items-center gap-3">
+              <span className="min-w-0 flex-1">
                 <span className="block font-medium leading-snug">{s.title}</span>
                 <span className="block truncate text-sm text-muted">{goals.find((g) => g.id === s.yearlyGoalId)?.title}</span>
               </span>
               <button type="button" disabled={!canUse} onClick={() => onUse(s)} aria-label={`Use: ${s.title}`}
-                className="h-11 shrink-0 rounded-xl bg-accent px-4 text-sm font-semibold text-accent-ink disabled:opacity-40">Use</button>
+                className="h-11 shrink-0 rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink disabled:opacity-40">Use</button>
             </div>
             <button type="button" onClick={() => setWhy(why === s.title ? null : s.title)} aria-expanded={why === s.title}
-              className="w-full px-4 pb-3 text-left text-xs font-medium text-accent-text">Why this?</button>
-            {why === s.title && <p className="fade-in px-4 pb-4 text-sm text-muted">{s.why}</p>}
+              className="mt-1 min-h-9 text-left text-xs font-medium text-accent-text">Why am I seeing this?</button>
+            {why === s.title && <p className="fade-in pb-1 text-sm text-muted">{s.why}</p>}
           </li>
         ))}
       </ul>

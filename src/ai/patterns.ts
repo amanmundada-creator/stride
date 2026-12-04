@@ -77,3 +77,38 @@ export function busiestWindow(hours: number[]): { start: number; share: number }
   }
   return best
 }
+
+export interface PatternInsight { kind: 'best_day' | 'hard_day' | 'time_window' | 'late_steps'; text: string; why: string }
+
+const hourName = (h: number) => `${h % 12 === 0 ? 12 : h % 12} ${h < 12 ? 'am' : 'pm'}`
+
+/**
+ * Plain-language patterns from the last 4 weeks of completions: which days and
+ * times steps get done or missed. Only reports what the data clearly shows.
+ */
+export function describePatterns(completions: DailyGoal[], today: DateKey): PatternInsight[] {
+  const month = inRange(completions, addDays(today, -28), addDays(today, -1))
+  if (month.length < 12) return []
+  const out: PatternInsight[] = []
+  const rates = weekdayRates(month).map((r, wd) => ({ ...r, wd })).filter((r) => r.planned >= 3)
+  if (rates.length >= 3) {
+    const best = rates.reduce((a, b) => (b.rate > a.rate ? b : a))
+    const hard = rates.reduce((a, b) => (b.rate < a.rate ? b : a))
+    if (best.rate >= 0.7) {
+      out.push({ kind: 'best_day', text: `${WEEKDAY_NAMES[best.wd]}s are your strongest day.`, why: `${best.done} of ${best.planned} steps done on ${WEEKDAY_NAMES[best.wd]}s over the last 4 weeks.` })
+    }
+    if (hard.wd !== best.wd && hard.rate <= 0.45) {
+      out.push({ kind: 'hard_day', text: `${WEEKDAY_NAMES[hard.wd]}s are harder. Lighter steps or a different day might fit better.`, why: `${hard.done} of ${hard.planned} steps done on ${WEEKDAY_NAMES[hard.wd]}s over the last 4 weeks.` })
+    }
+  }
+  const hours = month.filter((s) => s.completedAt).map((s) => new Date(s.completedAt!).getHours())
+  const win = busiestWindow(hours)
+  if (win && hours.length >= 8 && win.share >= 0.5) {
+    out.push({ kind: 'time_window', text: `You get most steps done between ${hourName(win.start)} and ${hourName(win.start + 2)}.`, why: `${Math.round(win.share * 100)}% of the ${hours.length} steps you finished in the last 4 weeks.` })
+  }
+  const late = hours.filter((h) => h >= 22 || h < 4).length
+  if (hours.length >= 8 && late / hours.length >= 0.3) {
+    out.push({ kind: 'late_steps', text: 'A lot of steps get done after 10 pm. Earlier slots might protect your sleep.', why: `${late} of ${hours.length} finished steps were after 10 pm.` })
+  }
+  return out
+}

@@ -18,6 +18,9 @@ import { buildCoachInput } from '../coach/buildCoachInput'
 import { getCoach } from '../coach/coach'
 import { setDailyGoals } from '../daily/dailyRepo'
 import { CoachNote } from '../coach/CoachNote'
+import { WeeklyAdjustments } from '../coach/CoachScreen'
+import { describePatterns } from '../../ai/patterns'
+import { useAllDailyGoals } from '../../db/hooks'
 
 export const mondayOf = (d: string) => addDays(d, -((fromKey(d).getDay() + 6) % 7))
 
@@ -38,10 +41,31 @@ function Reflection({ wk }: { wk: string }) {
       <PrivateHeader />
       <div><label htmlFor="worked" className="mb-2 block font-journal text-xl">What worked this week?</label>
         <textarea id="worked" rows={3} className={area} value={worked} onChange={(e) => { setWorked(e.target.value); setSaved(false) }} /></div>
-      <div><label htmlFor="change" className="mb-2 block font-journal text-xl">What do you want to change?</label>
+      <div><label htmlFor="change" className="mb-2 block font-journal text-xl">What didn&rsquo;t work?</label>
         <textarea id="change" rows={3} className={area} value={change} onChange={(e) => { setChange(e.target.value); setSaved(false) }} /></div>
       <Button type="submit" variant="secondary" block disabled={!(worked.trim() || change.trim()) || saved}>{saved ? 'Saved' : 'Save reflection'}</Button>
     </form>
+  )
+}
+
+/** Pattern learning: which days and times steps get done or missed, with the numbers behind each. */
+function PatternsPanel() {
+  const all = useAllDailyGoals()
+  const today = todayKey()
+  const insights = useMemo(() => (all ? describePatterns(all, today) : []), [all, today])
+  if (!insights.length) return null
+  return (
+    <section className="mt-8" aria-labelledby="patterns-h">
+      <h2 id="patterns-h" className="font-display text-xl font-semibold">Patterns from the last 4 weeks</h2>
+      <ul data-list className="mt-3 divide-y divide-line overflow-hidden rounded-[22px] bg-surface ring-1 ring-line">
+        {insights.map((p) => (
+          <li key={p.kind} className="px-5 py-4">
+            <p className="font-medium">{p.text}</p>
+            <p className="mt-0.5 text-sm text-muted">{p.why}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 
@@ -71,7 +95,7 @@ export function WeeklyReview() {
   return (
     <div className="pb-10">
       <TopBar title="Weekly review" />
-      <p className="text-muted">Week of {formatShort(monday)}. Ten quiet minutes to look back and set up next week.</p>
+      <p className="text-muted">Week of {formatShort(monday)}. Ten quiet minutes to look back and set up next week.{fromKey(today).getDay() !== 0 && ' Best on Sundays, but you can look back any time.'}</p>
 
       {stats && (
         <Card className="mt-5">
@@ -85,12 +109,20 @@ export function WeeklyReview() {
         </Card>
       )}
 
+      <PatternsPanel />
+
       <section className="mt-8"><Reflection wk={wk} /></section>
+
+      <section id="adjustments" className="mt-10 scroll-mt-20">
+        <h2 className="font-display text-xl font-semibold">Adjustments from your coach</h2>
+        <p className="mt-1 text-sm text-muted">Approve what fits; skip what doesn&rsquo;t. Nothing changes until you approve.</p>
+        <WeeklyAdjustments />
+      </section>
 
       <section className="mt-10">
         <h2 className="font-display text-xl font-semibold">Next week</h2>
         <div className="mt-3"><CoachNote purpose="weekly_review" /></div>
-        <p className="mt-1 text-muted">Your coach drafts three steps for each day, based on your best days. Change anything later, day by day.</p>
+        <p className="mt-4 text-muted">Your coach drafts three steps for each day, based on your best days. Change anything later, day by day.</p>
         {!draft ? (
           <Button block className="mt-4" disabled={drafting} onClick={async () => {
             setDrafting(true)

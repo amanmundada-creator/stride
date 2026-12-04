@@ -5,9 +5,15 @@ import { db } from '../../db/schema'
 import { useProfile } from '../../db/hooks'
 import { todayKey } from '../../shared/dates'
 import { IconBell, IconClose } from '../../ui/icons'
-import { checkReminders, REMINDER_COPY } from './reminders'
+import { checkReminders, copyFor, scheduleReminders } from './reminders'
 
 export function useReminderClock() {
+  const profile = useProfile()
+  const remindersJson = JSON.stringify(profile?.reminders ?? [])
+  // Re-schedule ahead whenever reminders change (only does anything where timed notifications exist).
+  useEffect(() => {
+    void scheduleReminders(JSON.parse(remindersJson))
+  }, [remindersJson])
   useEffect(() => {
     void checkReminders()
     const t = setInterval(() => void checkReminders(), 20_000)
@@ -26,7 +32,7 @@ export function ReminderBanners() {
       {fires.map((f) => {
         const r = profile.reminders.find((x) => x.id === f.reminderId)
         if (!r) return null
-        const copy = REMINDER_COPY[r.kind]
+        const copy = copyFor(r)
         return (
           <div key={f.id} role="status" className="fade-in flex items-center gap-3 rounded-2xl bg-accent-soft py-2 pr-1 pl-4 text-ink">
             <IconBell className="shrink-0 text-accent-text" />

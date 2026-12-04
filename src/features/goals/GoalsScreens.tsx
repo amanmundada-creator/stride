@@ -38,11 +38,10 @@ export function GoalsList() {
         </Link>
       </header>
       <nav aria-label="Look back and plan" className="mb-6">
-        <ul data-list className="divide-y divide-line overflow-hidden rounded-[22px] bg-surface ring-1 ring-line lg:grid lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+        <ul data-list className="divide-y divide-line overflow-hidden rounded-[22px] bg-surface ring-1 ring-line lg:grid lg:grid-cols-3 lg:divide-x lg:divide-y-0">
           {[
             { to: '/review', title: 'Your year so far', sub: 'Mood, best days, what works' },
-            { to: '/weekly', title: 'Weekly review', sub: 'Look back, plan next week' },
-            { to: '/coach', title: 'Coach ideas', sub: 'Adjustments to approve' },
+            { to: '/weekly', title: 'Weekly review', sub: 'Patterns, adjustments, next week' },
             { to: '/resources', title: 'Reading', sub: 'Short, practical tips' },
           ].map((l) => (
             <li key={l.to}>

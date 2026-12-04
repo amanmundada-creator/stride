@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router'
+import { Navigate, createBrowserRouter } from 'react-router'
 import { FlowLayout, RequireProfile, TabLayout } from './AppLayout'
 import { Onboarding } from '../features/onboarding/Onboarding'
 import { Today } from '../features/today/Today'
@@ -8,7 +8,6 @@ import { JournalHome, JournalRead, JournalWrite } from '../features/journal/Jour
 import { Settings } from '../features/settings/Settings'
 import { Support } from '../features/wellbeing/Support'
 import { YearInReview } from '../features/review/YearInReview'
-import { CoachScreen } from '../features/coach/CoachScreen'
 import { RoutineScreen } from '../features/routines/RoutineScreen'
 import { HabitsScreen } from '../features/habits/HabitsScreen'
 import { FocusScreen } from '../features/focus/FocusScreen'
@@ -41,7 +40,7 @@ export const router = createBrowserRouter([
           { path: 'journal/:id', element: <JournalRead /> },
           { path: 'support', element: <Support /> },
           { path: 'review', element: <YearInReview /> },
-          { path: 'coach', element: <CoachScreen /> },
+          { path: 'coach', element: <Navigate to="/weekly#adjustments" replace /> },
           { path: 'routine/:kind', element: <RoutineScreen /> },
           { path: 'habits', element: <HabitsScreen /> },
           { path: 'focus', element: <FocusScreen /> },

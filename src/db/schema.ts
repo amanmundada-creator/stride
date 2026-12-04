@@ -8,10 +8,12 @@ export type ThemePref = 'system' | 'light' | 'dark'
 
 export interface Reminder {
   id: string
-  kind: 'morning' | 'evening'
+  kind: 'morning' | 'evening' | 'custom'
   label: string
   time: string // HH:MM, local
   enabled: boolean
+  /** Days it repeats on, 0 = Monday. Missing means every day. */
+  days?: number[]
 }
 
 export interface Partner { name: string; code: string; connectedAt: number }

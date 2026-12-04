@@ -9,6 +9,7 @@ import { setThemePref, useThemePref } from '../../app/theme'
 import { Button } from '../../ui/Button'
 import { Card } from '../../ui/Card'
 import { cx } from '../../ui/cx'
+import { RemindersSettings } from '../reminders/RemindersSettings'
 import { BackupCard } from '../backup/BackupCard'
 import { ProgressCard } from '../badges/ProgressCard'
 import { IconArrow } from '../../ui/icons'
@@ -42,8 +43,7 @@ export function Settings() {
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [confirmDemo, setConfirmDemo] = useState(false)
   const [busy, setBusy] = useState<string | null>(null)
-  const [perm, setPerm] = useState(typeof Notification !== 'undefined' ? Notification.permission : 'denied')
-  if (!profile) return null
+    if (!profile) return null
   const loadDemo = async () => { setBusy('demo'); localStorage.removeItem('stride.demoWellbeing'); await seedDemo(); setBusy(null); nav('/') }
 
   return (
@@ -58,27 +58,7 @@ export function Settings() {
       </Section>
 
       <Section title="Reminders">
-        <Card className="space-y-1 p-2">
-          {profile.reminders.map((r) => (
-            <div key={r.id} className="flex items-center gap-3 rounded-2xl p-2 pl-3">
-              <label className="flex flex-1 cursor-pointer items-center gap-3">
-                <input type="checkbox" className="size-5 shrink-0 accent-[var(--accent)]" checked={r.enabled}
-                  onChange={(e) => db.profile.update('me', { reminders: profile.reminders.map((x) => (x.id === r.id ? { ...x, enabled: e.target.checked } : x)) })} />
-                <span className="font-medium">{r.label}</span>
-              </label>
-              <input type="time" aria-label={`${r.label} time`} value={r.time}
-                onChange={(e) => db.profile.update('me', { reminders: profile.reminders.map((x) => (x.id === r.id ? { ...x, time: e.target.value } : x)) })}
-                className="h-12 rounded-xl bg-surface-2 px-3 text-ink" />
-            </div>
-          ))}
-        </Card>
-        <p className="mt-3 text-sm text-muted">
-          {perm === 'granted' ? 'Phone notifications are on.' : perm === 'denied' ? 'Phone notifications are blocked in your browser settings. You’ll still see reminders inside the app.' : 'Reminders show inside the app.'}
-          {' '}They fire while Stride is open or running in the background.
-        </p>
-        {perm === 'default' && (
-          <Button variant="secondary" block className="mt-3" onClick={async () => setPerm(await Notification.requestPermission())}>Turn on phone notifications</Button>
-        )}
+        <RemindersSettings reminders={profile.reminders} />
       </Section>
 
       <Section title="Support">
@@ -104,9 +84,9 @@ export function Settings() {
 
       <Section title="How your privacy works">
         <Card className="space-y-3 text-[15px] leading-relaxed">
-          <p><strong>Everything lives on this device.</strong> Stride has no server and no account. Nothing you enter leaves your phone unless you export it.</p>
+          <p><strong>Everything lives on this device.</strong> There&rsquo;s no account and no cloud copy of your data. Your goals, steps, habits and journal stay in this browser unless you export them.</p>
           <p><strong>Your journal is encrypted.</strong> Before an entry is saved, it&rsquo;s scrambled with a key made from your passphrase. Without the passphrase it&rsquo;s unreadable. We never store the passphrase, so if you forget it, entries can&rsquo;t be recovered.</p>
-          <p><strong>The AI coach never sees your journal.</strong> It only gets your goals and which steps you completed. It sees mood scores only if you allow it.</p>
+          <p><strong>The AI coach never sees your journal or mood.</strong> For its written note, Stride sends only your goal titles, how many steps you planned and finished in the last two weeks, and your streak to Stride&rsquo;s server, which asks Claude (by Anthropic) to write it. Nothing is saved on the server. If the server isn&rsquo;t available, a built-in coach on your phone writes the note instead.</p>
           <p><strong>No tracking.</strong> No analytics, no ads, no third-party scripts.</p>
           <p className="text-muted">Goals, steps and settings are stored unencrypted on this device so the app can show them without a passphrase.</p>
         </Card>
