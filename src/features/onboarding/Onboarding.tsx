@@ -123,7 +123,7 @@ export function Onboarding() {
             const { key, meta } = await createCryptoMeta(pass)
             await db.profile.put({
               id: 'me', name: name.trim(), age: ageNum, createdAt: Date.now(), onboarded: false, demo: false,
-              aiMayReadMood: false, lockAfterMinutes: 5, reminders, cryptoMeta: meta,
+              lockAfterMinutes: 5, reminders, cryptoMeta: meta,
             })
             keyStore.set(key)
             setPass(''); setPass2('')

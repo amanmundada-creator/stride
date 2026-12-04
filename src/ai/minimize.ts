@@ -15,7 +15,6 @@ export function minimizeInput(input: CoachInput): CoachInput {
       id: c.id, date: c.date, yearlyGoalId: c.yearlyGoalId, title: c.title, order: c.order, source: c.source, completedAt: c.completedAt,
     })),
   }
-  if (input.moods) out.moods = input.moods.map((m) => ({ id: m.id, date: m.date, level: m.level, at: m.at }))
   if (input.preferences) {
     out.preferences = {
       avoidDays: input.preferences.avoidDays.map((a) => ({ goalId: a.goalId, weekday: a.weekday })),

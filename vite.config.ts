@@ -37,10 +37,11 @@ export default defineConfig({
       },
     }),
   ],
-  server: { port: 5190 },
+  // The coach server (server/index.ts) runs on 8787; the dev server forwards /api to it.
+  server: { port: 5190, proxy: { '/api': 'http://localhost:8787' } },
   test: {
     environment: 'node',
-    include: ['src/**/*.test.ts', 'tests/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'tests/**/*.test.ts', 'server/**/*.test.ts'],
     setupFiles: ['tests/setup.ts'],
   },
 })

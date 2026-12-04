@@ -98,18 +98,19 @@ export class MockCoach implements AiCoach {
     const week = lastWeek(input.completions, today)
     const month = inRange(input.completions, addDays(today, -28), addDays(today, -1))
 
-    // Mood is only considered when the user allowed it (input.moods is absent otherwise).
-    const recentMoods = input.moods?.filter((m) => m.date >= addDays(today, -7) && m.date < today) ?? []
-    const moodAvg = recentMoods.length ? recentMoods.reduce((s, m) => s + m.level, 0) / recentMoods.length : null
-    const lowMood = moodAvg != null && recentMoods.length >= 4 && moodAvg <= 2.3
+    // A sharp drop in completions suggests a heavy week. Mood is never used: it never reaches the coach.
+    const prevWeek = inRange(input.completions, addDays(today, -14), addDays(today, -8))
+    const nowRate = rate(week)
+    const prevRate = rate(prevWeek)
+    const lowWeek = nowRate.planned >= 5 && nowRate.rate <= 0.35 && prevRate.planned >= 5 && prevRate.rate - nowRate.rate >= 0.3
 
-    if (lowMood) {
+    if (lowWeek) {
       out.push({
         id: `${wk}:lighter_week`, weekKey: wk, kind: 'lighter_week',
         title: 'Make the next few days lighter?',
         detail: 'Your coach will suggest smaller steps until next week. Your streak and progress stay as they are.',
-        why: 'You let the coach see your mood scores, and they’ve been low this week. Smaller steps are easier to keep when energy is low, and keeping some going matters more than size.',
-        evidence: [`Average mood last 7 days: ${moodAvg!.toFixed(1)} of 5 (${recentMoods.length} check-ins)`],
+        why: `You finished ${pct(nowRate.rate)} of your steps in the last 7 days, down from ${pct(prevRate.rate)} the week before. When a week gets heavy, smaller steps are easier to keep, and keeping some going matters more than size.`,
+        evidence: [`Last 7 days: ${nowRate.done} of ${nowRate.planned} steps done`, `The 7 days before: ${prevRate.done} of ${prevRate.planned}`],
         payload: { kind: 'lighter_week' },
       })
     }
@@ -120,7 +121,7 @@ export class MockCoach implements AiCoach {
       const m = milestoneFor(goal, input.milestones, today)
       const started = goal.startDate <= addDays(today, -7)
 
-      if (m && r.planned >= 3 && r.rate >= 0.8 && !lowMood) {
+      if (m && r.planned >= 3 && r.rate >= 0.8 && !lowWeek) {
         const unit = unitOf(m.metricLabel)
         const step = stepOf(unit)
         const cap = unit === 'nights' || unit === 'days' ? 7 : Infinity

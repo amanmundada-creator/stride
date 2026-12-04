@@ -17,6 +17,7 @@ import type { DailySuggestion } from '../../ai/types'
 import { GuardNotice } from '../goals/GuardNotice'
 import { buildCoachInput } from '../coach/buildCoachInput'
 import { getCoach } from '../coach/coach'
+import { CoachNote } from '../coach/CoachNote'
 
 type Step = 'journal' | 'goals' | 'done'
 
@@ -147,6 +148,7 @@ export function PlanFlow() {
           }}
         >
           <p className="text-muted">{formatLong(target)}. Pick three small steps, each tied to a yearly goal. Small enough that you&rsquo;d do them on a tired day.</p>
+          <CoachNote purpose="plan_tomorrow" title="Your coach on tomorrow" />
           <CoachIdeas
             ideas={ideas.filter((s) => !drafts.some((d) => d.title.trim() === s.title))}
             goals={goals}

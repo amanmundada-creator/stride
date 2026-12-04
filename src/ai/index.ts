@@ -3,5 +3,5 @@
 // proves no journal text can reach it.
 export type { AiCoach, DayDraft, CoachInput, CoachPreferences, DailySuggestion, GoalPlan, Suggestion, SuggestionKind, SuggestionPayload } from './types'
 export { MockCoach } from './mockCoach'
-export { LlmCoach, type LlmCoachOptions } from './llmCoach'
+export { COACH_SYSTEM_PROMPT, buildCoachUserMessage, finalizeCoachNote, isStruggling, ruleBasedNote, validateSummary, type CoachPurpose, type CoachSummary } from './coachNote'
 export { checkGoalSafety, isSafeCoachText, type SafetyResult } from './guardrails'

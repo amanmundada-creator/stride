@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { MockCoach } from './mockCoach'
-import { LlmCoach } from './llmCoach'
 import { addDays, fromKey } from '../shared/dates'
-import type { DailyGoal, Milestone, MoodEntry, YearlyGoal } from '../shared/types'
+import type { DailyGoal, Milestone, YearlyGoal } from '../shared/types'
 import type { CoachInput } from './types'
 
 const TODAY = '2026-12-02' // Wednesday
@@ -71,15 +70,14 @@ describe('MockCoach.weekly', () => {
     expect(out.find((s) => s.kind === 'move_reminder')?.payload).toMatchObject({ time: '06:00' })
   })
 
-  it('only considers mood when mood is shared', async () => {
-    const steps = lastWeekDays.slice(0, 5).map((d) => step('run', d, true))
-    const moods: MoodEntry[] = lastWeekDays.map((d, i) => ({ id: `m${i}`, date: d, level: 2, at: 0 }))
-    const without = await coach.weekly({ goals: [run], milestones: ms, completions: steps }, TODAY)
-    const withMood = await coach.weekly({ goals: [run], milestones: ms, completions: steps, moods }, TODAY)
-    expect(without.some((s) => s.kind === 'lighter_week')).toBe(false)
-    expect(without.some((s) => s.kind === 'raise')).toBe(true)
-    expect(withMood[0]!.kind).toBe('lighter_week')
-    expect(withMood.some((s) => s.kind === 'raise')).toBe(false) // never push harder in a low week
+  it('suggests a lighter week after a sharp drop in completions, and never pushes harder then', async () => {
+    const before = [...Array(7).keys()].map((i) => step('run', addDays(TODAY, -14 + i), true))
+    const now = lastWeekDays.slice(0, 6).map((d, i) => step('run', d, i === 0))
+    const out = await coach.weekly({ goals: [run], milestones: ms, completions: [...before, ...now] }, TODAY)
+    expect(out[0]!.kind).toBe('lighter_week')
+    expect(out[0]!.why).toMatch(/down from/)
+    expect(out[0]!.why).not.toMatch(/mood/i)
+    expect(out.some((s) => s.kind === 'raise')).toBe(false)
   })
 
   it('returns at most 4 suggestions, each with a why', async () => {
@@ -134,40 +132,5 @@ describe('MockCoach.plan', () => {
     expect(plan.bestDays).toHaveLength(4)
     expect(plan.bestDaysFromHistory).toBe(false)
     expect(plan.howBuilt.join(' ')).toMatch(/doing it sometimes/)
-  })
-})
-
-describe('LlmCoach adapter', () => {
-  const run = goal('run', 'fitness', 5)
-  const ms = months('run', 'Active minutes a week', Array(12).fill(60))
-  const input: CoachInput = { goals: [run], milestones: ms, completions: [] }
-  const reply = (body: unknown) => (async () => new Response(JSON.stringify(body), { status: 200 })) as typeof fetch
-  const sugg = (to: number, why = 'You did 5 of 5.') => ({ title: 'Raise it?', why, payload: { kind: 'raise', goalId: 'run', monthIndex: 2, from: 60, to, metricLabel: 'Active minutes a week' } })
-
-  it('accepts a valid, safe suggestion', async () => {
-    const out = await new LlmCoach({ endpoint: '/x', fetchImpl: reply([sugg(65)]) }).weekly(input, TODAY)
-    expect(out).toHaveLength(1)
-    expect(out[0]!.payload).toMatchObject({ to: 65 })
-  })
-
-  it('rejects a raise bigger than 10%', async () => {
-    const out = await new LlmCoach({ endpoint: '/x', fetchImpl: reply([sugg(90)]) }).weekly(input, TODAY)
-    expect(out).toHaveLength(0)
-  })
-
-  it('rejects anything mentioning calories', async () => {
-    const out = await new LlmCoach({ endpoint: '/x', fetchImpl: reply([sugg(65, 'Also aim for 1400 kcal.')]) }).weekly(input, TODAY)
-    expect(out).toHaveLength(0)
-  })
-
-  it('rejects mood-based suggestions when mood is not shared', async () => {
-    const out = await new LlmCoach({ endpoint: '/x', fetchImpl: reply([{ title: 'Lighter?', why: 'Low mood.', payload: { kind: 'lighter_week' } }]) }).weekly(input, TODAY)
-    expect(out).toHaveLength(0)
-  })
-
-  it('falls back to the rule-based coach when the endpoint fails', async () => {
-    const failing = (async () => { throw new Error('offline') }) as typeof fetch
-    const out = await new LlmCoach({ endpoint: '/x', fetchImpl: failing }).daily({ ...input, goals: [run, goal('b', 'study', 4)] }, TODAY)
-    expect(out).toHaveLength(3)
   })
 })

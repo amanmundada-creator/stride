@@ -93,7 +93,7 @@ export async function seedDemo(iterations?: number) {
 
   const profile: Profile = {
     id: 'me', name: 'Aarav', age: 17, createdAt: fromKey(start).getTime(), onboarded: true, demo: true,
-    aiMayReadMood: false, lockAfterMinutes: 5, reminders: defaultReminders(), cryptoMeta: meta,
+    lockAfterMinutes: 5, reminders: defaultReminders(), cryptoMeta: meta,
     inviteCode: 'STR-AR7K',
     partner: { name: 'Riya', code: 'STR-RY4M', connectedAt: fromKey(addDays(start, 10)).getTime() },
   }

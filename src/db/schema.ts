@@ -23,7 +23,6 @@ export interface Profile {
   createdAt: number
   onboarded: boolean
   demo: boolean
-  aiMayReadMood: boolean
   lockAfterMinutes: number
   reminders: Reminder[]
   cryptoMeta: CryptoMeta

@@ -1,6 +1,6 @@
-// Everything the coach can see and say. Only goal data, completion data, the
-// coach's own approved preferences, and (if allowed) mood scores. Never journal text.
-import type { DailyGoal, DateKey, Milestone, MoodEntry, YearlyGoal } from '../shared/types'
+// Everything the coach can see and say. Only goal data, completion data and the
+// coach's own approved preferences. Never journal text, never mood.
+import type { DailyGoal, DateKey, Milestone, YearlyGoal } from '../shared/types'
 
 export interface CoachPreferences {
   /** Days the user agreed not to plan a goal on (0 = Monday). */
@@ -15,8 +15,6 @@ export interface CoachInput {
   goals: YearlyGoal[]
   milestones: Milestone[]
   completions: DailyGoal[]
-  /** Present only when the user has switched on "Let the coach see my mood scores". */
-  moods?: MoodEntry[]
   preferences?: CoachPreferences
 }
 

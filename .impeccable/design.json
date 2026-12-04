@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T15:25:41+00:00",
+  "generatedAt": "2026-12-04T16:06:34+00:00",
   "title": "Design System: Stride",
   "extensions": {
     "colorMeta": {
-      "lilac-ground": {
+      "dawn-paper": {
         "role": "neutral",
-        "displayName": "Lilac Ground",
-        "canonical": "#fbf8ff",
+        "displayName": "Dawn Paper",
+        "canonical": "#fffcf8",
         "tonalRamp": [
-          "#0c0a0e",
-          "#252328",
-          "#413e44",
-          "#5f5c62",
-          "#817f85",
-          "#a6a3aa",
-          "#ccc9d0",
-          "#f0edf4"
+          "#0d0b08",
+          "#282623",
+          "#474541",
+          "#686662",
+          "#8b8985",
+          "#b0adaa",
+          "#d3d0cd",
+          "#f1eeea"
         ]
       },
       "surface": {
@@ -25,88 +25,88 @@
         "canonical": "#ffffff",
         "tonalRamp": [
           "#0b0b0b",
-          "#242424",
-          "#404040",
-          "#5d5d5d",
-          "#808080",
-          "#a4a4a4",
-          "#cacaca",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
           "#eeeeee"
         ]
       },
-      "lilac-surface-2": {
+      "surface-2": {
         "role": "neutral",
-        "displayName": "Lilac Surface 2",
-        "canonical": "#f1ecfb",
+        "displayName": "Surface 2",
+        "canonical": "#f4eff9",
         "tonalRamp": [
-          "#0d0913",
-          "#26222d",
-          "#413d49",
-          "#5f5b68",
-          "#827e8b",
-          "#a7a2b0",
-          "#cdc8d6",
-          "#f1ecfb"
+          "#0d0a10",
+          "#28252c",
+          "#47434b",
+          "#68646d",
+          "#8b8790",
+          "#b0acb5",
+          "#d3cfd8",
+          "#f1ecf6"
         ]
       },
-      "lilac-line": {
+      "line": {
         "role": "neutral",
-        "displayName": "Lilac Line",
-        "canonical": "#e4dcf3",
+        "displayName": "Line",
+        "canonical": "#ebe4f0",
         "tonalRamp": [
-          "#0e0816",
-          "#272031",
-          "#433c4e",
-          "#615a6d",
-          "#837c91",
-          "#a8a0b6",
-          "#cec6dd",
-          "#f1ebfe"
+          "#0e0911",
+          "#29242d",
+          "#48424c",
+          "#69636e",
+          "#8d8691",
+          "#b2abb6",
+          "#d5ceda",
+          "#f2ebf7"
         ]
       },
-      "night-ink": {
+      "ink": {
         "role": "neutral",
-        "displayName": "Night Ink",
-        "canonical": "#1e1633",
+        "displayName": "Ink",
+        "canonical": "#1a1430",
         "tonalRamp": [
-          "#0d051f",
-          "#261e3c",
-          "#413a5a",
-          "#5f587a",
-          "#827a9e",
-          "#a69ec4",
-          "#ccc4ec",
-          "#efebff"
+          "#0c061f",
+          "#27213e",
+          "#454060",
+          "#666183",
+          "#8984a8",
+          "#ada9ce",
+          "#d0cbf2",
+          "#eeecff"
         ]
       },
-      "dusk-muted": {
+      "muted": {
         "role": "neutral",
-        "displayName": "Dusk Muted",
-        "canonical": "#5e5577",
+        "displayName": "Muted",
+        "canonical": "#5d566b",
         "tonalRamp": [
-          "#0e051f",
-          "#271e3b",
-          "#423a5a",
-          "#605779",
-          "#837a9e",
-          "#a79ec4",
-          "#cdc4eb",
-          "#f0ebff"
+          "#0e0717",
+          "#292335",
+          "#484155",
+          "#696277",
+          "#8c859b",
+          "#b1a9c1",
+          "#d4cce5",
+          "#f1ebff"
         ]
       },
       "violet": {
         "role": "primary",
-        "displayName": "Dawn Violet",
-        "canonical": "#6d4ae0",
+        "displayName": "Electric Violet",
+        "canonical": "#6236ff",
         "tonalRamp": [
-          "#0d002f",
-          "#260562",
-          "#42159d",
-          "#5f37cd",
-          "#7f60f7",
-          "#a095f8",
-          "#c7c3ff",
-          "#edecfe"
+          "#0a0030",
+          "#230170",
+          "#4012b3",
+          "#5d2cf8",
+          "#7b72fb",
+          "#a1a3fd",
+          "#c9ccfe",
+          "#ebedff"
         ]
       },
       "violet-ink": {
@@ -115,42 +115,42 @@
         "canonical": "#ffffff",
         "tonalRamp": [
           "#0b0b0b",
-          "#242424",
-          "#404040",
-          "#5d5d5d",
-          "#808080",
-          "#a4a4a4",
-          "#cacaca",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
           "#eeeeee"
         ]
       },
       "violet-text": {
         "role": "primary",
         "displayName": "Violet Text",
-        "canonical": "#5a37cf",
+        "canonical": "#5126f0",
         "tonalRamp": [
-          "#0c0030",
-          "#240664",
-          "#4100aa",
-          "#5a38d0",
-          "#7a61f9",
-          "#9d96fa",
-          "#c5c4fb",
-          "#ecedfe"
+          "#090035",
+          "#200470",
+          "#3a18b4",
+          "#5632f8",
+          "#7574fb",
+          "#9da4fe",
+          "#c7cdfe",
+          "#ebedff"
         ]
       },
       "violet-soft": {
         "role": "primary",
         "displayName": "Violet Haze",
-        "canonical": "#ece6fd",
+        "canonical": "#ede6ff",
         "tonalRamp": [
           "#0d0817",
-          "#262131",
-          "#413c4f",
-          "#5f5a6d",
-          "#827d91",
-          "#a6a1b6",
-          "#ccc7dd",
+          "#292335",
+          "#474155",
+          "#686277",
+          "#8b859c",
+          "#b0aac1",
+          "#d3cde5",
           "#f0ebfe"
         ]
       },
@@ -160,12 +160,12 @@
         "canonical": "#ff8a3d",
         "tonalRamp": [
           "#1d0200",
-          "#3e1700",
-          "#672c00",
-          "#924509",
-          "#c46014",
-          "#f48031",
-          "#ffb890",
+          "#411900",
+          "#6d3205",
+          "#a04900",
+          "#ce6922",
+          "#ff8a3d",
+          "#fdc3a2",
           "#ffeade"
         ]
       },
@@ -175,28 +175,13 @@
         "canonical": "#d95c12",
         "tonalRamp": [
           "#200000",
-          "#401500",
-          "#6a2904",
-          "#954113",
-          "#d05400",
-          "#fb7a3b",
-          "#feb899",
+          "#451400",
+          "#742b00",
+          "#a5450d",
+          "#db5e15",
+          "#fe8a54",
+          "#fcc2a9",
           "#ffe9e1"
-        ]
-      },
-      "sun-text": {
-        "role": "secondary",
-        "displayName": "Ember Text",
-        "canonical": "#a3470a",
-        "tonalRamp": [
-          "#1d0200",
-          "#3f1600",
-          "#692b03",
-          "#944211",
-          "#c1622f",
-          "#ea8755",
-          "#fcb998",
-          "#feeae0"
         ]
       },
       "sun-soft": {
@@ -205,59 +190,134 @@
         "canonical": "#ffe6d4",
         "tonalRamp": [
           "#160700",
-          "#311f12",
-          "#4f3b2c",
-          "#6e5949",
-          "#917b6b",
-          "#b79f8f",
-          "#dec5b4",
+          "#342214",
+          "#544032",
+          "#776152",
+          "#9b8474",
+          "#c0a998",
+          "#e4ccba",
           "#ffeadc"
         ]
       },
-      "night-rail": {
+      "dawn-band": {
         "role": "tertiary",
-        "displayName": "Night Rail",
-        "canonical": "#22174a",
+        "displayName": "Dawn Band",
+        "canonical": "#2a1670",
         "tonalRamp": [
-          "#0d002e",
-          "#24194c",
-          "#3e366c",
-          "#5b558d",
-          "#7e77b3",
-          "#a19cda",
-          "#c7c3fd",
-          "#edecfe"
+          "#0b0030",
+          "#240b68",
+          "#3f338d",
+          "#5e57b4",
+          "#807bdc",
+          "#a4a2fc",
+          "#cbccfd",
+          "#ecedff"
         ]
       },
-      "rail-ink": {
+      "band-ink": {
         "role": "tertiary",
-        "displayName": "Rail Ink",
-        "canonical": "#ece7ff",
+        "displayName": "Band Ink",
+        "canonical": "#fff6ec",
         "tonalRamp": [
-          "#0c0817",
-          "#252132",
-          "#413c4f",
-          "#5f5a6e",
-          "#817d92",
-          "#a6a1b7",
-          "#ccc7de",
+          "#100a05",
+          "#2c251e",
+          "#4b443c",
+          "#6c655c",
+          "#90887f",
+          "#b5aca3",
+          "#d8cfc6",
+          "#f6ede3"
+        ]
+      },
+      "band-muted": {
+        "role": "tertiary",
+        "displayName": "Band Muted",
+        "canonical": "#c9bdf2",
+        "tonalRamp": [
+          "#0f0226",
+          "#2a1d46",
+          "#483c69",
+          "#695d8c",
+          "#8c80b2",
+          "#b1a5d9",
+          "#d4c8fd",
           "#efebff"
         ]
       },
-      "rail-muted": {
+      "band-sun-text": {
         "role": "tertiary",
-        "displayName": "Rail Muted",
-        "canonical": "#a99fd1",
+        "displayName": "Band Sun Text",
+        "canonical": "#ffb27a",
         "tonalRamp": [
-          "#0e0226",
-          "#261b43",
-          "#423862",
-          "#605683",
-          "#8278a8",
-          "#a69cce",
-          "#ccc2f6",
-          "#efecfe"
+          "#1b0400",
+          "#3e1c00",
+          "#693502",
+          "#965214",
+          "#bd753d",
+          "#e59a63",
+          "#fcc39b",
+          "#ffeadc"
         ]
+      },
+      "band-sky-top": {
+        "role": "tertiary",
+        "displayName": "Band Sky Top",
+        "canonical": "#3b2496",
+        "tonalRamp": [
+          "#0b002f",
+          "#25036e",
+          "#3f2a9c",
+          "#5d51c4",
+          "#7e76ed",
+          "#a3a3fb",
+          "#caccfd",
+          "#ecedfe"
+        ],
+        "scope": ".dawn-band ring variables"
+      },
+      "band-sky-bottom": {
+        "role": "tertiary",
+        "displayName": "Band Sky Rose",
+        "canonical": "#e0707a",
+        "tonalRamp": [
+          "#220002",
+          "#4c0415",
+          "#7f142a",
+          "#a73c4a",
+          "#cf616c",
+          "#f98690",
+          "#febec0",
+          "#fee9e9"
+        ],
+        "scope": ".dawn-band ring variables"
+      },
+      "band-arc-end": {
+        "role": "tertiary",
+        "displayName": "Band Arc Lilac",
+        "canonical": "#c7b8ff",
+        "tonalRamp": [
+          "#10002c",
+          "#2b1851",
+          "#493875",
+          "#695a99",
+          "#8c7dc0",
+          "#b1a2e7",
+          "#d3c9fd",
+          "#efecfe"
+        ],
+        "scope": ".dawn-band ring variables"
+      },
+      "band-ring-track": {
+        "role": "tertiary",
+        "displayName": "Band Ring Track",
+        "canonical": "rgb(255 255 255 / 0.14)",
+        "scope": ".dawn-band ring variables"
+      },
+      "band-horizon": {
+        "role": "tertiary",
+        "displayName": "Band Horizon",
+        "canonical": "rgb(255 246 236 / 0.55)",
+        "scope": ".dawn-band ring variables"
       },
       "danger": {
         "role": "neutral",
@@ -265,202 +325,202 @@
         "canonical": "#b42350",
         "tonalRamp": [
           "#200006",
-          "#4a0019",
-          "#79022f",
-          "#aa1548",
-          "#d44469",
-          "#ff6c8d",
-          "#fdb3bf",
+          "#4d011b",
+          "#800e34",
+          "#b42350",
+          "#df4e72",
+          "#fb839b",
+          "#ffbcc6",
           "#fee8eb"
         ]
       },
       "quiet": {
         "role": "neutral",
         "displayName": "Quiet",
-        "canonical": "#f6f2fd",
+        "canonical": "#faf6f0",
         "tonalRamp": [
-          "#0c0a11",
-          "#25222a",
-          "#413e47",
-          "#5f5c65",
-          "#827e88",
-          "#a6a2ad",
-          "#ccc8d3",
-          "#f0ecf7"
+          "#0d0b07",
+          "#292622",
+          "#484440",
+          "#696660",
+          "#8c8983",
+          "#b1ada8",
+          "#d4d0ca",
+          "#f2eee8"
         ]
       },
       "chart": {
         "role": "primary",
         "displayName": "Chart",
-        "canonical": "#6d4ae0",
+        "canonical": "#6236ff",
         "tonalRamp": [
-          "#0d002f",
-          "#260562",
-          "#42159d",
-          "#5f37cd",
-          "#7f60f7",
-          "#a095f8",
-          "#c7c3ff",
-          "#edecfe"
+          "#0a0030",
+          "#230170",
+          "#4012b3",
+          "#5d2cf8",
+          "#7b72fb",
+          "#a1a3fd",
+          "#c9ccfe",
+          "#ebedff"
         ]
       },
-      "dark-ground": {
+      "dark-paper": {
         "role": "neutral",
-        "displayName": "Dark Lilac Ground",
-        "canonical": "#130e20",
+        "displayName": "Dark Dawn Paper",
+        "canonical": "#100c1c",
         "tonalRamp": [
-          "#0d0819",
-          "#252034",
-          "#413c51",
-          "#5f5a70",
-          "#817c94",
-          "#a6a0ba",
-          "#ccc6e0",
-          "#efebff"
+          "#0c0818",
+          "#272335",
+          "#464255",
+          "#676378",
+          "#8a869c",
+          "#afaac1",
+          "#d2cde5",
+          "#efecfe"
         ],
         "theme": "dark"
       },
       "dark-surface": {
         "role": "neutral",
         "displayName": "Dark Surface",
-        "canonical": "#1c1530",
+        "canonical": "#1a1530",
         "tonalRamp": [
-          "#0d061e",
-          "#251f3b",
-          "#413a59",
-          "#5f5878",
-          "#817b9d",
-          "#a69fc3",
-          "#ccc5ea",
-          "#efecfe"
+          "#0c061f",
+          "#26223e",
+          "#44405f",
+          "#656182",
+          "#8884a7",
+          "#ada9cd",
+          "#d0ccf1",
+          "#eeecff"
         ],
         "theme": "dark"
       },
       "dark-surface-2": {
         "role": "neutral",
-        "displayName": "Dark Lilac Surface 2",
-        "canonical": "#261e3d",
+        "displayName": "Dark Surface 2",
+        "canonical": "#231c3d",
         "tonalRamp": [
-          "#0d0520",
-          "#261e3d",
-          "#413a5b",
-          "#5f577b",
-          "#827aa0",
-          "#a69ec6",
-          "#ccc4ed",
-          "#efecfe"
+          "#0d0422",
+          "#272042",
+          "#453f63",
+          "#666087",
+          "#8983ac",
+          "#aea8d2",
+          "#d1cbf7",
+          "#eeecfe"
         ],
         "theme": "dark"
       },
       "dark-line": {
         "role": "neutral",
-        "displayName": "Dark Lilac Line",
-        "canonical": "#33294d",
+        "displayName": "Dark Line",
+        "canonical": "#2f2750",
         "tonalRamp": [
-          "#0e0422",
-          "#271c3f",
-          "#42385e",
-          "#60567e",
-          "#8379a3",
-          "#a79dc9",
-          "#cdc3f1",
-          "#efecfe"
+          "#0d0326",
+          "#271e47",
+          "#453e69",
+          "#665f8d",
+          "#8882b2",
+          "#ada7d9",
+          "#d0cafe",
+          "#eeecff"
         ],
         "theme": "dark"
       },
       "dark-ink": {
         "role": "neutral",
-        "displayName": "Dark Night Ink",
-        "canonical": "#f1edff",
+        "displayName": "Dark Ink",
+        "canonical": "#f2eefb",
         "tonalRamp": [
-          "#0c0914",
-          "#25222f",
-          "#413d4b",
-          "#5f5b6a",
-          "#817e8e",
-          "#a6a2b3",
-          "#ccc8d9",
-          "#f0ecfd"
+          "#0c0912",
+          "#28252e",
+          "#46434d",
+          "#67646f",
+          "#8b8793",
+          "#afacb8",
+          "#d2cfdb",
+          "#f0ecf9"
         ],
         "theme": "dark"
       },
       "dark-muted": {
         "role": "neutral",
-        "displayName": "Dark Dusk Muted",
-        "canonical": "#aba2c7",
+        "displayName": "Dark Muted",
+        "canonical": "#aaa2c4",
         "tonalRamp": [
-          "#0e051f",
-          "#271e3b",
-          "#423a59",
-          "#605879",
-          "#837a9d",
-          "#a79ec3",
-          "#cdc4ea",
-          "#f0ebfe"
+          "#0d061d",
+          "#29213c",
+          "#47405d",
+          "#686180",
+          "#8b83a4",
+          "#b0a8ca",
+          "#d3cbee",
+          "#f0ebff"
         ],
         "theme": "dark"
       },
       "dark-violet": {
         "role": "primary",
-        "displayName": "Dark Dawn Violet",
-        "canonical": "#a18bff",
+        "displayName": "Dark Electric Violet",
+        "canonical": "#9f86ff",
         "tonalRamp": [
-          "#0f0030",
-          "#290064",
-          "#44228e",
-          "#6045b2",
-          "#826ada",
-          "#a592fa",
-          "#c9c2fb",
-          "#eeecff"
+          "#0f002e",
+          "#2d006a",
+          "#4a2698",
+          "#694cbf",
+          "#8b71e8",
+          "#ae9ff8",
+          "#d0c9ff",
+          "#eeecfe"
         ],
         "theme": "dark"
       },
       "dark-violet-ink": {
         "role": "primary",
         "displayName": "Dark Violet Ink",
-        "canonical": "#130e20",
+        "canonical": "#100c1c",
         "tonalRamp": [
-          "#0d0819",
-          "#252034",
-          "#413c51",
-          "#5f5a70",
-          "#817c94",
-          "#a6a0ba",
-          "#ccc6e0",
-          "#efebff"
+          "#0c0818",
+          "#272335",
+          "#464255",
+          "#676378",
+          "#8a869c",
+          "#afaac1",
+          "#d2cde5",
+          "#efecfe"
         ],
         "theme": "dark"
       },
       "dark-violet-text": {
         "role": "primary",
         "displayName": "Dark Violet Text",
-        "canonical": "#b7a6ff",
+        "canonical": "#b3a0ff",
         "tonalRamp": [
-          "#0f002d",
-          "#290c5a",
-          "#432e7b",
-          "#604d9e",
-          "#8270c5",
-          "#a695ed",
-          "#cbc1fd",
-          "#eeecff"
+          "#0f002c",
+          "#2c0b61",
+          "#493185",
+          "#6954ac",
+          "#8c78d3",
+          "#b09dfc",
+          "#d1c9fd",
+          "#eeecfe"
         ],
         "theme": "dark"
       },
       "dark-violet-soft": {
         "role": "primary",
         "displayName": "Dark Violet Haze",
-        "canonical": "#2c2250",
+        "canonical": "#2a2152",
         "tonalRamp": [
-          "#0e012a",
-          "#251a48",
-          "#403767",
-          "#5d5588",
-          "#8078ad",
-          "#a49cd4",
-          "#cac2fc",
-          "#eeecff"
+          "#0d002c",
+          "#261c4d",
+          "#433c70",
+          "#645e94",
+          "#8781ba",
+          "#aba6e2",
+          "#cecafd",
+          "#edecfe"
         ],
         "theme": "dark"
       },
@@ -470,12 +530,12 @@
         "canonical": "#ff9c5a",
         "tonalRamp": [
           "#1c0300",
-          "#3d1800",
-          "#652e00",
-          "#8f470c",
-          "#c16318",
-          "#e98845",
-          "#fcba91",
+          "#3f1b00",
+          "#6b3407",
+          "#9d4c01",
+          "#cb6c25",
+          "#f4924f",
+          "#fec29d",
           "#feeade"
         ],
         "theme": "dark"
@@ -486,29 +546,13 @@
         "canonical": "#ff9c5a",
         "tonalRamp": [
           "#1c0300",
-          "#3d1800",
-          "#652e00",
-          "#8f470c",
-          "#c16318",
-          "#e98845",
-          "#fcba91",
+          "#3f1b00",
+          "#6b3407",
+          "#9d4c01",
+          "#cb6c25",
+          "#f4924f",
+          "#fec29d",
           "#feeade"
-        ],
-        "theme": "dark"
-      },
-      "dark-sun-text": {
-        "role": "secondary",
-        "displayName": "Dark Ember Text",
-        "canonical": "#ffad74",
-        "tonalRamp": [
-          "#1b0400",
-          "#3b1a00",
-          "#623104",
-          "#8b4a13",
-          "#b66a30",
-          "#de8f56",
-          "#fdba8d",
-          "#feeadd"
         ],
         "theme": "dark"
       },
@@ -518,29 +562,29 @@
         "canonical": "#3d2235",
         "tonalRamp": [
           "#180312",
-          "#341a2c",
-          "#523549",
-          "#715367",
-          "#95758b",
-          "#bb99af",
-          "#e2bed6",
+          "#361c2f",
+          "#573a4e",
+          "#7a5b70",
+          "#9f7e94",
+          "#c4a2b9",
+          "#e8c5dc",
           "#ffe6f6"
         ],
         "theme": "dark"
       },
-      "dark-night-rail": {
+      "dark-band": {
         "role": "tertiary",
-        "displayName": "Dark Night Rail",
-        "canonical": "#0d0917",
+        "displayName": "Dark Dawn Band",
+        "canonical": "#1e1145",
         "tonalRamp": [
-          "#0c0816",
-          "#252131",
-          "#413d4e",
-          "#5f5a6d",
-          "#817d90",
-          "#a6a1b6",
-          "#ccc7dc",
-          "#f0ebff"
+          "#0e002e",
+          "#261b50",
+          "#443b73",
+          "#645d98",
+          "#8780be",
+          "#aba5e5",
+          "#cfcbfb",
+          "#edecfe"
         ],
         "theme": "dark"
       },
@@ -550,12 +594,12 @@
         "canonical": "#ff8fa8",
         "tonalRamp": [
           "#210007",
-          "#48031c",
-          "#750e34",
-          "#9a3451",
-          "#c25973",
-          "#eb7d97",
-          "#feb2c1",
+          "#4e001e",
+          "#7c1639",
+          "#a43d59",
+          "#cc627c",
+          "#f687a0",
+          "#fcbec9",
           "#ffe8ec"
         ],
         "theme": "dark"
@@ -563,15 +607,15 @@
       "dark-quiet": {
         "role": "neutral",
         "displayName": "Dark Quiet",
-        "canonical": "#171126",
+        "canonical": "#140f22",
         "tonalRamp": [
-          "#0d071b",
-          "#262036",
-          "#413b54",
-          "#5f5973",
-          "#827c97",
-          "#a6a0bd",
-          "#ccc6e3",
+          "#0c0719",
+          "#282337",
+          "#464158",
+          "#67627a",
+          "#8a859f",
+          "#afaac4",
+          "#d2cde8",
           "#efecfe"
         ],
         "theme": "dark"
@@ -579,16 +623,16 @@
       "dark-chart": {
         "role": "primary",
         "displayName": "Dark Chart",
-        "canonical": "#a18bff",
+        "canonical": "#9f86ff",
         "tonalRamp": [
-          "#0f0030",
-          "#290064",
-          "#44228e",
-          "#6045b2",
-          "#826ada",
-          "#a592fa",
-          "#c9c2fb",
-          "#eeecff"
+          "#0f002e",
+          "#2d006a",
+          "#4a2698",
+          "#694cbf",
+          "#8b71e8",
+          "#ae9ff8",
+          "#d0c9ff",
+          "#eeecfe"
         ],
         "theme": "dark"
       }
@@ -596,7 +640,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The Today greeting only."
+        "purpose": "The Today greeting in the dawn band only."
       },
       "headline": {
         "displayName": "Headline",
@@ -608,7 +652,7 @@
       },
       "numeral": {
         "displayName": "Numeral",
-        "purpose": "Streak, ring count, stepper values, percentages; always tabular."
+        "purpose": "Band streak, ring count, stepper values, percentages; always tabular."
       },
       "body": {
         "displayName": "Body",
@@ -685,7 +729,35 @@
     "focus": {
       "value": "2px solid var(--accent-text); offset 3px; radius 10px",
       "inList": "offset -3px",
-      "onRail": "outline-color var(--night-ink)"
+      "onBand": "outline-color var(--band-ink)"
+    },
+    "ringVariables": {
+      "page": {
+        "--ring-track": "var(--surface-2)",
+        "--ring-arc-start": "var(--sun-arc)",
+        "--ring-arc-end": "var(--accent)",
+        "--sky-top": "var(--accent-soft)",
+        "--sky-bottom": "var(--sun-soft)",
+        "--horizon": "rgb(26 20 48 / 0.22); dark rgb(242 238 251 / 0.25)",
+        "--ring-ink": "var(--ink)",
+        "--ring-muted": "var(--muted)"
+      },
+      "dawnBand": {
+        "--ring-track": "rgb(255 255 255 / 0.14)",
+        "--ring-arc-start": "#ff8a3d",
+        "--ring-arc-end": "#c7b8ff",
+        "--sky-top": "#3b2496",
+        "--sky-bottom": "#e0707a",
+        "--horizon": "rgb(255 246 236 / 0.55)",
+        "--ring-ink": "var(--band-ink)",
+        "--ring-muted": "var(--band-muted)"
+      }
+    },
+    "sizes": {
+      "ring-mobile": "168px",
+      "ring-desktop": "232px",
+      "ring-welcome": "132px",
+      "rail": "240px"
     }
   },
   "components": [
@@ -695,7 +767,7 @@
       "refersTo": "button-primary",
       "description": "The main action on a screen; violet, 52px, gently rounded.",
       "html": "<button class=\"ds-btn-primary\">Save goal</button>",
-      "css": ".ds-btn-primary{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border:0;border-radius:16px;background:var(--accent,#6d4ae0);color:var(--accent-ink,#fff);font-size:16px;font-weight:600;transition:transform 150ms cubic-bezier(0.23,1,0.32,1),filter 150ms;cursor:pointer}.ds-btn-primary:active{transform:scale(.98);filter:brightness(.95)}.ds-btn-primary:focus-visible{outline:2px solid var(--accent-text,#5a37cf);outline-offset:3px}"
+      "css": ".ds-btn-primary{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border:0;border-radius:16px;background:var(--accent,#6236ff);color:var(--accent-ink,#fff);font-size:16px;font-weight:600;transition:transform 150ms cubic-bezier(0.23,1,0.32,1),filter 150ms;cursor:pointer}.ds-btn-primary:active{transform:scale(.98);filter:brightness(.95)}.ds-btn-primary:focus-visible{outline:2px solid var(--accent-text,#5126f0);outline-offset:3px}"
     },
     {
       "name": "Secondary Button",
@@ -703,15 +775,15 @@
       "refersTo": "button-secondary",
       "description": "Lower-emphasis action on a surface-2 fill.",
       "html": "<button class=\"ds-btn-secondary\">Not now</button>",
-      "css": ".ds-btn-secondary{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border:0;border-radius:16px;background:var(--surface-2,#f1ecfb);color:var(--ink,#1e1633);font-size:16px;font-weight:500;transition:transform 150ms cubic-bezier(0.23,1,0.32,1),background-color 150ms;cursor:pointer}.ds-btn-secondary:hover{background:var(--line,#e4dcf3)}.ds-btn-secondary:active{transform:scale(.98)}.ds-btn-secondary:focus-visible{outline:2px solid var(--accent-text,#5a37cf);outline-offset:3px}"
+      "css": ".ds-btn-secondary{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border:0;border-radius:16px;background:var(--surface-2,#f4eff9);color:var(--ink,#1a1430);font-size:16px;font-weight:500;transition:transform 150ms cubic-bezier(0.23,1,0.32,1),background-color 150ms;cursor:pointer}.ds-btn-secondary:hover{background:var(--line,#ebe4f0)}.ds-btn-secondary:active{transform:scale(.98)}.ds-btn-secondary:focus-visible{outline:2px solid var(--accent-text,#5126f0);outline-offset:3px}"
     },
     {
       "name": "Text Field",
       "kind": "input",
       "refersTo": "input-field",
-      "description": "56px field with a lilac ring that thickens to violet on focus.",
+      "description": "56px field with a 1px line ring that thickens to violet on focus.",
       "html": "<label class=\"ds-field\"><span>Goal name</span><input placeholder=\"Run 5K without stopping\"></label>",
-      "css": ".ds-field{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:block;color:var(--ink,#1e1633)}.ds-field span{display:block;margin-bottom:8px;font-size:14px;font-weight:500}.ds-field input{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;width:100%;height:56px;padding:0 16px;border:0;border-radius:16px;background:var(--surface,#fff);color:inherit;font-size:16px;box-shadow:0 0 0 1px var(--line,#e4dcf3);outline:none}.ds-field input::placeholder{color:var(--muted,#5e5577);opacity:.7}.ds-field input:focus{box-shadow:0 0 0 2px var(--accent,#6d4ae0)}"
+      "css": ".ds-field{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:block;color:var(--ink,#1a1430)}.ds-field span{display:block;margin-bottom:8px;font-size:14px;font-weight:500}.ds-field input{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;width:100%;height:56px;padding:0 16px;border:0;border-radius:16px;background:var(--surface,#fff);color:inherit;font-size:16px;box-shadow:0 0 0 1px var(--line,#ebe4f0);outline:none}.ds-field input::placeholder{color:var(--muted,#5d566b);opacity:.7}.ds-field input:focus{box-shadow:0 0 0 2px var(--accent,#6236ff)}"
     },
     {
       "name": "Goal List",
@@ -719,15 +791,23 @@
       "refersTo": "list-row",
       "description": "Today's three: flat rows divided inside one 22px panel; the check is the one authored moment.",
       "html": "<ul class=\"ds-list\"><li><button class=\"ds-row\" data-done=\"true\"><span class=\"ds-check\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M5 12.5l4.5 4.5L19 7.5\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span><b>Chemistry: revise p-block</b><small>Score 90%+ in Class 12 boards</small></span></button></li><li><button class=\"ds-row\"><span class=\"ds-check\"></span><span><b>Physics numericals, 45 min</b><small>Score 90%+ in Class 12 boards</small></span></button></li></ul>",
-      "css": ".ds-list{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;list-style:none;margin:0;padding:0;overflow:hidden;border-radius:22px;background:var(--surface,#fff);box-shadow:0 0 0 1px var(--line,#e4dcf3)}.ds-list li+li{border-top:1px solid var(--line,#e4dcf3)}.ds-row{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;gap:16px;width:100%;min-height:76px;padding:12px 16px;border:0;background:transparent;color:var(--ink,#1e1633);text-align:left;cursor:pointer}.ds-row:hover{background:var(--surface-2,#f1ecfb)}.ds-row:focus-visible{outline:2px solid var(--accent-text,#5a37cf);outline-offset:-3px}.ds-row b{display:block;font-size:17px;font-weight:500}.ds-row small{display:block;font-size:14px;color:var(--muted,#5e5577)}.ds-check{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--line,#e4dcf3);color:var(--accent-ink,#fff);transition:background-color 180ms cubic-bezier(0.23,1,0.32,1),border-color 180ms,transform 160ms}.ds-row:active .ds-check{transform:scale(.92)}.ds-row[data-done=true] .ds-check{background:var(--accent,#6d4ae0);border-color:var(--accent,#6d4ae0)}.ds-row[data-done=true] b{color:var(--muted,#5e5577);text-decoration:line-through}"
+      "css": ".ds-list{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;list-style:none;margin:0;padding:0;overflow:hidden;border-radius:22px;background:var(--surface,#fff);box-shadow:0 0 0 1px var(--line,#ebe4f0)}.ds-list li+li{border-top:1px solid var(--line,#ebe4f0)}.ds-row{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;gap:16px;width:100%;min-height:76px;padding:12px 16px;border:0;background:transparent;color:var(--ink,#1a1430);text-align:left;cursor:pointer}.ds-row:hover{background:var(--surface-2,#f4eff9)}.ds-row:focus-visible{outline:2px solid var(--accent-text,#5126f0);outline-offset:-3px}.ds-row b{display:block;font-size:17px;font-weight:500}.ds-row small{display:block;font-size:14px;color:var(--muted,#5d566b)}.ds-check{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--line,#ebe4f0);color:var(--accent-ink,#fff);transition:background-color 180ms cubic-bezier(0.23,1,0.32,1),border-color 180ms,transform 160ms}.ds-row:active .ds-check{transform:scale(.92)}.ds-row[data-done=true] .ds-check{background:var(--accent,#6236ff);border-color:var(--accent,#6236ff)}.ds-row[data-done=true] b{color:var(--muted,#5d566b);text-decoration:line-through}"
     },
     {
-      "name": "Sunrise Ring",
+      "name": "Dawn Band",
+      "kind": "custom",
+      "refersTo": "dawn-band",
+      "description": "Signature: Today's one colour moment. Deep violet band with greeting, streak and the sunrise ring on its band palette; full bleed with 32px bottom corners on mobile, a 32px-rounded block at lg.",
+      "html": "<header class=\"ds-band\"><div><p class=\"ds-band-date\">Friday, 4 December</p><h1>Good evening, Aarav</h1><p class=\"ds-streak\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1 2.6 2 3 0-3 0-5.5.5-8z\"/></svg><span>24</span> days</p><p class=\"ds-band-msg\">24 days, your longest yet. Nice and steady.</p><button class=\"ds-band-pill\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z\"/></svg>Rest day ready</button></div><div class=\"ds-sunring\" role=\"img\" aria-label=\"1 of 3 steps done today\" style=\"width:168px;height:168px\"><svg width=\"168\" height=\"168\" viewBox=\"0 0 168 168\"><defs><linearGradient id=\"dsbarc\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"168\" x2=\"168\" y2=\"0\" gradientTransform=\"rotate(-135 84 84)\"><stop offset=\"0\" stop-color=\"var(--ring-arc-start)\"/><stop offset=\"1\" stop-color=\"var(--ring-arc-end)\"/></linearGradient><linearGradient id=\"dsbsky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"var(--sky-top)\"/><stop offset=\"1\" stop-color=\"var(--sky-bottom)\"/></linearGradient><clipPath id=\"dsbabove\"><rect width=\"168\" height=\"100.8\"/></clipPath></defs><circle cx=\"84\" cy=\"84\" r=\"80.2\" fill=\"none\" stroke=\"var(--ring-track)\" stroke-width=\"7.6\"/><circle class=\"ds-arc\" cx=\"84\" cy=\"84\" r=\"80.2\" fill=\"none\" stroke=\"url(#dsbarc)\" stroke-width=\"7.6\" stroke-linecap=\"round\" stroke-dasharray=\"504\" stroke-dashoffset=\"336\" transform=\"rotate(135 84 84)\"/><circle cx=\"84\" cy=\"84\" r=\"69.7\" fill=\"url(#dsbsky)\"/><g clip-path=\"url(#dsbabove)\"><circle class=\"ds-sun\" cx=\"84\" cy=\"95.9\" r=\"21.8\" fill=\"var(--sun,#ff8a3d)\"/></g><line x1=\"26.8\" x2=\"141.2\" y1=\"100.8\" y2=\"100.8\" stroke=\"var(--horizon)\" stroke-width=\"1.7\" stroke-linecap=\"round\"/></svg><span class=\"ds-count\" style=\"top:106.7px;font-size:25.2px\">1<small style=\"font-size:15.1px\">/3</small></span></div></header>",
+      "css": ".ds-band{--ring-track:rgb(255 255 255 / .14);--ring-arc-start:#ff8a3d;--ring-arc-end:#c7b8ff;--sky-top:#3b2496;--sky-bottom:#e0707a;--horizon:rgb(255 246 236 / .55);--ring-ink:var(--band-ink,#fff6ec);--ring-muted:var(--band-muted,#c9bdf2);font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:48px;padding:40px 48px;border-radius:32px;background:var(--band,#2a1670);color:var(--band-ink,#fff6ec)}.ds-band h1{font-family:'Bricolage Grotesque Variable',ui-sans-serif,system-ui,sans-serif;margin:0;font-size:32px;font-weight:600;line-height:1.25;letter-spacing:-0.015em}.ds-band-date{margin:0;font-size:14px;color:var(--band-muted,#c9bdf2)}.ds-streak{font-family:'Bricolage Grotesque Variable',ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;gap:6px;margin:24px 0 0;font-size:24px;font-weight:600}.ds-streak svg{color:var(--band-sun-text,#ffb27a)}.ds-streak span{font-variant-numeric:tabular-nums}.ds-band-msg{margin:6px 0 0;max-width:34ch;font-size:15px;line-height:1.375;color:var(--band-muted,#c9bdf2)}.ds-band-pill{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:6px 12px;border:0;border-radius:9999px;background:rgb(255 255 255 / .12);color:var(--band-sun-text,#ffb27a);font-size:12px;font-weight:500}.ds-band :focus-visible{outline:2px solid var(--band-ink,#fff6ec);outline-offset:3px}.ds-sunring{position:relative;flex:none}.ds-sunring svg{display:block}.ds-arc{transition:stroke-dashoffset 900ms cubic-bezier(0.23,1,0.32,1)}.ds-sun{transition:transform 1100ms cubic-bezier(0.16,1,0.3,1)}.ds-sunring:hover .ds-sun{transform:translateY(-8px)}.ds-count{font-family:'Bricolage Grotesque Variable',ui-sans-serif,system-ui,sans-serif;position:absolute;left:0;right:0;text-align:center;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:var(--ring-ink)}.ds-count small{color:var(--ring-muted)}"
+    },
+    {
+      "name": "Sunrise Ring (page)",
       "kind": "custom",
       "refersTo": null,
-      "description": "Signature: a sun rising over a horizon inside the progress ring; arc runs sun-arc to violet from the bottom-left.",
-      "html": "<div class=\"ds-sunring\" role=\"img\" aria-label=\"1 of 3 steps done today\"><svg width=\"168\" height=\"168\" viewBox=\"0 0 168 168\"><defs><linearGradient id=\"dsarc\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"168\" x2=\"168\" y2=\"0\" gradientTransform=\"rotate(-135 84 84)\"><stop offset=\"0\" stop-color=\"var(--sun-arc,#d95c12)\"/><stop offset=\"1\" stop-color=\"var(--accent,#6d4ae0)\"/></linearGradient><linearGradient id=\"dssky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"var(--accent-soft,#ece6fd)\"/><stop offset=\"1\" stop-color=\"var(--sun-soft,#ffe6d4)\"/></linearGradient><clipPath id=\"dsabove\"><rect width=\"168\" height=\"100.8\"/></clipPath></defs><circle cx=\"84\" cy=\"84\" r=\"80.2\" fill=\"none\" stroke=\"var(--surface-2,#f1ecfb)\" stroke-width=\"7.56\"/><circle class=\"ds-arc\" cx=\"84\" cy=\"84\" r=\"80.2\" fill=\"none\" stroke=\"url(#dsarc)\" stroke-width=\"7.56\" stroke-linecap=\"round\" stroke-dasharray=\"503.9\" stroke-dashoffset=\"335.9\" transform=\"rotate(135 84 84)\"/><circle cx=\"84\" cy=\"84\" r=\"69.7\" fill=\"url(#dssky)\"/><g clip-path=\"url(#dsabove)\"><circle class=\"ds-sun\" cx=\"84\" cy=\"96\" r=\"21.8\" fill=\"var(--sun,#ff8a3d)\"/></g><line x1=\"26.8\" x2=\"141.2\" y1=\"100.8\" y2=\"100.8\" stroke=\"var(--ink,#1e1633)\" stroke-opacity=\".22\" stroke-width=\"1.7\" stroke-linecap=\"round\"/></svg><span class=\"ds-count\">1<small>/3</small></span></div>",
-      "css": ".ds-sunring{position:relative;width:168px;height:168px}.ds-sunring svg{display:block}.ds-arc{transition:stroke-dashoffset 900ms cubic-bezier(0.23,1,0.32,1)}.ds-sun{transition:transform 1100ms cubic-bezier(0.16,1,0.3,1)}.ds-sunring:hover .ds-sun{transform:translateY(-8px)}.ds-count{font-family:'Bricolage Grotesque Variable',ui-sans-serif,system-ui,sans-serif;position:absolute;left:0;right:0;top:106.7px;text-align:center;font-size:25px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink,#1e1633)}.ds-count small{font-size:15px;color:var(--muted,#5e5577)}"
+      "description": "The ring on the plain page (welcome): its scoped variables default to the page palette; arc runs sun-arc to violet from the bottom-left.",
+      "html": "<div class=\"ds-sunring ds-pagering\" role=\"img\" aria-label=\"1 of 3 steps done today\" style=\"width:132px;height:132px\"><svg width=\"132\" height=\"132\" viewBox=\"0 0 132 132\"><defs><linearGradient id=\"dsparc\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"132\" x2=\"132\" y2=\"0\" gradientTransform=\"rotate(-135 66 66)\"><stop offset=\"0\" stop-color=\"var(--ring-arc-start)\"/><stop offset=\"1\" stop-color=\"var(--ring-arc-end)\"/></linearGradient><linearGradient id=\"dspsky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"var(--sky-top)\"/><stop offset=\"1\" stop-color=\"var(--sky-bottom)\"/></linearGradient><clipPath id=\"dspabove\"><rect width=\"132\" height=\"79.2\"/></clipPath></defs><circle cx=\"66\" cy=\"66\" r=\"63\" fill=\"none\" stroke=\"var(--ring-track)\" stroke-width=\"6\"/><circle class=\"ds-arc\" cx=\"66\" cy=\"66\" r=\"63\" fill=\"none\" stroke=\"url(#dsparc)\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-dasharray=\"395.8\" stroke-dashoffset=\"263.9\" transform=\"rotate(135 66 66)\"/><circle cx=\"66\" cy=\"66\" r=\"54.7\" fill=\"url(#dspsky)\"/><g clip-path=\"url(#dspabove)\"><circle class=\"ds-sun\" cx=\"66\" cy=\"75.4\" r=\"17.2\" fill=\"var(--sun,#ff8a3d)\"/></g><line x1=\"21.1\" x2=\"110.9\" y1=\"79.2\" y2=\"79.2\" stroke=\"var(--horizon)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg><span class=\"ds-count\" style=\"top:83.8px;font-size:19.8px\">1<small style=\"font-size:11.9px\">/3</small></span></div>",
+      "css": ".ds-pagering{--ring-track:var(--surface-2,#f4eff9);--ring-arc-start:var(--sun-arc,#d95c12);--ring-arc-end:var(--accent,#6236ff);--sky-top:var(--accent-soft,#ede6ff);--sky-bottom:var(--sun-soft,#ffe6d4);--horizon:rgb(26 20 48 / .22);--ring-ink:var(--ink,#1a1430);--ring-muted:var(--muted,#5d566b)}.ds-sunring{position:relative;flex:none}.ds-sunring svg{display:block}.ds-arc{transition:stroke-dashoffset 900ms cubic-bezier(0.23,1,0.32,1)}.ds-sun{transition:transform 1100ms cubic-bezier(0.16,1,0.3,1)}.ds-sunring:hover .ds-sun{transform:translateY(-8px)}.ds-count{font-family:'Bricolage Grotesque Variable',ui-sans-serif,system-ui,sans-serif;position:absolute;left:0;right:0;text-align:center;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:var(--ring-ink)}.ds-count small{color:var(--ring-muted)}"
     },
     {
       "name": "Goal Progress Bar",
@@ -735,7 +815,7 @@
       "refersTo": "progress-bar",
       "description": "Yearly goal progress: an 8px sun-arc bar on a surface-2 track with a tabular caption.",
       "html": "<div class=\"ds-progress\"><div class=\"ds-track\" role=\"progressbar\" aria-valuenow=\"38\" aria-valuemin=\"0\" aria-valuemax=\"100\"><div style=\"width:38%\"></div></div><p>38% of the year, 41 of 108 steps</p></div>",
-      "css": ".ds-progress{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;max-width:320px}.ds-track{height:8px;overflow:hidden;border-radius:9999px;background:var(--surface-2,#f1ecfb)}.ds-track div{height:100%;border-radius:9999px;background:var(--sun-arc,#d95c12);transition:width 500ms}.ds-progress p{margin:8px 0 0;font-size:14px;color:var(--muted,#5e5577);font-variant-numeric:tabular-nums}"
+      "css": ".ds-progress{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;max-width:320px}.ds-track{height:8px;overflow:hidden;border-radius:9999px;background:var(--surface-2,#f4eff9)}.ds-track div{height:100%;border-radius:9999px;background:var(--sun-arc,#d95c12);transition:width 500ms}.ds-progress p{margin:8px 0 0;font-size:14px;color:var(--muted,#5d566b);font-variant-numeric:tabular-nums}"
     },
     {
       "name": "Filter Chips",
@@ -743,50 +823,42 @@
       "refersTo": "chip-filter",
       "description": "40px pills in a scrolling row; selected is violet.",
       "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-checked=\"true\">All</button><button class=\"ds-chip\">Study</button><button class=\"ds-chip\">Sleep</button></div>",
-      "css": ".ds-chips{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:flex;gap:8px}.ds-chip{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;height:40px;padding:0 16px;border:0;border-radius:9999px;background:var(--surface,#fff);color:var(--ink,#1e1633);box-shadow:0 0 0 1px var(--line,#e4dcf3);font-size:14px;font-weight:500;cursor:pointer}.ds-chip:hover{background:var(--surface-2,#f1ecfb)}.ds-chip[aria-checked=true]{background:var(--accent,#6d4ae0);color:var(--accent-ink,#fff);box-shadow:0 0 0 1px var(--accent,#6d4ae0)}.ds-chip:focus-visible{outline:2px solid var(--accent-text,#5a37cf);outline-offset:3px}"
+      "css": ".ds-chips{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:flex;gap:8px}.ds-chip{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;height:40px;padding:0 16px;border:0;border-radius:9999px;background:var(--surface,#fff);color:var(--ink,#1a1430);box-shadow:0 0 0 1px var(--line,#ebe4f0);font-size:14px;font-weight:500;cursor:pointer}.ds-chip:hover{background:var(--surface-2,#f4eff9)}.ds-chip[aria-checked=true]{background:var(--accent,#6236ff);color:var(--accent-ink,#fff);box-shadow:0 0 0 1px var(--accent,#6236ff)}.ds-chip:focus-visible{outline:2px solid var(--accent-text,#5126f0);outline-offset:3px}"
     },
     {
-      "name": "Rest Day Pill",
-      "kind": "chip",
-      "refersTo": "status-pill-sun",
-      "description": "Streak status in the sun family.",
-      "html": "<span class=\"ds-rest\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z\"/></svg>Rest day ready</span>",
-      "css": ".ds-rest{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:9999px;background:var(--sun-soft,#ffe6d4);color:var(--sun-text,#a3470a);font-size:12px;font-weight:500}"
-    },
-    {
-      "name": "Night Rail",
+      "name": "Light Rail",
       "kind": "nav",
       "refersTo": "nav-rail",
-      "description": "Desktop navigation on the night sky with the SunMark.",
-      "html": "<nav class=\"ds-rail\"><div class=\"ds-brand\"><svg viewBox=\"0 0 32 32\" width=\"32\" height=\"32\"><clipPath id=\"dssm\"><rect width=\"32\" height=\"20\"/></clipPath><circle cx=\"16\" cy=\"21\" r=\"9\" fill=\"var(--sun,#ff8a3d)\" clip-path=\"url(#dssm)\"/><path d=\"M4 21h24\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>Stride</div><a class=\"ds-rail-item\" aria-current=\"page\" href=\"#\">Today<i></i></a><a class=\"ds-rail-item\" href=\"#\">Goals</a><a class=\"ds-rail-item\" href=\"#\">Journal</a></nav>",
-      "css": ".ds-rail{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:flex;flex-direction:column;gap:4px;width:240px;padding:24px 16px;background:var(--night,#22174a);color:var(--night-ink,#ece7ff)}.ds-brand{font-family:'Bricolage Grotesque Variable',ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;gap:10px;padding:0 12px 32px;font-size:20px;font-weight:600;letter-spacing:-0.01em}.ds-rail-item{display:flex;align-items:center;height:48px;padding:0 12px;border-radius:16px;color:var(--night-muted,#a99fd1);font-size:15px;font-weight:500;text-decoration:none;transition:background-color 150ms,color 150ms}.ds-rail-item:hover{background:rgb(236 231 255 / .06);color:var(--night-ink,#ece7ff)}.ds-rail-item[aria-current=page]{background:rgb(236 231 255 / .12);color:var(--night-ink,#ece7ff)}.ds-rail-item i{margin-left:auto;width:8px;height:8px;border-radius:50%;background:currentColor}.ds-rail-item:focus-visible{outline:2px solid var(--night-ink,#ece7ff);outline-offset:-3px}"
+      "description": "Desktop navigation: a quiet surface column so the dawn band stays the one colour moment.",
+      "html": "<nav class=\"ds-rail\"><div class=\"ds-brand\"><svg viewBox=\"0 0 32 32\" width=\"32\" height=\"32\"><clipPath id=\"dssm\"><rect width=\"32\" height=\"20\"/></clipPath><circle cx=\"16\" cy=\"21\" r=\"9\" fill=\"var(--sun,#ff8a3d)\" clip-path=\"url(#dssm)\"/><path d=\"M4 21h24\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>Stride</div><a class=\"ds-rail-item\" aria-current=\"page\" href=\"#\">Today</a><a class=\"ds-rail-item\" href=\"#\">Goals</a><a class=\"ds-rail-item\" href=\"#\">Journal</a><p class=\"ds-rail-foot\">Your journal stays on this device, locked with your passphrase.</p></nav>",
+      "css": ".ds-rail{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:flex;flex-direction:column;gap:4px;width:240px;padding:24px 16px;background:var(--surface,#fff);border-right:1px solid var(--line,#ebe4f0);color:var(--ink,#1a1430)}.ds-brand{font-family:'Bricolage Grotesque Variable',ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;gap:10px;padding:0 12px 32px;font-size:20px;font-weight:600;letter-spacing:-0.01em}.ds-rail-item{display:flex;align-items:center;height:48px;padding:0 12px;border-radius:16px;color:var(--muted,#5d566b);font-size:15px;font-weight:500;text-decoration:none;transition:background-color 150ms,color 150ms}.ds-rail-item:hover{background:var(--surface-2,#f4eff9);color:var(--ink,#1a1430)}.ds-rail-item[aria-current=page]{background:var(--accent-soft,#ede6ff);color:var(--accent-text,#5126f0)}.ds-rail-item:focus-visible{outline:2px solid var(--accent-text,#5126f0);outline-offset:3px;border-radius:10px}.ds-rail-foot{margin:32px 0 0;padding:0 12px;font-size:12px;line-height:1.625;color:var(--muted,#5d566b)}"
     }
   ],
   "narrative": {
     "northStar": "The Day Is a Sunrise",
-    "overview": "Stride is drawn as the hour before dawn turning into morning. The desktop rail is the night sky; the working ground is a lilac-white day; the one warm thing on screen is the sun, and it only moves when the student has actually done something. Violet does the work (actions, selection, the checked state); sunrise orange is reserved for progress, streak and the sun itself, so warmth always means \"you showed up.\"\n\nThe density is calm and phone-first: one column at 480px, large rows (76px goal rows, 52px buttons, 56px fields), generous 20px panel padding, and headings in Bricolage Grotesque that carry personality without shouting. Repeated things sit in flat, divided lists inside a single rounded panel instead of stacks of separate cards. Depth comes from tonal steps and 1px lilac rings, not shadows.\n\nNight mode is not an inversion but the same sky later: deep violet ground (#130e20 family), the same roles brightened, and the sun's soft tint shifts to a dusk rose rather than brown. The journal drops into its own quieter tone (the quiet ground, Figtree at reading size, no display face) so private writing feels set apart from the doing.",
+    "overview": "Stride opens on a dawn band: a deep violet sky at the top of Today where the ring's sun rises over a horizon as the day's three steps are done. Everything else is morning: a warm-white page, white panels, a light rail. Electric violet does the work (actions, selection, the checked state); sunrise orange is reserved for progress, streak and the sun itself, so warmth always means \"you showed up.\" The band is the app's one big colour moment; every other surface stays calm so it keeps its weight.\n\nThe density is calm and phone-first: one column at 480px, large rows (76px goal rows, 52px buttons, 56px fields), generous 20px panel padding, and headings in Bricolage Grotesque that carry personality without shouting. Repeated things sit in flat, divided lists inside a single rounded panel instead of stacks of separate cards. Depth comes from tonal steps and 1px rings, not shadows.\n\nNight mode is not an inversion but the same sky later: a near-black violet page (#100c1c family), the same roles brightened, a deeper band, and the sun's soft tint shifting to a dusk rose rather than brown. The journal drops into its own quieter tone (the quiet ground, Figtree at reading size, no display face) so private writing feels set apart from the doing.",
     "keyCharacteristics": [
-      "Night-to-dawn palette: deep violet night, lilac-white day, violet actions, sunrise orange for progress only.",
-      "The sunrise ring is the single memorable element and the single load sequence.",
+      "Bold dawn palette: warm-white page, electric violet actions, sunrise orange for progress only, one deep violet dawn band.",
+      "The dawn band and its sunrise ring are the single memorable element; the ring's climb is the single load sequence.",
       "Bricolage Grotesque for headings and numerals; Figtree for UI and journal text.",
-      "Flat divided lists in one 22px panel for repeated rows; pills for small controls.",
-      "Flat by default: lilac rings and tonal surfaces, shadows only on floating elements.",
+      "Flat divided lists in one 22px panel for repeated rows; pills for small controls; 32px corners for the band.",
+      "Flat by default: 1px rings and tonal surfaces, shadows only on floating elements.",
       "One authored interaction moment: ticking a step (check draws, sun climbs)."
     ],
     "rules": [
       {
         "name": "The One Sun Rule",
-        "body": "The orange family (sun, sun-arc, sun-text, sun-soft) appears only for progress, streak, rest day and the sun itself. A button, link or selected state is never orange.",
+        "body": "The orange family (sun, sun-arc, sun-soft, band-sun-text) appears only for progress, streak, rest day and the sun itself. A button, link or selected state is never orange.",
         "section": "colors"
       },
       {
         "name": "The Arc Contrast Rule",
-        "body": "Anything that draws progress as a stroke or bar uses sun-arc, never sun; sun is a fill for the disc only, because it fails 3:1 against the light ground.",
+        "body": "Anything that draws progress as a stroke or bar on the page uses sun-arc, never sun; sun is a fill for the disc only, because it fails 3:1 against the light page. Inside the band, sun is the arc's start color because it clears 6:1 on the band.",
         "section": "colors"
       },
       {
-        "name": "The Night Rail Rule",
-        "body": "Night (night-rail) is the desktop navigation's color and the dark theme's sky. It is not a card or panel color in the light theme.",
+        "name": "The One Band Rule",
+        "body": "The deep violet band appears once, at the top of Today. The rail, panels and every other screen stay on the light page, so the band remains the one colour moment.",
         "section": "colors"
       },
       {
@@ -801,23 +873,25 @@
       },
       {
         "name": "The Flat Panel Rule",
-        "body": "Panels, lists and cards carry a 1px ring, never a shadow. A shadow means \"this floats over the page.\"",
+        "body": "Panels, lists, cards and the dawn band carry a ring or nothing, never a shadow. A shadow means \"this floats over the page.\"",
         "section": "elevation"
       }
     ],
     "dos": [
       "Do use violet for every action and selection, and the orange family only for progress, streak, rest day and the sun.",
-      "Do draw progress strokes and bars in sun-arc (3.3:1 or better on its track); keep sun for the disc fill.",
-      "Do put repeated rows in one 22px panel with lilac-line dividers.",
+      "Do draw progress strokes and bars on the page in sun-arc (3.3:1 or better on its track); keep sun for the disc fill and the band's arc.",
+      "Do put repeated rows in one 22px panel with line dividers.",
       "Do set headings and numerals in Bricolage Grotesque with tabular figures for changing numbers, and everything else in Figtree.",
       "Do keep tap targets large: 52px buttons, 56px fields, 76px goal rows, 48px nav items.",
       "Do keep the sunrise as the only load sequence; every other motion answers a tap.",
-      "Do give every color role a dark value and swap it through the CSS custom property, not with per-component overrides."
+      "Do give every color role a dark value and swap it through the CSS custom property, not with per-component overrides.",
+      "Do color the ring by setting its scoped variables on a container (as the dawn band does), not by editing the ring."
     ],
     "donts": [
-      "Don't build stat-card dashboards of tiles, extra rings and grey cards; the sunrise ring is the one memorable element.",
+      "Don't build stat-card dashboards of tiles, extra rings and grey cards; the dawn band's sunrise ring is the one memorable element.",
       "Don't use orange for buttons, links, focus or selection.",
-      "Don't put shadows on panels or lists; shadows are for floating elements only.",
+      "Don't put shadows on panels, lists or the band; shadows are for floating elements only.",
+      "Don't use the dawn-band color for the rail, panels or other screens' headers; it appears once, on Today.",
       "Don't use the display face on journal screens.",
       "Don't let dark-mode warm tints go brown; sun-soft is a dusk rose.",
       "Don't add ambient or decorative animation beyond the sunrise and the goal check."

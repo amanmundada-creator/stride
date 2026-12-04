@@ -17,6 +17,7 @@ import { IconClose } from '../../ui/icons'
 import { buildCoachInput } from '../coach/buildCoachInput'
 import { getCoach } from '../coach/coach'
 import { setDailyGoals } from '../daily/dailyRepo'
+import { CoachNote } from '../coach/CoachNote'
 
 export const mondayOf = (d: string) => addDays(d, -((fromKey(d).getDay() + 6) % 7))
 
@@ -88,6 +89,7 @@ export function WeeklyReview() {
 
       <section className="mt-10">
         <h2 className="font-display text-xl font-semibold">Next week</h2>
+        <div className="mt-3"><CoachNote purpose="weekly_review" /></div>
         <p className="mt-1 text-muted">Your coach drafts three steps for each day, based on your best days. Change anything later, day by day.</p>
         {!draft ? (
           <Button block className="mt-4" disabled={drafting} onClick={async () => {

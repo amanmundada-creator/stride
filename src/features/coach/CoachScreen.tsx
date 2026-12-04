@@ -2,13 +2,12 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, type StoredSuggestion } from '../../db/schema'
-import { useProfile } from '../../db/hooks'
 import { addDays, formatShort, fromKey, todayKey, weekKey } from '../../shared/dates'
 import { Button } from '../../ui/Button'
 import { Card } from '../../ui/Card'
 import { TopBar } from '../../ui/TopBar'
 import { IconCheck, IconChevron } from '../../ui/icons'
-import { getCoach } from './coach'
+import { CoachNote } from './CoachNote'
 import { decide, refreshWeekly } from './suggestionsRepo'
 
 const ORDER: StoredSuggestion['kind'][] = ['lighter_week', 'ease', 'raise', 'avoid_day', 'move_reminder', 'add_step']
@@ -73,7 +72,6 @@ export function CoachScreen() {
 function CoachBody() {
   const today = todayKey()
   const wk = weekKey(today)
-  const profile = useProfile()
   const [ready, setReady] = useState(false)
   useEffect(() => { void refreshWeekly(today).finally(() => setReady(true)) }, [today])
   const list = useLiveQuery(() => db.suggestions.where('weekKey').equals(wk).toArray(), [wk])
@@ -82,10 +80,9 @@ function CoachBody() {
   return (
     <div>
       <p className="text-muted">Week of {formatShort(monday)}. Ideas based on the last 7 days. Approve what fits; skip what doesn&rsquo;t.</p>
-      <p className="mt-2 text-xs text-muted">
-        {getCoach().label}. Sees your goals and which steps you completed{profile?.aiMayReadMood ? ', plus mood scores' : ''}. Never your journal.{' '}
-        <Link to="/you#mood" className="underline underline-offset-2">Settings</Link>
-      </p>
+      <div className="mt-5"><CoachNote purpose="weekly_review" /></div>
+      <h2 className="mt-8 font-display text-xl font-semibold">Adjustments for this week</h2>
+      <p className="mt-1 text-sm text-muted">Worked out on this device from which steps you completed.</p>
 
       {!ready || !list ? (
         <p className="mt-8 text-muted" aria-live="polite">Looking at your week&hellip;</p>
