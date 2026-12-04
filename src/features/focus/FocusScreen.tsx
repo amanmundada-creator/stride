@@ -104,7 +104,7 @@ export function FocusScreen() {
 
       {(phase === 'focus' || phase === 'break') && (
         <div className="flex flex-1 flex-col items-center justify-center text-center">
-          <p className="text-sm font-medium tracking-wide text-muted uppercase">{phase === 'focus' ? 'Focusing' : 'Break'}</p>
+          <p className="text-[15px] font-medium text-muted">{phase === 'focus' ? 'Focusing' : 'Break'}</p>
           {goal && phase === 'focus' && <p className="mt-2 max-w-72 text-lg">{goal.title}</p>}
           <div className="mt-8">
             <ProgressRing value={1 - left / total} size={260} stroke={6} label={`${mmss(left)} left`}>

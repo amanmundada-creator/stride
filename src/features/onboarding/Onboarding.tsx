@@ -11,6 +11,8 @@ import { IconLock } from '../../ui/icons'
 import { GoalBuilder } from '../goals/GoalBuilder'
 import { CATEGORIES } from '../goals/categories'
 import { defaultReminders } from '../reminders/reminders'
+import { SunMark } from '../../app/AppLayout'
+import { SunriseRing } from '../../ui/SunriseRing'
 
 type Step = 'welcome' | 'age' | 'too-young' | 'privacy' | 'passphrase' | 'goals' | 'reminders'
 export const MIN_AGE = 16
@@ -60,8 +62,9 @@ export function Onboarding() {
       {step === 'welcome' && (
         <section className="fade-in flex flex-1 flex-col">
           <div className="flex-1">
-            <p className="font-display text-sm font-semibold tracking-wide text-accent-text uppercase">Stride</p>
-            <h1 className="mt-3 font-display text-[40px] leading-[1.05] font-semibold text-balance">Big goals, three small steps a day.</h1>
+            <p className="flex items-center gap-2 font-display text-lg font-semibold"><SunMark className="size-7 text-ink" /> Stride</p>
+            <div className="mt-8"><SunriseRing done={2} decorative size={132} /></div>
+            <h1 className="mt-8 font-display text-[40px] leading-[1.05] font-semibold text-balance">Big goals, three small steps a day.</h1>
             <p className="mt-4 text-lg text-muted">Set a few goals for the year. Each evening, write a private note and pick tomorrow&rsquo;s three steps. That&rsquo;s it.</p>
             <form className="mt-10" onSubmit={(e) => { e.preventDefault(); if (name.trim()) setStep('age') }}>
               <Field label="What should we call you?" value={name} onChange={(e) => setName(e.target.value)} autoComplete="given-name" maxLength={40} />
@@ -74,7 +77,7 @@ export function Onboarding() {
             disabled={busy}
             onClick={async () => { setBusy(true); await seedDemo(); nav('/', { replace: true }) }}
           >
-            {busy ? 'Loading demo…' : 'Just looking? Explore with demo data'}
+            {busy ? 'Loading demo…' : <span className="underline decoration-accent/50 underline-offset-4">Just looking? Explore with demo data</span>}
           </Button>
         </section>
       )}
@@ -153,8 +156,10 @@ export function Onboarding() {
               <ul className="space-y-2">
                 {goals?.map((g) => (
                   <li key={g.id} className="rounded-2xl bg-surface p-4 ring-1 ring-line">
-                    <p className="text-sm text-accent-text">{CATEGORIES[g.category].label}</p>
-                    <p className="font-medium">{g.title}</p>
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="font-medium">{g.title}</p>
+                      <span className="shrink-0 rounded-full bg-surface-2 px-2.5 py-1 text-xs font-medium text-muted">{CATEGORIES[g.category].label}</span>
+                    </div>
                   </li>
                 ))}
                 {Array.from({ length: Math.max(0, MIN_GOALS - (goals?.length ?? 0)) }).map((_, i) => (

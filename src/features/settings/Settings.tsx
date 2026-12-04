@@ -9,9 +9,6 @@ import { setThemePref, useThemePref } from '../../app/theme'
 import { Button } from '../../ui/Button'
 import { Card } from '../../ui/Card'
 import { cx } from '../../ui/cx'
-import { Toggle } from '../../ui/Toggle'
-import { PlanCard } from '../pricing/PlanCard'
-import { PremiumGate } from '../pricing/PremiumGate'
 import { BackupCard } from '../backup/BackupCard'
 import { ProgressCard } from '../badges/ProgressCard'
 import { IconArrow } from '../../ui/icons'
@@ -30,7 +27,7 @@ function Segmented<T extends string>({ label, value, options, onChange }: { labe
     <div role="radiogroup" aria-label={label} className="grid auto-cols-fr grid-flow-col gap-1 rounded-2xl bg-surface-2 p-1">
       {options.map((o) => (
         <button key={o.value} role="radio" aria-checked={o.value === value} onClick={() => onChange(o.value)}
-          className={cx('h-11 rounded-xl text-sm font-medium transition-colors', o.value === value ? 'bg-surface text-ink shadow-sm' : 'text-muted')}>
+          className={cx('h-11 rounded-xl text-sm font-medium transition-colors', o.value === value ? 'bg-surface text-ink ring-1 ring-line' : 'text-muted')}>
           {o.label}
         </button>
       ))}
@@ -50,14 +47,10 @@ export function Settings() {
   const loadDemo = async () => { setBusy('demo'); localStorage.removeItem('stride.demoWellbeing'); await seedDemo(); setBusy(null); nav('/') }
 
   return (
-    <div className="pt-8">
+    <div className="pt-8 lg:max-w-[720px] lg:pt-12">
       <h1 className="font-display text-3xl font-semibold">You</h1>
-      <p className="mt-1 text-muted">{profile.name}, {profile.age}{profile.demo && ' · demo mode'}</p>
+      <p className="mt-1 text-muted">{profile.name}, {profile.age}{profile.demo && '. Demo data is loaded.'}</p>
       <ProgressCard />
-
-      <Section title="Your plan" id="plan">
-        <PlanCard />
-      </Section>
 
       <Section title="Appearance">
         <Segmented<ThemePref> label="Theme" value={theme} onChange={setThemePref}
@@ -86,18 +79,6 @@ export function Settings() {
         {perm === 'default' && (
           <Button variant="secondary" block className="mt-3" onClick={async () => setPerm(await Notification.requestPermission())}>Turn on phone notifications</Button>
         )}
-      </Section>
-
-      <Section title="Mood and the coach" id="mood">
-        <Card>
-          <label className="flex cursor-pointer items-start justify-between gap-4">
-            <span>
-              <span className="block font-medium">Let the coach see my mood scores</span>
-              <span className="mt-1 block text-sm text-muted">Only the 1 to 5 score, never your journal. It can help the coach suggest lighter days when you&rsquo;re low. Off unless you turn it on.</span>
-            </span>
-            <Toggle checked={profile.aiMayReadMood} onChange={(v) => db.profile.update('me', { aiMayReadMood: v })} label="Let the coach see my mood scores" />
-          </label>
-        </Card>
       </Section>
 
       <Section title="Support">
@@ -133,7 +114,7 @@ export function Settings() {
 
       <Section title="Your data">
         <div className="space-y-2">
-          <PremiumGate feature="backup"><BackupCard /></PremiumGate>
+          <BackupCard />
           <Button variant="secondary" block disabled={!!busy} onClick={async () => { setBusy('export'); downloadText(`stride-export-${todayKey()}.json`, await exportAll()); setBusy(null) }}>
             Export my data
           </Button>

@@ -22,7 +22,7 @@ describe('computeStreak', () => {
     expect(s.frozenDays).toEqual([])
   })
 
-  it('one missed day a week is covered by the freeze', () => {
+  it('one missed day a week is covered by the rest day', () => {
     // Mon..Sun, missed Wednesday
     const s = computeStreak({ keptDays: days(MON, 7, [2]), startDate: MON, today: addDays(MON, 6) })
     expect(s.current).toBe(6)
@@ -81,9 +81,9 @@ describe('streakMessage', () => {
     }
   })
 
-  it('mentions the freeze when it saved the streak', () => {
+  it('mentions the rest day when it saved the streak', () => {
     const today = addDays(MON, 9)
     const s = computeStreak({ keptDays: days(MON, 10, [8]), startDate: MON, today })
-    expect(streakMessage(s, today)).toMatch(/freeze/)
+    expect(streakMessage(s, today)).toMatch(/rest day/)
   })
 })

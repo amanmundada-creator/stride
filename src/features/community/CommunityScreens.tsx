@@ -31,7 +31,7 @@ export function CommunityHome() {
   const profile = useProfile()
   const blocked = profile?.blockedUsers ?? []
   return (
-    <div className="pt-8 pb-6">
+    <div className="pt-8 pb-6 lg:max-w-[880px] lg:pt-12">
       <h1 className="font-display text-3xl font-semibold">Together</h1>
       <p className="mt-1 text-muted">A partner to keep you going, and rooms with trained helpers.</p>
       <p className="mt-3 rounded-2xl bg-surface-2 px-4 py-3 text-sm text-muted">Prototype: everyone here is simulated. Nothing you post leaves this device.</p>
@@ -46,10 +46,10 @@ export function CommunityHome() {
       </Link>
 
       <h2 className="mt-8 mb-3 font-display text-xl font-semibold">Helper rooms</h2>
-      <ul className="space-y-2">
+      <ul data-list className="divide-y divide-line overflow-hidden rounded-[22px] bg-surface ring-1 ring-line">
         {ROOMS.map((r) => (
           <li key={r.id}>
-            <Link to={`/together/rooms/${r.id}`} className="block rounded-[22px] bg-surface p-5 ring-1 ring-line hoverable">
+            <Link to={`/together/rooms/${r.id}`} className="block px-5 py-4 hoverable">
               <span className="block font-medium">{r.name}</span>
               <span className="text-sm text-muted">{r.blurb}</span>
             </Link>
@@ -133,7 +133,7 @@ export function PartnerScreen() {
               {MOCK_PARTNER.goals.map((g) => (
                 <li key={g.title}>
                   <div className="flex justify-between gap-3 text-[15px]"><span className="min-w-0 truncate">{g.title}</span><span className="tnum shrink-0 text-muted">{g.weekDone} of {g.weekPlanned} this week</span></div>
-                  <div className="mt-1.5 h-2 rounded-full bg-surface-2"><div className="h-full rounded-full bg-chart" style={{ width: `${(g.weekDone / g.weekPlanned) * 100}%` }} /></div>
+                  <div className="mt-1.5 h-2 rounded-full bg-surface-2"><div className="h-full rounded-full bg-sun-arc" style={{ width: `${(g.weekDone / g.weekPlanned) * 100}%` }} /></div>
                 </li>
               ))}
             </ul>
@@ -265,7 +265,7 @@ export function RoomScreen() {
   return (
     <div className="flex min-h-dvh flex-col">
       <TopBar title={room.name} />
-      <p role="note" className="sticky top-14 z-10 -mx-5 border-b border-line bg-surface px-5 py-2.5 text-xs leading-relaxed text-muted">{SAFETY_NOTICE}</p>
+      <p role="note" className="sticky top-14 z-10 -mx-5 border-b lg:top-16 lg:-mx-10 lg:px-10 border-line bg-surface px-5 py-2.5 text-xs leading-relaxed text-muted">{SAFETY_NOTICE}</p>
 
       <ul className="flex-1 space-y-4 pt-4 pb-4" aria-live="polite">
         {visible.map((m) => (
@@ -297,7 +297,7 @@ export function RoomScreen() {
       )}
       <div ref={endRef} />
 
-      <form className="sticky bottom-0 -mx-5 border-t border-line bg-bg px-5 pt-3" style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }} onSubmit={(e) => { e.preventDefault(); void send() }}>
+      <form className="sticky bottom-0 -mx-5 border-t border-line bg-bg px-5 pt-3 lg:-mx-10 lg:px-10" style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }} onSubmit={(e) => { e.preventDefault(); void send() }}>
         {flag.kind === 'profanity' && <p role="alert" className="mb-2 text-sm">Let&rsquo;s keep it kind here. Could you say that another way?</p>}
         {flag.kind === 'contact' && <p role="alert" className="mb-2 text-sm">For your safety, please don&rsquo;t share contact details or move chats to other apps.</p>}
         <div className="flex gap-2">

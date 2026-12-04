@@ -9,7 +9,6 @@ import { Settings } from '../features/settings/Settings'
 import { Support } from '../features/wellbeing/Support'
 import { YearInReview } from '../features/review/YearInReview'
 import { CoachScreen } from '../features/coach/CoachScreen'
-import { Checkout, PremiumDone, Pricing } from '../features/pricing/PricingScreens'
 import { RoutineScreen } from '../features/routines/RoutineScreen'
 import { HabitsScreen } from '../features/habits/HabitsScreen'
 import { FocusScreen } from '../features/focus/FocusScreen'
@@ -43,15 +42,12 @@ export const router = createBrowserRouter([
           { path: 'support', element: <Support /> },
           { path: 'review', element: <YearInReview /> },
           { path: 'coach', element: <CoachScreen /> },
-          { path: 'premium', element: <Pricing /> },
           { path: 'routine/:kind', element: <RoutineScreen /> },
           { path: 'habits', element: <HabitsScreen /> },
           { path: 'focus', element: <FocusScreen /> },
           { path: 'weekly', element: <WeeklyReview /> },
           { path: 'together/partner', element: <PartnerScreen /> },
           { path: 'together/rooms/:id', element: <RoomScreen /> },
-          { path: 'premium/checkout', element: <Checkout /> },
-          { path: 'premium/done', element: <PremiumDone /> },
           { path: 'resources', element: <ResourcesLibrary /> },
         ],
       },

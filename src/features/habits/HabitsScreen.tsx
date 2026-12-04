@@ -5,7 +5,7 @@ import { addDays, fromKey, todayKey } from '../../shared/dates'
 import { Button } from '../../ui/Button'
 import { TopBar } from '../../ui/TopBar'
 import { Toggle } from '../../ui/Toggle'
-import { IconPlus } from '../../ui/icons'
+import { IconMinus, IconPlus } from '../../ui/icons'
 import { cx } from '../../ui/cx'
 import { useToast } from '../../ui/Toast'
 import { HABITS, logId, metTarget, mockHealthSync, setHabit, type HabitDef } from './habits'
@@ -26,7 +26,7 @@ function HabitCard({ def, value, week, today }: { def: HabitDef; value: number |
           <Toggle checked={v === 1} onChange={(on) => setHabit(def.id, today, on ? 1 : 0)} label={`${def.label} today`} />
         ) : (
           <div className="flex items-center gap-2">
-            <button aria-label={`Less ${def.label}`} onClick={() => setHabit(def.id, today, Math.max(0, v - def.step))} className="grid size-11 place-items-center rounded-xl bg-surface-2 text-xl">−</button>
+            <button aria-label={`Less ${def.label}`} onClick={() => setHabit(def.id, today, Math.max(0, v - def.step))} className="grid size-11 place-items-center rounded-xl bg-surface-2"><IconMinus width={20} height={20} /></button>
             <output aria-live="polite" aria-label={`${def.label}: ${fmt(v, def)} ${def.unit}`} className={cx('tnum min-w-16 text-center font-display text-xl font-semibold', met && 'text-accent-text')}>{fmt(v, def)}</output>
             <button aria-label={`More ${def.label}`} onClick={() => setHabit(def.id, today, Math.min(def.max, v + def.step))} className="grid size-11 place-items-center rounded-xl bg-surface-2"><IconPlus width={20} height={20} /></button>
           </div>
@@ -34,7 +34,7 @@ function HabitCard({ def, value, week, today }: { def: HabitDef; value: number |
       </div>
       <div className="mt-3 flex gap-1.5" aria-label={`Last 7 days: target met on ${week.filter((w) => metTarget(def, w)).length} days`}>
         {week.map((w, i) => (
-          <span key={i} aria-hidden className={cx('h-1.5 flex-1 rounded-full', metTarget(def, w) ? 'bg-chart' : w != null ? 'bg-line' : 'bg-surface-2')} />
+          <span key={i} aria-hidden className={cx('h-1.5 flex-1 rounded-full', metTarget(def, w) ? 'bg-sun-arc' : w != null ? 'bg-line' : 'bg-surface-2')} />
         ))}
       </div>
     </li>

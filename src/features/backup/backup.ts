@@ -1,4 +1,4 @@
-// Premium encrypted backup. The whole database is serialised, then encrypted
+// Encrypted backup. The whole database is serialised, then encrypted
 // with a key derived from the journal passphrase (fresh salt, PBKDF2-SHA256,
 // AES-GCM). Without the passphrase the file is unreadable. Restoring replaces
 // everything on this device.

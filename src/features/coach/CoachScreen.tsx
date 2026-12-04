@@ -7,9 +7,8 @@ import { addDays, formatShort, fromKey, todayKey, weekKey } from '../../shared/d
 import { Button } from '../../ui/Button'
 import { Card } from '../../ui/Card'
 import { TopBar } from '../../ui/TopBar'
-import { IconCheck } from '../../ui/icons'
+import { IconCheck, IconChevron } from '../../ui/icons'
 import { getCoach } from './coach'
-import { PremiumGate, usePremium } from '../pricing/PremiumGate'
 import { decide, refreshWeekly } from './suggestionsRepo'
 
 const ORDER: StoredSuggestion['kind'][] = ['lighter_week', 'ease', 'raise', 'avoid_day', 'move_reminder', 'add_step']
@@ -34,7 +33,7 @@ function SuggestionCard({ s }: { s: StoredSuggestion }) {
 
         <details className="group mt-3">
           <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-sm font-medium text-accent-text [&::-webkit-details-marker]:hidden">
-            <span aria-hidden className="inline-block transition-transform duration-150 group-open:rotate-90">›</span>
+            <IconChevron width={16} height={16} className="transition-transform duration-150 group-open:rotate-90" />
             Why am I seeing this?
           </summary>
           <div className="mt-1 rounded-2xl bg-surface-2 p-4 text-[15px] leading-relaxed">
@@ -66,7 +65,7 @@ export function CoachScreen() {
   return (
     <div className="pb-10">
       <TopBar title="This week’s check-in" />
-      <PremiumGate feature="weekly_checkin"><CoachBody /></PremiumGate>
+      <CoachBody />
     </div>
   )
 }
@@ -106,8 +105,7 @@ function CoachBody() {
 
 /** Small card on Today when there are undecided suggestions this week. */
 export function CoachTeaser() {
-  const premium = usePremium()
-  return premium ? <CoachTeaserInner /> : null
+  return <CoachTeaserInner />
 }
 
 function CoachTeaserInner() {
@@ -116,12 +114,12 @@ function CoachTeaserInner() {
   const pending = useLiveQuery(() => db.suggestions.where('weekKey').equals(weekKey(today)).filter((s) => s.status === 'pending').count(), [today])
   if (!pending) return null
   return (
-    <Link to="/coach" className="fade-in mt-3 flex items-center justify-between rounded-[20px] bg-surface p-5 ring-1 ring-line hoverable">
+    <Link to="/coach" className="fade-in mt-8 flex items-center justify-between gap-4 rounded-[22px] bg-surface p-5 lg:mt-0 ring-1 ring-line hoverable">
       <span>
         <span className="block font-medium">Your weekly check-in</span>
-        <span className="text-sm text-muted">{pending} idea{pending === 1 ? '' : 's'} from your coach, based on last week</span>
+        <span className="block text-sm text-balance text-muted">{pending} idea{pending === 1 ? '' : 's'} from your coach for this week</span>
       </span>
-      <span className="grid size-8 place-items-center rounded-full bg-accent text-sm font-semibold text-accent-ink tnum">{pending}</span>
+      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-sm font-semibold text-accent-ink tnum">{pending}</span>
     </Link>
   )
 }

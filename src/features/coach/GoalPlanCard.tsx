@@ -5,6 +5,7 @@ import type { GoalPlan } from '../../ai/types'
 import { todayKey } from '../../shared/dates'
 import { Card } from '../../ui/Card'
 import { cx } from '../../ui/cx'
+import { IconChevron } from '../../ui/icons'
 import { buildCoachInput } from './buildCoachInput'
 import { getCoach } from './coach'
 
@@ -23,8 +24,8 @@ export function GoalPlanCard({ goalId }: { goalId: string }) {
   if (!plan) return null
   return (
     <Card className="mt-6">
-      <p className="text-sm font-medium text-accent-text">Your plan</p>
-      <p className="mt-1 font-display text-xl font-semibold">{plan.headline}</p>
+      <h2 className="font-display text-xl font-semibold">Your plan</h2>
+      <p className="mt-1 text-[17px] font-medium">{plan.headline}</p>
       <div className="mt-4" aria-label={`Best days: ${plan.bestDays.join(', ')}`}>
         <div className="grid grid-cols-7 gap-1" aria-hidden>
           {DAYS.map((d) => {
@@ -48,7 +49,7 @@ export function GoalPlanCard({ goalId }: { goalId: string }) {
       )}
       <details className="group mt-4">
         <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-sm font-medium text-accent-text [&::-webkit-details-marker]:hidden">
-          <span aria-hidden className="inline-block transition-transform duration-150 group-open:rotate-90">›</span>
+          <IconChevron width={16} height={16} className="transition-transform duration-150 group-open:rotate-90" />
           How this plan was made
         </summary>
         <ul className="mt-1 space-y-1.5 rounded-2xl bg-surface-2 p-4 text-sm text-muted">

@@ -15,7 +15,7 @@ import { QuietBackdrop } from '../../ui/QuietBackdrop'
 import { IconClose, IconLock, IconPlus } from '../../ui/icons'
 
 function QuietShell({ children }: { children: React.ReactNode }) {
-  return <div className="min-h-dvh"><QuietBackdrop />{children}</div>
+  return <div className="min-h-dvh lg:max-w-[720px]"><QuietBackdrop />{children}</div>
 }
 
 export function JournalHome() {
@@ -37,8 +37,8 @@ export function JournalHome() {
   const hasToday = records?.some((r) => r.date === todayKey())
   return (
     <QuietShell>
-      <header className="flex items-end justify-between pt-8 pb-2">
-        <h1 className="font-serif text-4xl">Journal</h1>
+      <header className="flex items-end justify-between pt-8 pb-2 lg:pt-12">
+        <h1 className="font-journal text-4xl">Journal</h1>
         <button onClick={() => keyStore.lock()} className="flex h-12 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-muted hoverable" aria-label="Lock journal now">
           <IconLock width={18} height={18} /> Lock
         </button>
@@ -46,7 +46,7 @@ export function JournalHome() {
       <PrivateHeader />
       <Link to={`/journal/write?date=${todayKey()}`} className="mt-6 flex items-center gap-3 rounded-[20px] bg-surface p-5 ring-1 ring-line hoverable">
         <IconPlus className="text-accent-text" />
-        <span className="font-serif text-xl">{hasToday ? 'Keep writing today’s entry' : 'Write today’s entry'}</span>
+        <span className="font-journal text-xl">{hasToday ? 'Keep writing today’s entry' : 'Write today’s entry'}</span>
       </Link>
       {entries.length > 0 && (
         <div className="relative mt-6">
@@ -76,7 +76,7 @@ export function JournalHome() {
             <li key={e.id}>
               <Link to={`/journal/${e.id}`} className="block py-4">
                 <p className="text-sm text-muted">{formatShort(e.date)}</p>
-                <p className="line-clamp-2 font-serif text-[18px] leading-snug">
+                <p className="line-clamp-2 font-journal text-[18px] leading-snug">
                   {highlightParts(query ? snippet(text, query) : text, query).map((p, i) =>
                     p.match ? <mark key={i} className="rounded bg-accent-soft px-0.5 text-ink">{p.text}</mark> : <span key={i}>{p.text}</span>,
                   )}
@@ -121,18 +121,18 @@ export function JournalRead() {
       <PrivateHeader />
       {entry && (
         <article className="fade-in pb-16">
-          <h1 className="mt-4 font-serif text-3xl">{formatLong(entry.date)}</h1>
-          {entry.body && <p className="mt-6 font-serif text-[19px] leading-relaxed whitespace-pre-wrap">{entry.body}</p>}
+          <h1 className="mt-4 font-journal text-3xl">{formatLong(entry.date)}</h1>
+          {entry.body && <p className="mt-6 font-journal text-[19px] leading-relaxed whitespace-pre-wrap">{entry.body}</p>}
           {entry.prompts?.wentWell && (
             <section className="mt-8">
               <h2 className="text-sm font-medium text-muted">What went well</h2>
-              <p className="mt-1 font-serif text-[19px] leading-relaxed whitespace-pre-wrap">{entry.prompts.wentWell}</p>
+              <p className="mt-1 font-journal text-[19px] leading-relaxed whitespace-pre-wrap">{entry.prompts.wentWell}</p>
             </section>
           )}
           {entry.prompts?.drained && (
             <section className="mt-6">
               <h2 className="text-sm font-medium text-muted">What drained you</h2>
-              <p className="mt-1 font-serif text-[19px] leading-relaxed whitespace-pre-wrap">{entry.prompts.drained}</p>
+              <p className="mt-1 font-journal text-[19px] leading-relaxed whitespace-pre-wrap">{entry.prompts.drained}</p>
             </section>
           )}
         </article>

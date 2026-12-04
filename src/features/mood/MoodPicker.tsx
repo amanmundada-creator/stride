@@ -1,5 +1,4 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Link } from 'react-router'
 import { db } from '../../db/schema'
 import { useProfile } from '../../db/hooks'
 import type { DateKey, MoodLevel } from '../../shared/types'
@@ -55,8 +54,7 @@ export function MoodPicker({ date, title = 'How are you feeling?' }: { date: Dat
       </div>
       {profile && (
         <p className="mt-2.5 text-xs text-muted">
-          {profile.aiMayReadMood ? 'The coach can see your mood scores. ' : 'Private. The coach can’t see this. '}
-          <Link to="/you#mood" className="underline underline-offset-2">Change</Link>
+          Private. Never shared with the coach.
         </p>
       )}
     </div>

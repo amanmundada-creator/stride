@@ -1,6 +1,6 @@
 // Streaks with grace. A day is "kept" when at least one of its daily goals is
-// done. Each ISO week gets one automatic freeze: the first missed day in a week
-// is covered and the streak carries on. Today never counts as missed while it
+// done. Each ISO week gets one automatic rest day (stored as a "freeze"): the
+// first missed day in a week is covered and the streak carries on. Today never counts as missed while it
 // is still today.
 import { addDays, weekKey } from '../../shared/dates'
 import type { DateKey } from '../../shared/types'
@@ -65,7 +65,7 @@ export function computeStreak({ keptDays, startDate, today }: StreakInput): Stre
 export function streakMessage(s: StreakState, today: DateKey): string {
   const yesterday = addDays(today, -1)
   if (s.frozenDays.includes(yesterday) && s.current > 0) {
-    return `Yesterday was covered by your weekly freeze. Your ${s.current}-day streak is safe.`
+    return `Yesterday was your rest day. Your ${s.current}-day streak is safe.`
   }
   if (s.current === 0 && s.totalKept === 0) return 'Day one is the hardest and the best. One small step counts.'
   if (s.current === 0) {
@@ -73,7 +73,7 @@ export function streakMessage(s: StreakState, today: DateKey): string {
   }
   if (!s.todayKept) {
     return s.freezeAvailableThisWeek
-      ? `${s.current} days and counting. One step today keeps it going, and your freeze is there if life gets busy.`
+      ? `${s.current} days and counting. One step today keeps it going, and your rest day is there if life gets busy.`
       : `${s.current} days and counting. One step today keeps it going.`
   }
   if (s.current >= 7 && s.current === s.longest) return `${s.current} days, your longest yet. Nice and steady.`

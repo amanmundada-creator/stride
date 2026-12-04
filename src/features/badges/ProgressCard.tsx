@@ -37,7 +37,7 @@ export function ProgressCard() {
         {lvl.next && (
           <>
             <div className="mt-3 h-2 rounded-full bg-surface-2" role="progressbar" aria-valuenow={lvl.points} aria-valuemax={lvl.next.at} aria-label={`${lvl.next.toGo} points to ${lvl.next.name}`}>
-              <div className="h-full rounded-full bg-chart" style={{ width: `${Math.min(100, (lvl.points / lvl.next.at) * 100)}%` }} />
+              <div className="h-full rounded-full bg-sun-arc" style={{ width: `${Math.min(100, (lvl.points / lvl.next.at) * 100)}%` }} />
             </div>
             <p className="tnum mt-2 text-sm text-muted">{lvl.next.toGo} more to {lvl.next.name}. Points come from showing up, never from perfect days.</p>
           </>

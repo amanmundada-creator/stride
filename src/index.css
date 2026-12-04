@@ -1,14 +1,13 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/bricolage-grotesque';
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/newsreader';
+@import '@fontsource-variable/figtree';
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @theme inline {
   --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Newsreader Variable', Georgia, serif;
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-journal: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -20,6 +19,13 @@
   --color-accent-ink: var(--accent-ink);
   --color-accent-text: var(--accent-text);
   --color-accent-soft: var(--accent-soft);
+  --color-sun: var(--sun);
+  --color-sun-text: var(--sun-text);
+  --color-sun-soft: var(--sun-soft);
+  --color-sun-arc: var(--sun-arc);
+  --color-night: var(--night);
+  --color-night-ink: var(--night-ink);
+  --color-night-muted: var(--night-muted);
   --color-danger: var(--danger);
   --color-quiet: var(--quiet);
   --color-chart: var(--chart);
@@ -27,39 +33,55 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
+/* Day: lilac-white ground, violet for actions, sunrise orange only for progress. */
 :root,
 [data-theme='light'] {
   color-scheme: light;
-  --bg: #f5f1e8;
-  --surface: #fffcf6;
-  --surface-2: #ece6da;
-  --line: #e0d8ca;
-  --ink: #1c1916;
-  --muted: #645c51;
-  --accent: #efa43a;
-  --accent-ink: #1a1205;
-  --accent-text: #8a5300;
-  --accent-soft: #f6dfb8;
-  --danger: #a3372b;
-  --quiet: #efeae0;
-  --chart: #c27a12; /* data marks: validated >= 3:1 on surface */
+  --bg: #fbf8ff;
+  --surface: #ffffff;
+  --surface-2: #f1ecfb;
+  --line: #e4dcf3;
+  --ink: #1e1633;
+  --muted: #5e5577;
+  --accent: #6d4ae0;
+  --accent-ink: #ffffff;
+  --accent-text: #5a37cf;
+  --accent-soft: #ece6fd;
+  --sun: #ff8a3d;
+  --sun-arc: #d95c12; /* >= 3:1 on ground and track: arcs and progress bars */
+  --sun-text: #a3470a;
+  --sun-soft: #ffe6d4;
+  --night: #22174a; /* desktop rail: the sky before sunrise */
+  --night-ink: #ece7ff;
+  --night-muted: #a99fd1;
+  --danger: #b42350;
+  --quiet: #f6f2fd;
+  --chart: #6d4ae0;
 }
 
+/* Night: deep violet ground, the same roles brightened. */
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: #13110e;
-  --surface: #1c1915;
-  --surface-2: #26221d;
-  --line: #312c26;
-  --ink: #f3eee5;
-  --muted: #a69e92;
-  --accent: #f2a93b;
-  --accent-ink: #1a1205;
-  --accent-text: #f5b857;
-  --accent-soft: #3a2b14;
-  --danger: #f08a7c;
-  --quiet: #171512;
-  --chart: #c98420;
+  --bg: #130e20;
+  --surface: #1c1530;
+  --surface-2: #261e3d;
+  --line: #33294d;
+  --ink: #f1edff;
+  --muted: #aba2c7;
+  --accent: #a18bff;
+  --accent-ink: #130e20;
+  --accent-text: #b7a6ff;
+  --accent-soft: #2c2250;
+  --sun: #ff9c5a;
+  --sun-arc: #ff9c5a;
+  --sun-text: #ffad74;
+  --sun-soft: #3d2235; /* dusk rose, not brown */
+  --night: #0d0917;
+  --night-ink: #ece7ff;
+  --night-muted: #a99fd1;
+  --danger: #ff8fa8;
+  --quiet: #171126;
+  --chart: #a18bff;
 }
 
 @layer base {
@@ -79,6 +101,15 @@ body {
 }
 
 input, textarea, select, button { font: inherit; }
+::selection { background: var(--accent-soft); color: var(--ink); }
+input, textarea { caret-color: var(--accent); }
+:root { accent-color: var(--accent); }
+* { scrollbar-color: var(--line) transparent; }
+a { text-underline-offset: 0.2em; }
+/* Rows inside clipped, rounded lists: draw focus inside the row so it isn't cut off. */
+[data-list] :focus-visible { outline-offset: -3px; }
+/* On the night rail, focus uses the rail's own ink. */
+[data-rail] :focus-visible { outline-color: var(--night-ink); }
 /* 16px minimum stops iOS zooming into inputs */
 input, textarea, select { font-size: max(16px, 1em); }
 
@@ -107,6 +138,10 @@ button { -webkit-touch-callout: none; user-select: none; }
 .goal-row:active .check-box { transform: scale(0.92); }
 
 .ring-progress { transition: stroke-dashoffset 600ms var(--ease-out); }
+
+/* The sunrise: one load sequence (sun climbs to today's height), then motion only on taps. */
+.sun-arc { transition: stroke-dashoffset 900ms var(--ease-out), opacity 200ms var(--ease-out); }
+.sun-disc { transition: transform 1100ms cubic-bezier(0.16, 1, 0.3, 1); }
 
 .toast-enter {
   animation: toast-in 280ms var(--ease-out) both;

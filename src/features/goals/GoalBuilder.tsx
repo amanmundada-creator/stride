@@ -60,8 +60,7 @@ export function GoalBuilder({ onSaved, onCancel }: { onSaved: (g: YearlyGoal) =>
     return (
       <form className="fade-in space-y-7" onSubmit={(e) => { e.preventDefault(); if (ready) setStep('preview') }}>
         <div>
-          <p className="text-sm font-medium text-accent-text">{meta.label}</p>
-          <h2 className="font-display text-2xl font-semibold">A few quick questions</h2>
+          <h2 className="font-display text-2xl font-semibold">A few questions about your {meta.label.toLowerCase()} goal</h2>
           <p className="mt-1 text-muted">Honest answers make a plan you can actually keep.</p>
         </div>
         <div>
@@ -107,7 +106,6 @@ export function GoalBuilder({ onSaved, onCancel }: { onSaved: (g: YearlyGoal) =>
     return (
       <div className="fade-in space-y-5">
         <div>
-          <p className="text-sm font-medium text-accent-text">Your plan</p>
           <h2 className="font-display text-2xl font-semibold text-balance">{title.trim()}</h2>
           <p className="mt-2 text-muted">
             About <strong className="text-ink">{weekly} small steps a week</strong>, growing month by month.

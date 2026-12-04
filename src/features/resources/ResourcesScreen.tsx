@@ -5,14 +5,21 @@ import { RESOURCES, RESOURCE_CATEGORY_LABEL, type Resource, type ResourceCategor
 
 export const HEALTH_NOTE = 'For anything about your health, check with a doctor or qualified trainer.'
 
-export function ResourceCard({ r }: { r: Resource }) {
+/** Reading as one flat list, with a single disclaimer for the whole list. */
+export function ReadingList({ resources }: { resources: Resource[] }) {
+  const health = resources.some((r) => r.health)
   return (
-    <article className="rounded-[20px] bg-surface p-5 ring-1 ring-line">
-      <p className="text-xs font-medium tracking-wide text-muted uppercase">General information</p>
-      <h3 className="mt-1.5 font-display text-lg leading-snug font-semibold">{r.title}</h3>
-      <p className="mt-2 text-[15px] leading-relaxed text-muted">{r.body}</p>
-      {r.health && <p className="mt-3 border-t border-line pt-3 text-xs text-muted">{HEALTH_NOTE}</p>}
-    </article>
+    <div>
+      <ul className="divide-y divide-line overflow-hidden rounded-[22px] bg-surface ring-1 ring-line">
+        {resources.map((r) => (
+          <li key={r.id} className="px-5 py-4">
+            <h3 className="font-display text-lg leading-snug font-semibold">{r.title}</h3>
+            <p className="mt-1.5 max-w-[68ch] text-[15px] leading-relaxed text-muted">{r.body}</p>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-xs text-muted">General information, not medical advice.{health && ` ${HEALTH_NOTE}`}</p>
+    </div>
   )
 }
 
@@ -32,10 +39,7 @@ export function ResourcesLibrary() {
           </button>
         ))}
       </div>
-      <ul className="mt-4 space-y-3">
-        {list.map((r) => <li key={r.id}><ResourceCard r={r} /></li>)}
-      </ul>
-      <p className="mt-6 text-xs text-muted">{HEALTH_NOTE}</p>
+      <div className="mt-4"><ReadingList resources={list} /></div>
     </div>
   )
 }

@@ -4,3 +4,6 @@ dev-dist
 *.local
 .DS_Store
 coverage
+.impeccable/review/
+test-results/
+playwright-report/

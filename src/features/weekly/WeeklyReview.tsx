@@ -31,13 +31,13 @@ function Reflection({ wk }: { wk: string }) {
     void loadReview(wk).then((r) => { if (r) { setWorked(r.worked); setChange(r.change); setSaved(true) } })
   }, [wk, unlocked])
   if (!unlocked) return <div className="space-y-4"><PrivateHeader /><p className="text-muted">Your reflections are encrypted like your journal. Unlock to write.</p><UnlockForm compact /></div>
-  const area = 'w-full resize-none rounded-[20px] bg-quiet p-4 font-serif text-[18px] leading-relaxed ring-1 ring-line focus:outline-none focus:ring-2 focus:ring-line'
+  const area = 'w-full resize-none rounded-[20px] bg-quiet p-4 font-journal text-[18px] leading-relaxed ring-1 ring-line focus:outline-none focus:ring-2 focus:ring-line'
   return (
     <form className="space-y-4" onSubmit={async (e) => { e.preventDefault(); await saveReview(wk, { worked: worked.trim(), change: change.trim() }); setSaved(true); toast('Review saved', 'Encrypted on this device') }}>
       <PrivateHeader />
-      <div><label htmlFor="worked" className="mb-2 block font-serif text-xl">What worked this week?</label>
+      <div><label htmlFor="worked" className="mb-2 block font-journal text-xl">What worked this week?</label>
         <textarea id="worked" rows={3} className={area} value={worked} onChange={(e) => { setWorked(e.target.value); setSaved(false) }} /></div>
-      <div><label htmlFor="change" className="mb-2 block font-serif text-xl">What do you want to change?</label>
+      <div><label htmlFor="change" className="mb-2 block font-journal text-xl">What do you want to change?</label>
         <textarea id="change" rows={3} className={area} value={change} onChange={(e) => { setChange(e.target.value); setSaved(false) }} /></div>
       <Button type="submit" variant="secondary" block disabled={!(worked.trim() || change.trim()) || saved}>{saved ? 'Saved' : 'Save reflection'}</Button>
     </form>

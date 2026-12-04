@@ -24,7 +24,7 @@ describe('levels and badges', () => {
     expect(b.find((x) => x.id === 'comeback')!.earned).toBe(true)
   })
 
-  it('rewards using a freeze', () => {
+  it('rewards taking a rest day', () => {
     expect(computeBadges(input(days(10, [3]), 10)).find((x) => x.id === 'freeze')!.earned).toBe(true)
   })
 

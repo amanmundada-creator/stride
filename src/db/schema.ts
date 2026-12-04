@@ -14,18 +14,6 @@ export interface Reminder {
   enabled: boolean
 }
 
-export type Subscription =
-  | { plan: 'free' }
-  | {
-      plan: 'trial' | 'monthly' | 'yearly'
-      method: 'upi_autopay' | 'upi_once'
-      startedAt: number
-      /** End of the current paid (or trial) period. */
-      renewsAt: number
-      autopay: boolean
-      cancelledAt?: number
-    }
-
 export interface Partner { name: string; code: string; connectedAt: number }
 
 export interface Profile {
@@ -39,7 +27,6 @@ export interface Profile {
   lockAfterMinutes: number
   reminders: Reminder[]
   cryptoMeta: CryptoMeta
-  subscription?: Subscription
   inviteCode?: string
   partner?: Partner
   blockedUsers?: string[]

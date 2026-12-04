@@ -66,7 +66,7 @@
   { "id": "habit-skill-share", "category": "skill", "stage": "strengthen", "health": false, "minutes": 1, "title": "Show someone what you made",
     "body": "Sharing a rough project with a friend, teacher or online community gives you feedback and a reason to finish. Ask one specific question, like what would make it clearer, rather than whether it's good." },
   { "id": "habit-missed-day", "category": "habits", "stage": "any", "health": false, "minutes": 1, "title": "Missing a day is normal",
-    "body": "Everyone misses days. What matters is not missing two in a row when you can help it. That's why Stride gives you a weekly freeze: one off day doesn't wipe out your effort." },
+    "body": "Everyone misses days. What matters is not missing two in a row when you can help it. That's why Stride gives you a rest day each week: one off day doesn't wipe out your effort." },
   { "id": "habit-review", "category": "habits", "stage": "sustain", "health": false, "minutes": 1, "title": "Look back to look forward",
     "body": "A quick weekly look at what worked and what didn't helps you adjust before small problems become big ones. Keep what's working and change one thing at a time." }
 ]

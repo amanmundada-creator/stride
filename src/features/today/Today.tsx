@@ -3,10 +3,9 @@ import { Link } from 'react-router'
 import { useAllDailyGoals, useDailyGoals, useGoals, useProfile } from '../../db/hooks'
 import { addDays, formatLong, todayKey } from '../../shared/dates'
 import type { DailyGoal, YearlyGoal } from '../../shared/types'
-import { Card } from '../../ui/Card'
-import { ProgressRing } from '../../ui/ProgressRing'
+import { SunriseRing } from '../../ui/SunriseRing'
 import { useToast } from '../../ui/Toast'
-import { IconArrow, IconFlame, IconSnow } from '../../ui/icons'
+import { IconArrow, IconFlame, IconMoon } from '../../ui/icons'
 import { cx } from '../../ui/cx'
 import { toggleDailyGoal } from '../daily/dailyRepo'
 import { formatPercent, progressFor } from '../goals/goalsRepo'
@@ -34,7 +33,7 @@ function GoalRow({ goal, yearly, onToggle }: { goal: DailyGoal; yearly?: YearlyG
         onClick={onToggle}
         data-done={done}
         aria-pressed={done}
-        className="goal-row flex min-h-[76px] w-full items-center gap-4 rounded-[20px] bg-surface px-4 py-3 text-left ring-1 ring-line hoverable"
+        className="goal-row flex min-h-[76px] w-full items-center gap-4 px-4 py-3 text-left hoverable"
       >
         <span className={cx('check-box grid size-9 shrink-0 place-items-center rounded-full border-2', done ? 'border-accent bg-accent' : 'border-line')}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -76,78 +75,83 @@ export function Today() {
 
   if (!todays || !goals || !profile) return null
 
+  const banners = <div className="space-y-3"><WellbeingCard /><ReminderBanners /></div>
+
   return (
-    <div className="pt-8">
-      <p className="text-sm text-muted">{formatLong(today)}</p>
-      <h1 className="font-display text-[32px] leading-tight font-semibold">{greeting(hour)}, {profile.name}</h1>
+    <div className="pt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(320px,380px)] lg:gap-x-12 lg:pt-12">
+      <div className="min-w-0">
+        <p className="text-sm text-muted">{formatLong(today)}</p>
+        <h1 className="font-display text-[32px] leading-tight font-semibold tracking-[-0.015em] lg:text-[40px]">{greeting(hour)}, {profile.name}</h1>
 
-      <div className="mt-5 space-y-3"><WellbeingCard /><ReminderBanners /></div>
+        <div className="mt-5 lg:hidden">{banners}</div>
 
-      <Card className="mt-4 flex items-center gap-5">
-        <ProgressRing value={todays.length ? doneCount / 3 : 0} size={104} label={`${doneCount} of 3 done today`}>
-          <span className="text-center">
-            <span className="tnum block font-display text-3xl leading-none font-semibold">{doneCount}<span className="text-lg text-muted">/3</span></span>
-          </span>
-        </ProgressRing>
-        {streak && (
-          <div className="min-w-0 flex-1">
-            <p className="flex items-center gap-1.5 font-display text-xl font-semibold">
-              <IconFlame width={20} height={20} className="text-accent-text" />
-              <span className="tnum">{streak.current}</span> day{streak.current === 1 ? '' : 's'}
-            </p>
-            <p className="mt-1 text-sm leading-snug text-muted">{streakMessage(streak, today)}</p>
-            <p className={cx('mt-2 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium', streak.freezeAvailableThisWeek ? 'bg-surface-2 text-ink' : 'bg-surface-2 text-muted')}>
-              <IconSnow width={14} height={14} /> {streak.freezeAvailableThisWeek ? 'Weekly freeze ready' : 'Freeze used this week'}
-            </p>
-          </div>
+        <section aria-label="Today's progress" className="mt-6 flex items-center gap-5 lg:mt-8 lg:gap-8">
+          <span className="lg:hidden"><SunriseRing done={doneCount} size={168} label={`${doneCount} of 3 steps done today`} /></span>
+          <span className="hidden lg:block"><SunriseRing done={doneCount} size={220} label={`${doneCount} of 3 steps done today`} /></span>
+          {streak && (
+            <div className="min-w-0 flex-1">
+              <p className="flex items-center gap-1.5 font-display text-2xl font-semibold lg:text-3xl">
+                <IconFlame width={22} height={22} className="text-sun-text" />
+                <span className="tnum">{streak.current}</span> day{streak.current === 1 ? '' : 's'}
+              </p>
+              <p className="mt-1.5 max-w-[34ch] text-[15px] leading-snug text-muted">{streakMessage(streak, today)}</p>
+              <p className={cx('mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium', streak.freezeAvailableThisWeek ? 'bg-sun-soft text-sun-text' : 'bg-surface-2 text-muted')}>
+                <IconMoon width={14} height={14} /> {streak.freezeAvailableThisWeek ? 'Rest day ready' : 'Rest day used'}
+              </p>
+            </div>
+          )}
+        </section>
+
+        <h2 className="mt-9 mb-3 font-display text-xl font-semibold">Today&rsquo;s three</h2>
+        {todays.length ? (
+          <>
+            <ul data-list className="divide-y divide-line overflow-hidden rounded-[22px] bg-surface ring-1 ring-line">
+              {todays.map((g) => <GoalRow key={g.id} goal={g} yearly={byId.get(g.yearlyGoalId)} onToggle={() => onToggle(g)} />)}
+            </ul>
+            {doneCount === 3 && <p className="fade-in mt-3 text-muted">All three done. That&rsquo;s a good day.</p>}
+          </>
+        ) : (
+          <Link to="/plan?for=today" className="flex items-center justify-between rounded-[22px] border border-dashed border-line p-5 hoverable">
+            <span>
+              <span className="block font-medium">Nothing set for today yet</span>
+              <span className="text-sm text-muted">Pick three small steps now.</span>
+            </span>
+            <IconArrow className="text-accent-text" />
+          </Link>
         )}
-      </Card>
 
-      <h2 className="mt-8 mb-3 font-display text-xl font-semibold">Today&rsquo;s three</h2>
-      {todays.length ? (
-        <>
-          <ul className="space-y-2">
-            {todays.map((g) => <GoalRow key={g.id} goal={g} yearly={byId.get(g.yearlyGoalId)} onToggle={() => onToggle(g)} />)}
-          </ul>
-          {doneCount === 3 && <p className="fade-in mt-3 text-center text-muted">All three done. That&rsquo;s a good day.</p>}
-        </>
-      ) : (
-        <Link to="/plan?for=today" className="flex items-center justify-between rounded-[20px] border border-dashed border-line p-5 hoverable">
-          <span>
-            <span className="block font-medium">Nothing set for today yet</span>
-            <span className="text-sm text-muted">Pick three small steps now.</span>
-          </span>
-          <IconArrow className="text-accent-text" />
-        </Link>
-      )}
+      </div>
 
-      <CoachTeaser />
-      <SundayCard />
-      <YourDay />
+      <aside className="min-w-0 lg:pt-2">
+        <div className="hidden lg:mb-4 lg:block">{banners}</div>
+        <CoachTeaser />
+        <SundayCard />
+        <YourDay />
 
-      <Card className="mt-8"><MoodPicker date={today} /></Card>
+        <div className="mt-8 rounded-[22px] bg-surface p-5 ring-1 ring-line lg:mt-4"><MoodPicker date={today} /></div>
 
-      <h2 className="mt-8 mb-3 font-display text-xl font-semibold">Tonight</h2>
-      {tomorrows?.length ? (
-        <Link to="/plan" className="flex items-center justify-between rounded-[20px] bg-surface p-5 ring-1 ring-line hoverable">
-          <span>
-            <span className="block font-medium">Tomorrow&rsquo;s three are set</span>
-            <span className="text-sm text-muted">{tomorrows.map((t) => t.title).join(' · ')}</span>
-          </span>
-          <span className="text-sm font-medium text-accent-text">Edit</span>
-        </Link>
-      ) : (
-        <Link
-          to="/plan"
-          className={cx('flex items-center justify-between rounded-[20px] p-5 transition-colors', hour >= 18 ? 'bg-accent text-accent-ink' : 'bg-surface ring-1 ring-line hoverable')}
-        >
-          <span>
-            <span className="block font-semibold">Journal, then plan tomorrow</span>
-            <span className={cx('text-sm', hour >= 18 ? 'opacity-80' : 'text-muted')}>About 5 minutes. Best done before bed.</span>
-          </span>
-          <IconArrow />
-        </Link>
-      )}
+        <h2 className="mt-8 mb-3 font-display text-xl font-semibold">Tonight</h2>
+        {tomorrows?.length ? (
+          <Link to="/plan" className="flex items-center justify-between gap-4 rounded-[22px] bg-surface p-5 ring-1 ring-line hoverable">
+            <span className="min-w-0">
+              <span className="block font-medium">Tomorrow&rsquo;s three are set</span>
+              <span className="block truncate text-sm text-muted">{tomorrows.map((t) => t.title).join(', ')}</span>
+            </span>
+            <span className="text-sm font-medium text-accent-text">Edit</span>
+          </Link>
+        ) : (
+          <Link
+            to="/plan"
+            className={cx('flex items-center justify-between gap-4 rounded-[22px] p-5 transition-colors', hour >= 18 ? 'bg-accent text-accent-ink' : 'bg-surface ring-1 ring-line hoverable')}
+          >
+            <span>
+              <span className="block font-semibold">Journal, then plan tomorrow</span>
+              <span className={cx('text-sm', hour >= 18 ? 'opacity-85' : 'text-muted')}>About 5 minutes. Best done before bed.</span>
+            </span>
+            <IconArrow />
+          </Link>
+        )}
+      </aside>
     </div>
   )
 }

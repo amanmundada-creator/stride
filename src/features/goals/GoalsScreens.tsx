@@ -13,8 +13,7 @@ import { CATEGORIES } from './categories'
 import { GoalBuilder } from './GoalBuilder'
 import { currentMonthIndex, deleteGoal, formatPercent, progressFor } from './goalsRepo'
 import { GoalPlanCard } from '../coach/GoalPlanCard'
-import { PremiumGate } from '../pricing/PremiumGate'
-import { ResourceCard } from '../resources/ResourcesScreen'
+import { ReadingList } from '../resources/ResourcesScreen'
 import { matchResources } from '../resources/resources'
 import { MIN_GOALS } from '../onboarding/Onboarding'
 
@@ -32,45 +31,48 @@ export function GoalsList() {
   const done = useDoneCounts()
   return (
     <div>
-      <header className="flex items-end justify-between pt-8 pb-5">
+      <header className="flex items-end justify-between pt-8 pb-5 lg:pt-12">
         <h1 className="font-display text-3xl font-semibold">Goals</h1>
         <Link to="/goals/new" className="flex h-12 items-center gap-1.5 rounded-full bg-surface-2 pr-4 pl-3 font-medium hoverable">
           <IconPlus width={20} height={20} /> Add
         </Link>
       </header>
-      <Link to="/review" className="mb-4 flex items-center justify-between rounded-[22px] bg-accent-soft px-5 py-4 hoverable">
-        <span>
-          <span className="block font-display text-lg font-semibold">Your year so far</span>
-          <span className="text-sm text-muted">Mood trends, best days, what&rsquo;s working</span>
-        </span>
-        <IconArrow className="text-accent-text" />
-      </Link>
-      <div className="mb-5 grid grid-cols-3 gap-2">
-        <Link to="/coach" className="rounded-[20px] bg-surface p-4 ring-1 ring-line hoverable">
-          <span className="block font-medium">Weekly check-in</span>
-          <span className="text-sm text-muted">Coach ideas</span>
-        </Link>
-        <Link to="/resources" className="rounded-[20px] bg-surface p-4 ring-1 ring-line hoverable">
-          <span className="block font-medium">Reading</span>
-          <span className="text-sm text-muted">Short practical tips</span>
-        </Link>
-        <Link to="/weekly" className="rounded-[20px] bg-surface p-4 ring-1 ring-line hoverable">
-          <span className="block font-medium">Weekly review</span>
-          <span className="text-sm text-muted">Look back</span>
-        </Link>
-      </div>
-      <ul className="space-y-3">
+      <nav aria-label="Look back and plan" className="mb-6">
+        <ul data-list className="divide-y divide-line overflow-hidden rounded-[22px] bg-surface ring-1 ring-line lg:grid lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+          {[
+            { to: '/review', title: 'Your year so far', sub: 'Mood, best days, what works' },
+            { to: '/weekly', title: 'Weekly review', sub: 'Look back, plan next week' },
+            { to: '/coach', title: 'Coach ideas', sub: 'Adjustments to approve' },
+            { to: '/resources', title: 'Reading', sub: 'Short, practical tips' },
+          ].map((l) => (
+            <li key={l.to}>
+              <Link to={l.to} className="flex min-h-16 items-center justify-between gap-3 px-5 py-3 hoverable">
+                <span className="min-w-0">
+                  <span className="block font-medium">{l.title}</span>
+                  <span className="block truncate text-sm text-muted">{l.sub}</span>
+                </span>
+                <IconArrow width={20} height={20} className="shrink-0 text-accent-text lg:hidden" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <ul data-list className="divide-y divide-line overflow-hidden rounded-[22px] bg-surface ring-1 ring-line">
         {goals?.map((g) => {
           const p = progressFor(g, done.get(g.id) ?? 0)
           return (
             <li key={g.id}>
-              <Link to={`/goals/${g.id}`} className="block rounded-[22px] bg-surface p-5 ring-1 ring-line hoverable">
-                <p className="text-sm text-accent-text">{CATEGORIES[g.category].label}</p>
-                <p className="mt-0.5 font-display text-xl leading-snug font-semibold">{g.title}</p>
-                <div className="mt-4 h-2 overflow-hidden rounded-full bg-surface-2" role="progressbar" aria-valuenow={Math.round(p.percent)} aria-valuemin={0} aria-valuemax={100} aria-label={`${g.title} progress`}>
-                  <div className="h-full rounded-full bg-accent transition-[width] duration-500" style={{ width: `${Math.max(p.percent, 1.5)}%` }} />
+              <Link to={`/goals/${g.id}`} className="block px-5 py-5 hoverable lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(240px,320px)] lg:items-center lg:gap-8">
+                <div className="flex items-start justify-between gap-3">
+                  <p className="font-display text-xl leading-snug font-semibold">{g.title}</p>
+                  <span className="shrink-0 rounded-full bg-surface-2 px-2.5 py-1 text-xs font-medium text-muted">{CATEGORIES[g.category].label}</span>
                 </div>
-                <p className="tnum mt-2 text-sm text-muted">{formatPercent(p.percent)}% of the year · {p.done} of {p.total} steps</p>
+                <div className="mt-4 lg:mt-0">
+                  <div className="h-2 overflow-hidden rounded-full bg-surface-2" role="progressbar" aria-valuenow={Math.round(p.percent)} aria-valuemin={0} aria-valuemax={100} aria-label={`${g.title} progress`}>
+                    <div className="h-full rounded-full bg-sun-arc transition-[width] duration-500" style={{ width: `${Math.max(p.percent, 1.5)}%` }} />
+                  </div>
+                  <p className="tnum mt-2 text-sm text-muted">{formatPercent(p.percent)}% of the year, {p.done} of {p.total} steps</p>
+                </div>
               </Link>
             </li>
           )
@@ -108,16 +110,19 @@ export function GoalDetail() {
   return (
     <>
       <TopBar />
-      <p className="text-sm text-accent-text">{CATEGORIES[goal.category].label}</p>
       <h1 className="font-display text-3xl leading-tight font-semibold text-balance">{goal.title}</h1>
-      <Card className="mt-5 grid grid-cols-3 gap-2 text-center">
-        <div><p className="tnum font-display text-2xl font-semibold">{formatPercent(p.percent)}%</p><p className="text-xs text-muted">of the year</p></div>
-        <div><p className="tnum font-display text-2xl font-semibold">{p.done}</p><p className="text-xs text-muted">steps done</p></div>
-        <div><p className="tnum font-display text-2xl font-semibold">{goal.weeklySteps}</p><p className="text-xs text-muted">steps / week</p></div>
-      </Card>
-      <p className="mt-3 text-sm text-muted">Started {days === 0 ? 'today' : `${days} day${days === 1 ? '' : 's'} ago`}. Each step moves you {formatPercent(p.perStep)}% closer.</p>
+      <p className="mt-2"><span className="shrink-0 rounded-full bg-surface-2 px-2.5 py-1 text-xs font-medium text-muted">{CATEGORIES[goal.category].label}</span></p>
+      <div className="mt-6">
+        <p className="text-[17px]">
+          <span className="tnum font-display text-2xl font-semibold">{formatPercent(p.percent)}%</span> of the way through the year&rsquo;s plan, with <span className="tnum font-medium">{p.done}</span> of <span className="tnum">{p.total}</span> steps done.
+        </p>
+        <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-surface-2" role="progressbar" aria-valuenow={Math.round(p.percent)} aria-valuemin={0} aria-valuemax={100} aria-label={`${goal.title} progress`}>
+          <div className="h-full rounded-full bg-sun-arc" style={{ width: `${Math.max(p.percent, 1.5)}%` }} />
+        </div>
+        <p className="mt-3 text-sm text-muted">Started {days === 0 ? 'today' : `${days} day${days === 1 ? '' : 's'} ago`}. About {goal.weeklySteps} steps a week; each one moves you {formatPercent(p.perStep)}% closer.</p>
+      </div>
 
-      <PremiumGate feature="coach_plan" compact><GoalPlanCard goalId={goal.id} /></PremiumGate>
+      <GoalPlanCard goalId={goal.id} />
 
       <h2 className="mt-8 mb-4 font-display text-xl font-semibold">Month by month</h2>
       <ol>
@@ -141,9 +146,7 @@ export function GoalDetail() {
       </ol>
 
       <h2 className="mt-4 mb-3 font-display text-xl font-semibold">Worth a read this month</h2>
-      <ul className="space-y-3">
-        {matchResources(goal, todayKey()).map((r) => <li key={r.id}><ResourceCard r={r} /></li>)}
-      </ul>
+      <ReadingList resources={matchResources(goal, todayKey())} />
       <Link to="/resources" className="mt-3 flex min-h-12 items-center justify-center rounded-2xl text-sm font-medium text-accent-text hoverable">All reading</Link>
 
       <div className="mt-6 space-y-2">

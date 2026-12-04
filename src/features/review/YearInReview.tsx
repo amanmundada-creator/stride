@@ -10,7 +10,6 @@ import { IconLock } from '../../ui/icons'
 import { MOOD_LABELS } from '../mood/moodRepo'
 import { MoodFace } from '../mood/MoodPicker'
 import { computeReview } from './stats'
-import { PremiumGate, usePremium } from '../pricing/PremiumGate'
 
 const pct = (x: number) => `${Math.round(x * 100)}%`
 const one = (x: number) => x.toFixed(1)
@@ -25,9 +24,7 @@ function Stat({ value, label }: { value: string | number; label: string }) {
 }
 
 export function YearInReview() {
-  const premium = usePremium()
-  if (premium === false) return <><TopBar title="Your year so far" /><PremiumGate feature="insights">{null}</PremiumGate></>
-  return premium ? <YearInReviewBody /> : null
+  return <YearInReviewBody />
 }
 
 function YearInReviewBody() {
@@ -137,7 +134,7 @@ function YearInReviewBody() {
                 <span className="tnum shrink-0 text-sm text-muted">{g.done} of {g.planned} · {pct(g.rate)}</span>
               </div>
               <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-surface-2" role="img" aria-label={`${g.title}: ${pct(g.rate)} of steps completed`}>
-                <div className="h-full rounded-full bg-chart" style={{ width: `${Math.max(g.rate * 100, 2)}%` }} />
+                <div className="h-full rounded-full bg-sun-arc" style={{ width: `${Math.max(g.rate * 100, 2)}%` }} />
               </div>
             </li>
           ))}

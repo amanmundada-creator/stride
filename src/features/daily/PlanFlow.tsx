@@ -17,7 +17,6 @@ import type { DailySuggestion } from '../../ai/types'
 import { GuardNotice } from '../goals/GuardNotice'
 import { buildCoachInput } from '../coach/buildCoachInput'
 import { getCoach } from '../coach/coach'
-import { usePremium } from '../pricing/PremiumGate'
 
 type Step = 'journal' | 'goals' | 'done'
 
@@ -95,14 +94,12 @@ export function PlanFlow() {
   const [drafts, setDrafts] = useState<DraftGoal[] | null>(null)
   const [saving, setSaving] = useState(false)
   const [ideas, setIdeas] = useState<DailySuggestion[]>([])
-  const premium = usePremium()
 
   useEffect(() => {
-    if (!premium) return
     let live = true
     void buildCoachInput().then((input) => getCoach().daily(input, target)).then((s) => live && setIdeas(s)).catch(() => {})
     return () => { live = false }
-  }, [target, premium])
+  }, [target])
 
   // Prefill from anything already set for the target day; otherwise spread across goals.
   useEffect(() => {

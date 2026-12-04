@@ -94,7 +94,6 @@ export async function seedDemo(iterations?: number) {
   const profile: Profile = {
     id: 'me', name: 'Aarav', age: 17, createdAt: fromKey(start).getTime(), onboarded: true, demo: true,
     aiMayReadMood: false, lockAfterMinutes: 5, reminders: defaultReminders(), cryptoMeta: meta,
-    subscription: { plan: 'yearly', method: 'upi_autopay', startedAt: fromKey(start).getTime(), renewsAt: fromKey(start).getTime() + 365 * 86_400_000, autopay: true },
     inviteCode: 'STR-AR7K',
     partner: { name: 'Riya', code: 'STR-RY4M', connectedAt: fromKey(addDays(start, 10)).getTime() },
   }
@@ -112,7 +111,7 @@ export async function seedDemo(iterations?: number) {
     return GOALS[0]!
   }
 
-  // Days with nothing done, to exercise the freeze and a kind reset.
+  // Days with nothing done, to exercise the rest day and a kind reset.
   const offDays = new Set([DEMO_DAYS - 41, DEMO_DAYS - 28, DEMO_DAYS - 27, DEMO_DAYS - 12].map((i) => addDays(start, i)))
   const roughPatch = (i: number) => i >= DEMO_DAYS - 34 && i <= DEMO_DAYS - 26 // exam-stress stretch
 

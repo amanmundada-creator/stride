@@ -28,7 +28,7 @@ export function UnlockForm({ compact }: { compact?: boolean }) {
       {!compact && (
         <div className="flex flex-col items-center pt-10 pb-4 text-center">
           <div className="grid size-16 place-items-center rounded-full bg-surface-2 text-accent-text"><IconLock width={30} height={30} /></div>
-          <h1 className="mt-5 font-serif text-3xl">Your journal is locked</h1>
+          <h1 className="mt-5 font-journal text-3xl">Your journal is locked</h1>
           <p className="mt-2 text-muted">Only you can read this.</p>
         </div>
       )}
