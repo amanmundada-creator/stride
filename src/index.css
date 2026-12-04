@@ -23,9 +23,10 @@
   --color-sun-text: var(--sun-text);
   --color-sun-soft: var(--sun-soft);
   --color-sun-arc: var(--sun-arc);
-  --color-night: var(--night);
-  --color-night-ink: var(--night-ink);
-  --color-night-muted: var(--night-muted);
+  --color-band: var(--band);
+  --color-band-ink: var(--band-ink);
+  --color-band-muted: var(--band-muted);
+  --color-band-sun-text: var(--band-sun-text);
   --color-danger: var(--danger);
   --color-quiet: var(--quiet);
   --color-chart: var(--chart);
@@ -33,55 +34,80 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* Day: lilac-white ground, violet for actions, sunrise orange only for progress. */
+/* Day: warm white page, electric violet for actions, sunrise orange for progress.
+   The one big colour moment is the dawn band at the top of Today. */
 :root,
 [data-theme='light'] {
   color-scheme: light;
-  --bg: #fbf8ff;
+  --bg: #fffcf8;
   --surface: #ffffff;
-  --surface-2: #f1ecfb;
-  --line: #e4dcf3;
-  --ink: #1e1633;
-  --muted: #5e5577;
-  --accent: #6d4ae0;
+  --surface-2: #f4eff9;
+  --line: #ebe4f0;
+  --ink: #1a1430;
+  --muted: #5d566b;
+  --accent: #6236ff;
   --accent-ink: #ffffff;
-  --accent-text: #5a37cf;
-  --accent-soft: #ece6fd;
+  --accent-text: #5126f0;
+  --accent-soft: #ede6ff;
   --sun: #ff8a3d;
   --sun-arc: #d95c12; /* >= 3:1 on ground and track: arcs and progress bars */
   --sun-text: #a3470a;
   --sun-soft: #ffe6d4;
-  --night: #22174a; /* desktop rail: the sky before sunrise */
-  --night-ink: #ece7ff;
-  --night-muted: #a99fd1;
+  --band: #2a1670; /* the dawn sky behind Today's ring */
+  --band-ink: #fff6ec;
+  --band-muted: #c9bdf2;
+  --band-sun-text: #ffb27a;
   --danger: #b42350;
-  --quiet: #f6f2fd;
-  --chart: #6d4ae0;
+  --quiet: #faf6f0;
+  --chart: #6236ff;
+
+  /* Sunrise ring on the plain page (welcome screen). */
+  --ring-track: var(--surface-2);
+  --ring-arc-start: var(--sun-arc);
+  --ring-arc-end: var(--accent);
+  --sky-top: var(--accent-soft);
+  --sky-bottom: var(--sun-soft);
+  --horizon: rgb(26 20 48 / 0.22);
+  --ring-ink: var(--ink);
+  --ring-muted: var(--muted);
 }
 
-/* Night: deep violet ground, the same roles brightened. */
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: #130e20;
-  --surface: #1c1530;
-  --surface-2: #261e3d;
-  --line: #33294d;
-  --ink: #f1edff;
-  --muted: #aba2c7;
-  --accent: #a18bff;
-  --accent-ink: #130e20;
-  --accent-text: #b7a6ff;
-  --accent-soft: #2c2250;
+  --bg: #100c1c;
+  --surface: #1a1530;
+  --surface-2: #231c3d;
+  --line: #2f2750;
+  --ink: #f2eefb;
+  --muted: #aaa2c4;
+  --accent: #9f86ff;
+  --accent-ink: #100c1c;
+  --accent-text: #b3a0ff;
+  --accent-soft: #2a2152;
   --sun: #ff9c5a;
   --sun-arc: #ff9c5a;
   --sun-text: #ffad74;
-  --sun-soft: #3d2235; /* dusk rose, not brown */
-  --night: #0d0917;
-  --night-ink: #ece7ff;
-  --night-muted: #a99fd1;
+  --sun-soft: #3d2235;
+  --band: #1e1145;
+  --band-ink: #fff6ec;
+  --band-muted: #c9bdf2;
+  --band-sun-text: #ffb27a;
   --danger: #ff8fa8;
-  --quiet: #171126;
-  --chart: #a18bff;
+  --quiet: #140f22;
+  --chart: #9f86ff;
+  --horizon: rgb(242 238 251 / 0.25);
+}
+
+/* Inside the dawn band the ring glows: rose-to-violet sky, orange-to-lilac arc. */
+.dawn-band {
+  --ring-track: rgb(255 255 255 / 0.14);
+  --ring-arc-start: #ff8a3d;
+  --ring-arc-end: #c7b8ff;
+  --sky-top: #3b2496;
+  --sky-bottom: #e0707a;
+  --horizon: rgb(255 246 236 / 0.55);
+  --ring-ink: var(--band-ink);
+  --ring-muted: var(--band-muted);
 }
 
 @layer base {
@@ -108,8 +134,8 @@ input, textarea { caret-color: var(--accent); }
 a { text-underline-offset: 0.2em; }
 /* Rows inside clipped, rounded lists: draw focus inside the row so it isn't cut off. */
 [data-list] :focus-visible { outline-offset: -3px; }
-/* On the night rail, focus uses the rail's own ink. */
-[data-rail] :focus-visible { outline-color: var(--night-ink); }
+/* On the dawn band, focus uses the band's own ink. */
+.dawn-band :focus-visible { outline-color: var(--band-ink); }
 /* 16px minimum stops iOS zooming into inputs */
 input, textarea, select { font-size: max(16px, 1em); }
 

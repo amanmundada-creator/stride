@@ -34,12 +34,12 @@ export function SunriseRing({ done, total = 3, size = 168, label, decorative }: 
         <defs>
           {/* Screen frame, undoing the arc's rotate(135): orange where the sun rises (bottom-left), violet at the top-right. */}
           <linearGradient id={`arc-${id}`} gradientUnits="userSpaceOnUse" x1={0} y1={size} x2={size} y2={0} gradientTransform={`rotate(-135 ${cx} ${cx})`}>
-            <stop offset="0" stopColor="var(--sun-arc)" />
-            <stop offset="1" stopColor="var(--accent)" />
+            <stop offset="0" stopColor="var(--ring-arc-start)" />
+            <stop offset="1" stopColor="var(--ring-arc-end)" />
           </linearGradient>
           <linearGradient id={`sky-${id}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="var(--accent-soft)" />
-            <stop offset="1" stopColor="var(--sun-soft)" />
+            <stop offset="0" stopColor="var(--sky-top)" />
+            <stop offset="1" stopColor="var(--sky-bottom)" />
           </linearGradient>
           <clipPath id={`above-${id}`}>
             <rect x="0" y="0" width={size} height={horizon} />
@@ -47,7 +47,7 @@ export function SunriseRing({ done, total = 3, size = 168, label, decorative }: 
         </defs>
 
         {/* Track and progress arc. The arc starts at the bottom-left, where the sun comes up. */}
-        <circle cx={cx} cy={cx} r={r} fill="none" stroke="var(--surface-2)" strokeWidth={stroke} />
+        <circle cx={cx} cy={cx} r={r} fill="none" stroke="var(--ring-track)" strokeWidth={stroke} />
         <circle
           className="sun-arc"
           cx={cx}
@@ -70,12 +70,12 @@ export function SunriseRing({ done, total = 3, size = 168, label, decorative }: 
             <circle cx={cx} cy={0} r={sunR} fill="var(--sun)" />
           </g>
         </g>
-        <line x1={cx - inner * 0.82} x2={cx + inner * 0.82} y1={horizon} y2={horizon} stroke="var(--ink)" strokeOpacity="0.22" strokeWidth={Math.max(1.5, size * 0.01)} strokeLinecap="round" />
+        <line x1={cx - inner * 0.82} x2={cx + inner * 0.82} y1={horizon} y2={horizon} stroke="var(--horizon)" strokeWidth={Math.max(1.5, size * 0.01)} strokeLinecap="round" />
       </svg>
       {!decorative && <div className="pointer-events-none absolute inset-x-0 text-center" style={{ top: horizon + size * 0.035 }}>
-        <span className="tnum font-display font-semibold leading-none text-ink" style={{ fontSize: size * 0.15 }}>
+        <span className="tnum font-display font-semibold leading-none text-[var(--ring-ink)]" style={{ fontSize: size * 0.15 }}>
           {done}
-          <span className="text-muted" style={{ fontSize: size * 0.09 }}>/{total}</span>
+          <span className="text-[var(--ring-muted)]" style={{ fontSize: size * 0.09 }}>/{total}</span>
         </span>
       </div>}
     </div>

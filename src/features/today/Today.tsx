@@ -75,34 +75,41 @@ export function Today() {
 
   if (!todays || !goals || !profile) return null
 
+  const streakBlock = streak && (
+    <>
+      <p className="flex items-center gap-1.5 font-display text-2xl font-semibold lg:text-4xl">
+        <IconFlame width={22} height={22} className="text-band-sun-text" />
+        <span className="tnum">{streak.current}</span> day{streak.current === 1 ? '' : 's'}
+      </p>
+      <p className="mt-1.5 max-w-[34ch] text-[15px] leading-snug text-band-muted lg:text-base">{streakMessage(streak, today)}</p>
+      <p className={cx('mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium', streak.freezeAvailableThisWeek ? 'bg-white/12 text-band-sun-text' : 'bg-white/8 text-band-muted')}>
+        <IconMoon width={14} height={14} /> {streak.freezeAvailableThisWeek ? 'Rest day ready' : 'Rest day used'}
+      </p>
+    </>
+  )
   const banners = <div className="space-y-3"><WellbeingCard /><ReminderBanners /></div>
 
   return (
-    <div className="pt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(320px,380px)] lg:gap-x-12 lg:pt-12">
-      <div className="min-w-0">
-        <p className="text-sm text-muted">{formatLong(today)}</p>
-        <h1 className="font-display text-[32px] leading-tight font-semibold tracking-[-0.015em] lg:text-[40px]">{greeting(hour)}, {profile.name}</h1>
-
-        <div className="mt-5 lg:hidden">{banners}</div>
-
-        <section aria-label="Today's progress" className="mt-6 flex items-center gap-5 lg:mt-8 lg:gap-8">
+    <div className="lg:pt-8">
+      {/* The dawn band: the app's one big colour moment. */}
+      <header className="dawn-band -mx-5 rounded-b-[32px] bg-band px-5 pt-8 pb-7 text-band-ink lg:mx-0 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-12 lg:rounded-[32px] lg:px-12 lg:py-10" style={{ paddingTop: 'max(2rem, env(safe-area-inset-top))' }}>
+        <div className="min-w-0">
+          <p className="text-sm text-band-muted">{formatLong(today)}</p>
+          <h1 className="font-display text-[32px] leading-tight font-semibold tracking-[-0.015em] lg:text-[44px]">{greeting(hour)}, {profile.name}</h1>
+          <div className="mt-8 hidden lg:block">{streakBlock}</div>
+        </div>
+        <section aria-label="Today's progress" className="mt-6 flex items-center gap-5 lg:mt-0">
           <span className="lg:hidden"><SunriseRing done={doneCount} size={168} label={`${doneCount} of 3 steps done today`} /></span>
-          <span className="hidden lg:block"><SunriseRing done={doneCount} size={220} label={`${doneCount} of 3 steps done today`} /></span>
-          {streak && (
-            <div className="min-w-0 flex-1">
-              <p className="flex items-center gap-1.5 font-display text-2xl font-semibold lg:text-3xl">
-                <IconFlame width={22} height={22} className="text-sun-text" />
-                <span className="tnum">{streak.current}</span> day{streak.current === 1 ? '' : 's'}
-              </p>
-              <p className="mt-1.5 max-w-[34ch] text-[15px] leading-snug text-muted">{streakMessage(streak, today)}</p>
-              <p className={cx('mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium', streak.freezeAvailableThisWeek ? 'bg-sun-soft text-sun-text' : 'bg-surface-2 text-muted')}>
-                <IconMoon width={14} height={14} /> {streak.freezeAvailableThisWeek ? 'Rest day ready' : 'Rest day used'}
-              </p>
-            </div>
-          )}
+          <span className="hidden lg:block"><SunriseRing done={doneCount} size={232} label={`${doneCount} of 3 steps done today`} /></span>
+          <div className="min-w-0 flex-1 lg:hidden">{streakBlock}</div>
         </section>
+      </header>
 
-        <h2 className="mt-9 mb-3 font-display text-xl font-semibold">Today&rsquo;s three</h2>
+      <div className="mt-6 lg:mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(320px,380px)] lg:gap-x-12">
+      <div className="min-w-0">
+        <div className="mb-6 lg:hidden">{banners}</div>
+
+        <h2 className="mb-3 font-display text-xl font-semibold">Today&rsquo;s three</h2>
         {todays.length ? (
           <>
             <ul data-list className="divide-y divide-line overflow-hidden rounded-[22px] bg-surface ring-1 ring-line">
@@ -152,6 +159,7 @@ export function Today() {
           </Link>
         )}
       </aside>
+      </div>
     </div>
   )
 }

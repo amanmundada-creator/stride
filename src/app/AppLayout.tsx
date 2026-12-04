@@ -44,12 +44,12 @@ export function SunMark({ className }: { className?: string }) {
   )
 }
 
-/** Desktop only: the night-sky rail. Phones get the bottom tab bar instead. */
+/** Desktop only: a quiet rail, so the dawn band on Today stays the one colour moment. Phones get the bottom tab bar. */
 function Rail() {
   return (
-    <nav data-rail aria-label="Main" className="fixed inset-y-0 left-0 z-20 hidden w-60 flex-col bg-night px-4 py-6 text-night-ink lg:flex">
+    <nav data-rail aria-label="Main" className="fixed inset-y-0 left-0 z-20 hidden w-60 flex-col border-r border-line bg-surface px-4 py-6 text-ink lg:flex">
       <div className="flex items-center gap-2.5 px-3 pb-8">
-        <SunMark className="size-8 text-night-ink" />
+        <SunMark className="size-8 text-ink" />
         <span className="font-display text-xl font-semibold tracking-[-0.01em]">Stride</span>
       </div>
       <ul className="space-y-1">
@@ -61,22 +61,17 @@ function Rail() {
               className={({ isActive }) =>
                 cx(
                   'flex h-12 items-center gap-3 rounded-2xl px-3 text-[15px] font-medium transition-colors duration-150',
-                  isActive ? 'bg-night-ink/12 text-night-ink' : 'text-night-muted hover:bg-night-ink/6 hover:text-night-ink',
+                  isActive ? 'bg-accent-soft text-accent-text' : 'text-muted hover:bg-surface-2 hover:text-ink',
                 )
               }
             >
-              {({ isActive }) => (
-                <>
-                  <Icon />
-                  <span className="flex-1">{label}</span>
-                  {isActive && <span aria-hidden className="size-2 rounded-full bg-night-ink" />}
-                </>
-              )}
+              <Icon />
+              <span className="flex-1">{label}</span>
             </NavLink>
           </li>
         ))}
       </ul>
-      <p className="mt-auto px-3 text-xs leading-relaxed text-night-muted">Your journal stays on this device, locked with your passphrase.</p>
+      <p className="mt-auto px-3 text-xs leading-relaxed text-muted">Your journal stays on this device, locked with your passphrase.</p>
     </nav>
   )
 }
