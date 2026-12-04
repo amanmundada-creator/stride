@@ -90,13 +90,13 @@ export function RoutineScreen() {
             </ProgressRing>
             <p className="text-muted">{run?.completedAt ? (kind === 'morning' ? 'All done. Nice start.' : 'All done. Nice way to end the day.') : kind === 'morning' ? 'Small things, in order. No rush.' : 'Wind down, one thing at a time.'}</p>
           </div>
-          <ul className="mt-5 space-y-2">
+          <ul data-list className="mt-5 divide-y divide-line overflow-hidden rounded-[22px] bg-surface ring-1 ring-line">
             {routine.items.map((it) => {
               const on = done.has(it.id)
               const running = timer?.itemId === it.id
               const left = running ? (timer!.endsAt ? remaining(timer!.endsAt) : timer!.pausedMs!) : it.minutes * 60_000
               return (
-                <li key={it.id} data-done={on} className="flex items-center gap-2 rounded-[20px] bg-surface p-2 pl-3 ring-1 ring-line">
+                <li key={it.id} data-done={on} className="flex items-center gap-2 py-2 pr-2 pl-4">
                   <button onClick={() => toggleItem(kind, date, it.id, routine.items.map((i) => i.id))} aria-pressed={on} className="goal-row flex min-h-14 flex-1 items-center gap-3 text-left">
                     <span className={cx('check-box grid size-8 shrink-0 place-items-center rounded-full border-2', on ? 'border-accent bg-accent' : 'border-line')}>
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden><path className="check-path" d="M5 12.5l4.5 4.5L19 7.5" stroke="var(--accent-ink)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
