@@ -42,7 +42,7 @@ export function MoodPicker({ date, title = 'How are you feeling?' }: { date: Dat
               aria-checked={on}
               onClick={() => setMood(date, l)}
               className={cx(
-                'flex min-h-[68px] flex-col items-center justify-center gap-1 rounded-2xl text-xs font-medium transition-[background-color,color,transform] duration-150 active:scale-95',
+                'flex min-h-[68px] flex-col items-center justify-center gap-1 rounded-control text-xs font-medium transition-[background-color,color,transform] duration-150 active:scale-95',
                 on ? 'bg-accent text-accent-ink' : 'bg-surface-2 text-muted hoverable',
               )}
             >

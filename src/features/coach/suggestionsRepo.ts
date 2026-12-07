@@ -4,6 +4,7 @@ import { todayKey, weekKey } from '../../shared/dates'
 import { PLANS } from '../goals/milestones'
 import { buildCoachInput } from './buildCoachInput'
 import { getCoach } from './coach'
+import { recordCoachQuestion } from '../testmode/testStats'
 
 /** Generates this week's suggestions once and stores them. Decisions already made are kept. */
 export async function refreshWeekly(today = todayKey()): Promise<void> {
@@ -23,6 +24,7 @@ export async function refreshWeekly(today = todayKey()): Promise<void> {
 export async function decide(id: string, approve: boolean) {
   const s = await db.suggestions.get(id)
   if (!s || s.status !== 'pending') return
+  await recordCoachQuestion()
   if (approve) await apply(s)
   await db.suggestions.update(id, { status: approve ? 'approved' : 'rejected', decidedAt: Date.now() })
 }

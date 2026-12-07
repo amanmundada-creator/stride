@@ -77,7 +77,7 @@ export function FocusScreen() {
             <legend className="mb-3 text-sm font-medium">How long?</legend>
             <div className="grid grid-cols-3 gap-2">
               {LENGTHS.map((m) => (
-                <label key={m} className={cx('flex h-16 cursor-pointer flex-col items-center justify-center rounded-2xl ring-1 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent-text', len === m ? 'bg-accent text-accent-ink ring-accent' : 'bg-surface ring-line')}>
+                <label key={m} className={cx('flex h-16 cursor-pointer flex-col items-center justify-center rounded-control ring-1 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent-text', len === m ? 'bg-accent text-accent-ink ring-accent' : 'bg-surface ring-line')}>
                   <input type="radio" name="len" className="sr-only" checked={len === m} onChange={() => setLen(m)} />
                   <span className="tnum font-display text-xl font-semibold">{m}</span><span className="text-xs">min</span>
                 </label>
@@ -89,7 +89,7 @@ export function FocusScreen() {
               <legend className="mb-3 text-sm font-medium">Working on (optional)</legend>
               <div className="space-y-2">
                 {open.map((g) => (
-                  <label key={g.id} className={cx('flex min-h-13 cursor-pointer items-center rounded-2xl px-4 ring-1', goalId === g.id ? 'bg-accent-soft ring-accent' : 'bg-surface ring-line')}>
+                  <label key={g.id} className={cx('flex min-h-13 cursor-pointer items-center rounded-control px-4 ring-1', goalId === g.id ? 'bg-accent-soft ring-accent' : 'bg-surface ring-line')}>
                     <input type="radio" name="goal" className="sr-only" checked={goalId === g.id} onChange={() => setGoalId(goalId === g.id ? null : g.id)} onClick={() => goalId === g.id && setGoalId(null)} />
                     {g.title}
                   </label>
@@ -104,7 +104,7 @@ export function FocusScreen() {
 
       {(phase === 'focus' || phase === 'break') && (
         <div className="flex flex-1 flex-col items-center justify-center text-center">
-          <p className="text-[15px] font-medium text-muted">{phase === 'focus' ? 'Focusing' : 'Break'}</p>
+          <p className="text-base font-medium text-muted">{phase === 'focus' ? 'Focusing' : 'Break'}</p>
           {goal && phase === 'focus' && <p className="mt-2 max-w-72 text-lg">{goal.title}</p>}
           <div className="mt-8">
             <ProgressRing value={1 - left / total} size={260} stroke={6} label={`${mmss(left)} left`}>

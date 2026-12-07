@@ -17,6 +17,7 @@ async function addGoal(page: Page, category: RegExp, title: string) {
 
 test('blocks students under 16 kindly', async ({ page }) => {
   await page.goto('/welcome')
+  await page.getByRole('button', { name: 'Not now, use without test mode' }).click()
   await page.getByLabel('What should we call you?').fill('Riya')
   await page.getByRole('button', { name: 'Continue' }).click()
   await page.getByLabel('Age').fill('15')
@@ -25,8 +26,12 @@ test('blocks students under 16 kindly', async ({ page }) => {
 })
 
 test('onboarding, then a private journal entry, then tomorrow’s three', async ({ page }) => {
-  // Onboarding
+  // Test mode consent comes first; joining here means the rest of this test also runs the counters.
   await page.goto('/welcome')
+  await page.getByRole('button', { name: 'I agree' }).click()
+  await expect(page.getByText('Your tester ID')).toBeVisible()
+  await page.getByRole('button', { name: 'Continue' }).click()
+  // Onboarding
   await page.getByLabel('What should we call you?').fill('Meera')
   await page.getByRole('button', { name: 'Continue' }).click()
   await page.getByLabel('Age').fill('17')

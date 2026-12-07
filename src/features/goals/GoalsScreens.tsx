@@ -38,7 +38,7 @@ export function GoalsList() {
         </Link>
       </header>
       <nav aria-label="Look back and plan" className="mb-6">
-        <ul data-list className="divide-y divide-line overflow-hidden rounded-[22px] bg-surface ring-1 ring-line lg:grid lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+        <ul data-list className="divide-y divide-line overflow-hidden rounded-card bg-surface ring-1 ring-line lg:grid lg:grid-cols-3 lg:divide-x lg:divide-y-0">
           {[
             { to: '/review', title: 'Your year so far', sub: 'Mood, best days, what works' },
             { to: '/weekly', title: 'Weekly review', sub: 'Patterns, adjustments, next week' },
@@ -56,7 +56,7 @@ export function GoalsList() {
           ))}
         </ul>
       </nav>
-      <ul data-list className="divide-y divide-line overflow-hidden rounded-[22px] bg-surface ring-1 ring-line">
+      <ul data-list className="divide-y divide-line overflow-hidden rounded-card bg-surface ring-1 ring-line">
         {goals?.map((g) => {
           const p = progressFor(g, done.get(g.id) ?? 0)
           return (
@@ -112,7 +112,7 @@ export function GoalDetail() {
       <h1 className="font-display text-3xl leading-tight font-semibold text-balance">{goal.title}</h1>
       <p className="mt-2"><span className="shrink-0 rounded-full bg-surface-2 px-2.5 py-1 text-xs font-medium text-muted">{CATEGORIES[goal.category].label}</span></p>
       <div className="mt-6">
-        <p className="text-[17px]">
+        <p className="text-base">
           <span className="tnum font-display text-2xl font-semibold">{formatPercent(p.percent)}%</span> of the way through the year&rsquo;s plan, with <span className="tnum font-medium">{p.done}</span> of <span className="tnum">{p.total}</span> steps done.
         </p>
         <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-surface-2" role="progressbar" aria-valuenow={Math.round(p.percent)} aria-valuemin={0} aria-valuemax={100} aria-label={`${goal.title} progress`}>
@@ -146,7 +146,7 @@ export function GoalDetail() {
 
       <h2 className="mt-4 mb-3 font-display text-xl font-semibold">Worth a read this month</h2>
       <ReadingList resources={matchResources(goal, todayKey())} />
-      <Link to="/resources" className="mt-3 flex min-h-12 items-center justify-center rounded-2xl text-sm font-medium text-accent-text hoverable">All reading</Link>
+      <Link to="/resources" className="mt-3 flex min-h-12 items-center justify-center rounded-control text-sm font-medium text-accent-text hoverable">All reading</Link>
 
       <div className="mt-6 space-y-2">
         {!confirming ? (

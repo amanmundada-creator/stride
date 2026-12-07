@@ -12,7 +12,10 @@ import { GoalBuilder } from '../goals/GoalBuilder'
 import { CATEGORIES } from '../goals/categories'
 import { defaultReminders } from '../reminders/reminders'
 import { SunMark } from '../../app/AppLayout'
-import { SunriseRing } from '../../ui/SunriseRing'
+import { SunriseRing, skyFor } from '../../ui/SunriseRing'
+import { now } from '../../shared/clock'
+import { useBreakpoint } from '../../ui/useBreakpoint'
+import { recordOnboardingCompleted } from '../testmode/testStats'
 
 type Step = 'welcome' | 'age' | 'too-young' | 'privacy' | 'passphrase' | 'goals' | 'reminders'
 export const MIN_AGE = 16
@@ -55,32 +58,21 @@ export function Onboarding() {
   const passError = pass.length > 0 && pass.length < 8 ? 'At least 8 characters.' : undefined
   const matchError = pass2.length > 0 && pass2 !== pass ? 'These don’t match yet.' : undefined
 
-  return (
-    <div className="mx-auto flex min-h-dvh max-w-[430px] flex-col px-5 pb-10">
-      <Progress step={step} />
+  if (step === 'welcome') {
+    return (
+      <Welcome
+        name={name}
+        setName={setName}
+        busy={busy}
+        onContinue={() => setStep('age')}
+        onDemo={async () => { setBusy(true); await seedDemo(); nav('/', { replace: true }) }}
+      />
+    )
+  }
 
-      {step === 'welcome' && (
-        <section className="fade-in flex flex-1 flex-col">
-          <div className="flex-1">
-            <p className="flex items-center gap-2 font-display text-lg font-semibold"><SunMark className="size-7 text-ink" /> Stride</p>
-            <div className="mt-8"><SunriseRing done={2} decorative size={132} /></div>
-            <h1 className="mt-8 font-display text-[40px] leading-[1.05] font-semibold text-balance">Big goals, three small steps a day.</h1>
-            <p className="mt-4 text-lg text-muted">Set a few goals for the year. Each evening, write a private note and pick tomorrow&rsquo;s three steps. That&rsquo;s it.</p>
-            <form className="mt-10" onSubmit={(e) => { e.preventDefault(); if (name.trim()) setStep('age') }}>
-              <Field label="What should we call you?" value={name} onChange={(e) => setName(e.target.value)} autoComplete="given-name" maxLength={40} />
-              <Button type="submit" block className="mt-4" disabled={!name.trim()}>Continue</Button>
-            </form>
-          </div>
-          <Button
-            variant="ghost"
-            className="mt-6"
-            disabled={busy}
-            onClick={async () => { setBusy(true); await seedDemo(); nav('/', { replace: true }) }}
-          >
-            {busy ? 'Loading demo…' : <span className="underline decoration-accent/50 underline-offset-4">Just looking? Explore with demo data</span>}
-          </Button>
-        </section>
-      )}
+  return (
+    <div className="mx-auto flex min-h-dvh max-w-[430px] flex-col px-5 pb-10 md:max-w-[520px]">
+      <Progress step={step} />
 
       {step === 'age' && (
         <form className="fade-in space-y-6" onSubmit={(e) => { e.preventDefault(); setStep(ageNum < MIN_AGE ? 'too-young' : 'privacy') }}>
@@ -101,12 +93,12 @@ export function Onboarding() {
 
       {step === 'privacy' && (
         <section className="fade-in space-y-6">
-          <div className="grid size-14 place-items-center rounded-2xl bg-accent-soft text-accent-text"><IconLock width={28} height={28} /></div>
+          <div className="grid size-14 place-items-center rounded-control bg-accent-soft text-accent-text"><IconLock width={28} height={28} /></div>
           <h1 className="font-display text-3xl font-semibold">Your journal is yours alone</h1>
-          <ul className="space-y-4 text-[17px]">
+          <ul className="space-y-4 text-base">
             <li><strong>Locked with your passphrase.</strong> <span className="text-muted">Entries are encrypted on this phone before they&rsquo;re saved.</span></li>
-            <li><strong>Nobody else can read it.</strong> <span className="text-muted">Not us, not the AI coach, not a server. There is no server.</span></li>
-            <li><strong>The coach only sees goals.</strong> <span className="text-muted">It learns from which steps you complete, and your mood score only if you switch that on.</span></li>
+            <li><strong>Nobody else can read it.</strong> <span className="text-muted">Not us, not the AI coach. Your journal never leaves this device.</span></li>
+            <li><strong>The coach only sees goals.</strong> <span className="text-muted">It learns from which steps you complete. Never your journal, never your mood.</span></li>
             <li><strong>No tracking.</strong> <span className="text-muted">No ads, no analytics. Everything stays on this device.</span></li>
           </ul>
           <Button block onClick={() => setStep('passphrase')}>Set my passphrase</Button>
@@ -135,7 +127,7 @@ export function Onboarding() {
           <p className="text-muted">A short sentence is easier to remember than a password. Something like <em>&ldquo;mango lassi on rainy days&rdquo;</em>.</p>
           <Field label="Passphrase" type="password" autoComplete="new-password" value={pass} onChange={(e) => setPass(e.target.value)} error={passError} hint="At least 8 characters." />
           <Field label="Type it again" type="password" autoComplete="new-password" value={pass2} onChange={(e) => setPass2(e.target.value)} error={matchError} />
-          <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-surface p-4 ring-1 ring-line">
+          <label className="flex cursor-pointer items-start gap-3 rounded-control bg-surface p-4 ring-1 ring-line">
             <input type="checkbox" className="mt-1 size-5 accent-[var(--accent)]" checked={understood} onChange={(e) => setUnderstood(e.target.checked)} />
             <span>I understand that if I forget this passphrase, <strong>my journal can&rsquo;t be recovered</strong>. Not even by Stride.</span>
           </label>
@@ -155,7 +147,7 @@ export function Onboarding() {
               </div>
               <ul className="space-y-2">
                 {goals?.map((g) => (
-                  <li key={g.id} className="rounded-2xl bg-surface p-4 ring-1 ring-line">
+                  <li key={g.id} className="rounded-control bg-surface p-4 ring-1 ring-line">
                     <div className="flex items-center justify-between gap-3">
                       <p className="font-medium">{g.title}</p>
                       <span className="shrink-0 rounded-full bg-surface-2 px-2.5 py-1 text-xs font-medium text-muted">{CATEGORIES[g.category].label}</span>
@@ -164,7 +156,7 @@ export function Onboarding() {
                 ))}
                 {Array.from({ length: Math.max(0, MIN_GOALS - (goals?.length ?? 0)) }).map((_, i) => (
                   <li key={i}>
-                    <button onClick={() => setAdding(true)} className="flex h-[72px] w-full items-center rounded-2xl border border-dashed border-line px-4 text-muted hoverable">
+                    <button onClick={() => setAdding(true)} className="flex h-[72px] w-full items-center rounded-control border border-dashed border-line px-4 text-muted hoverable">
                       Goal {(goals?.length ?? 0) + i + 1}
                     </button>
                   </li>
@@ -187,13 +179,13 @@ export function Onboarding() {
           <p className="text-muted">Two gentle reminders a day. You can change these any time.</p>
           <div className="space-y-3">
             {reminders.map((r, i) => (
-              <label key={r.id} className="flex items-center justify-between gap-4 rounded-2xl bg-surface p-4 ring-1 ring-line">
+              <label key={r.id} className="flex items-center justify-between gap-4 rounded-control bg-surface p-4 ring-1 ring-line">
                 <span className="font-medium">{r.label}</span>
                 <input
                   type="time"
                   value={r.time}
                   onChange={(e) => setReminders((rs) => rs.map((x, j) => (j === i ? { ...x, time: e.target.value } : x)))}
-                  className="h-12 rounded-xl bg-surface-2 px-3 text-ink"
+                  className="h-12 rounded-control bg-surface-2 px-3 text-ink"
                 />
               </label>
             ))}
@@ -205,16 +197,54 @@ export function Onboarding() {
                 try { await Notification.requestPermission() } catch { /* banners still work */ }
               }
               await db.profile.update('me', { reminders, onboarded: true })
+              await recordOnboardingCompleted()
               nav('/', { replace: true })
             }}
           >
             Allow reminders and start
           </Button>
-          <Button variant="ghost" block onClick={async () => { await db.profile.update('me', { reminders, onboarded: true }); nav('/', { replace: true }) }}>
+          <Button variant="ghost" block onClick={async () => { await db.profile.update('me', { reminders, onboarded: true }); await recordOnboardingCompleted(); nav('/', { replace: true }) }}>
             In-app reminders only
           </Button>
         </section>
       )}
+    </div>
+  )
+}
+
+/**
+ * First launch. The dawn band (the app's one big colour moment) carries the brand and
+ * the sunrise; the form sits on the plain page. Side by side from 768px.
+ */
+function Welcome({ name, setName, busy, onContinue, onDemo }: { name: string; setName: (v: string) => void; busy: boolean; onContinue: () => void; onDemo: () => void }) {
+  const sky = skyFor(now().getHours())
+  const bp = useBreakpoint()
+  return (
+    <div className="min-h-dvh md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-6 md:p-6 lg:gap-10 lg:p-8">
+      <section
+        className="dawn-band relative flex flex-col overflow-hidden rounded-b-hero bg-band px-6 pt-8 pb-10 text-band-ink md:rounded-hero md:px-10 md:py-10 lg:px-14 lg:py-12"
+        style={{ paddingTop: 'max(2rem, env(safe-area-inset-top))' }}
+      >
+        <p className="flex items-center gap-2 font-display text-lg font-semibold"><SunMark className="size-7 text-band-ink" /> Stride</p>
+        <div className="mt-8 md:mt-auto">
+          <SunriseRing done={2} decorative size={bp === 'lg' ? 280 : bp === 'md' ? 220 : 148} sky={sky} />
+        </div>
+        <h1 className="mt-8 max-w-[14ch] font-display text-4xl font-semibold tracking-[-0.02em] text-balance lg:text-5xl">Big goals, three small steps a day.</h1>
+        <p className="mt-3 max-w-[38ch] text-lg text-band-muted md:mb-auto">Set a few goals for the year. Each evening, write a private note and pick tomorrow&rsquo;s three steps.</p>
+      </section>
+
+      <section className="fade-in mx-auto flex max-w-[430px] flex-col px-5 pt-8 pb-10 md:max-w-[400px] md:justify-center md:px-0">
+        <h2 className="font-display text-2xl font-semibold">Let&rsquo;s get you started</h2>
+        <p className="mt-1.5 text-muted">Two minutes, no account. Everything stays on this device.</p>
+        <form className="mt-8" onSubmit={(e) => { e.preventDefault(); if (name.trim()) onContinue() }}>
+          <Field label="What should we call you?" hint="A first name or a nickname. It stays on this device." value={name} onChange={(e) => setName(e.target.value)} autoComplete="nickname" maxLength={40} />
+          <Button type="submit" block className="mt-5" disabled={!name.trim()}>Continue</Button>
+        </form>
+        <div className="mt-8 flex items-center gap-3 text-sm text-muted"><span className="h-px flex-1 bg-line" />or<span className="h-px flex-1 bg-line" /></div>
+        <Button variant="secondary" block className="mt-6" disabled={busy} onClick={onDemo}>
+          {busy ? 'Loading demo…' : 'Just looking? Explore with demo data'}
+        </Button>
+      </section>
     </div>
   )
 }

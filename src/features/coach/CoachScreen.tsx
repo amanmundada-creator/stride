@@ -7,6 +7,7 @@ import { Button } from '../../ui/Button'
 import { Card } from '../../ui/Card'
 import { IconCheck, IconChevron } from '../../ui/icons'
 import { decide, refreshWeekly } from './suggestionsRepo'
+import { recordCoachQuestion } from '../testmode/testStats'
 
 const ORDER: StoredSuggestion['kind'][] = ['lighter_week', 'ease', 'raise', 'avoid_day', 'move_reminder', 'add_step']
 
@@ -26,14 +27,14 @@ function SuggestionCard({ s }: { s: StoredSuggestion }) {
     <li>
       <Card className={decided ? 'opacity-75' : undefined}>
         <p className="font-display text-lg leading-snug font-semibold text-balance">{s.title}</p>
-        {s.detail && <p className="mt-1.5 text-[15px] text-muted">{s.detail}</p>}
+        {s.detail && <p className="mt-1.5 text-base text-muted">{s.detail}</p>}
 
-        <details className="group mt-3">
+        <details className="group mt-3" onToggle={(e) => { if ((e.currentTarget as HTMLDetailsElement).open) void recordCoachQuestion() }}>
           <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-sm font-medium text-accent-text [&::-webkit-details-marker]:hidden">
             <IconChevron width={16} height={16} className="transition-transform duration-150 group-open:rotate-90" />
             Why am I seeing this?
           </summary>
-          <div className="mt-1 rounded-2xl bg-surface-2 p-4 text-[15px] leading-relaxed">
+          <div className="mt-1 rounded-control bg-surface-2 p-4 text-base leading-relaxed">
             <p>{s.why}</p>
             {s.evidence.length > 0 && (
               <ul className="mt-3 space-y-1 text-sm text-muted">
@@ -97,7 +98,7 @@ function CoachTeaserInner() {
   const pending = useLiveQuery(() => db.suggestions.where('weekKey').equals(weekKey(today)).filter((s) => s.status === 'pending').count(), [today])
   if (!pending) return null
   return (
-    <Link to="/weekly#adjustments" className="fade-in mt-8 flex items-center justify-between gap-4 rounded-[22px] bg-surface p-5 lg:mt-0 ring-1 ring-line hoverable">
+    <Link to="/weekly#adjustments" onClick={() => void recordCoachQuestion()} className="fade-in mt-8 flex items-center justify-between gap-4 rounded-card bg-surface p-5 md:mt-0 ring-1 ring-line hoverable">
       <span>
         <span className="block font-medium">Your weekly review</span>
         <span className="block text-sm text-balance text-muted">{pending} adjustment{pending === 1 ? '' : 's'} from your coach to look at</span>

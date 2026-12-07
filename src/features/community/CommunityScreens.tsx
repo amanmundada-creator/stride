@@ -21,7 +21,7 @@ const SAFETY_NOTICE = 'Helpers will never ask you to move to WhatsApp, Instagram
 
 function HelperBadge() {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-semibold text-accent-text">
+    <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent-text">
       <IconCheck width={12} height={12} /> Verified helper
     </span>
   )
@@ -34,10 +34,10 @@ export function CommunityHome() {
     <div className="pt-8 pb-6 lg:max-w-[880px] lg:pt-12">
       <h1 className="font-display text-3xl font-semibold">Together</h1>
       <p className="mt-1 text-muted">A partner to keep you going, and rooms with trained helpers.</p>
-      <p className="mt-3 rounded-2xl bg-surface-2 px-4 py-3 text-sm text-muted">Prototype: everyone here is simulated. Nothing you post leaves this device.</p>
+      <p className="mt-3 rounded-control bg-surface-2 px-4 py-3 text-sm text-muted">Prototype: everyone here is simulated. Nothing you post leaves this device.</p>
 
       <h2 className="mt-8 mb-3 font-display text-xl font-semibold">Accountability partner</h2>
-      <Link to="/together/partner" className="flex items-center justify-between rounded-[22px] bg-surface p-5 ring-1 ring-line hoverable">
+      <Link to="/together/partner" className="flex items-center justify-between rounded-card bg-surface p-5 ring-1 ring-line hoverable">
         <span>
           <span className="block font-medium">{profile?.partner ? `You and ${profile.partner.name}` : 'Invite a friend'}</span>
           <span className="text-sm text-muted">{profile?.partner ? 'See each other’s weekly progress' : 'Share goal progress only, never your journal or mood'}</span>
@@ -46,7 +46,7 @@ export function CommunityHome() {
       </Link>
 
       <h2 className="mt-8 mb-3 font-display text-xl font-semibold">Helper rooms</h2>
-      <ul data-list className="divide-y divide-line overflow-hidden rounded-[22px] bg-surface ring-1 ring-line">
+      <ul data-list className="divide-y divide-line overflow-hidden rounded-card bg-surface ring-1 ring-line">
         {ROOMS.map((r) => (
           <li key={r.id}>
             <Link to={`/together/rooms/${r.id}`} className="block px-5 py-4 hoverable">
@@ -62,7 +62,7 @@ export function CommunityHome() {
           <h2 className="mb-2 text-sm font-medium text-muted">Blocked</h2>
           <ul className="space-y-2">
             {blocked.map((b) => (
-              <li key={b} className="flex items-center justify-between rounded-2xl bg-surface px-4 py-2 ring-1 ring-line">
+              <li key={b} className="flex items-center justify-between rounded-control bg-surface px-4 py-2 ring-1 ring-line">
                 <span>{b}</span>
                 <button className="h-11 px-3 text-sm font-medium text-accent-text" onClick={() => db.profile.update('me', { blockedUsers: blocked.filter((x) => x !== b) })}>Unblock</button>
               </li>
@@ -116,7 +116,7 @@ export function PartnerScreen() {
             <label htmlFor="code" className="mb-2 block text-sm font-medium">Got a friend&rsquo;s code?</label>
             <div className="flex gap-2">
               <input id="code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="STR-AB12" autoComplete="off" maxLength={8}
-                className="tnum h-14 min-w-0 flex-1 rounded-2xl bg-surface px-4 tracking-wider text-ink uppercase ring-1 ring-line focus:ring-2 focus:ring-accent focus:outline-none" />
+                className="tnum h-14 min-w-0 flex-1 rounded-control bg-surface px-4 tracking-wider text-ink uppercase ring-1 ring-line focus:ring-2 focus:ring-accent focus:outline-none" />
               <Button type="submit" disabled={!isInviteCode(code)}>Pair</Button>
             </div>
             <p className="mt-2 text-xs text-muted">Demo: any code in the format STR-XXXX pairs you with a sample partner.</p>
@@ -132,7 +132,7 @@ export function PartnerScreen() {
             <ul className="mt-4 space-y-3">
               {MOCK_PARTNER.goals.map((g) => (
                 <li key={g.title}>
-                  <div className="flex justify-between gap-3 text-[15px]"><span className="min-w-0 truncate">{g.title}</span><span className="tnum shrink-0 text-muted">{g.weekDone} of {g.weekPlanned} this week</span></div>
+                  <div className="flex justify-between gap-3 text-base"><span className="min-w-0 truncate">{g.title}</span><span className="tnum shrink-0 text-muted">{g.weekDone} of {g.weekPlanned} this week</span></div>
                   <div className="mt-1.5 h-2 rounded-full bg-surface-2"><div className="h-full rounded-full bg-sun-arc" style={{ width: `${(g.weekDone / g.weekPlanned) * 100}%` }} /></div>
                 </li>
               ))}
@@ -149,7 +149,7 @@ export function PartnerScreen() {
           <h2 className="font-display text-lg font-semibold">What {partner ? partner.name : 'your partner'} sees</h2>
           <Card className="mt-3">
             <p className="text-sm text-muted">{myShare.name} · {myShare.streak}-day streak</p>
-            <ul className="mt-3 space-y-1.5 text-[15px]">
+            <ul className="mt-3 space-y-1.5 text-base">
               {myShare.goals.map((g) => <li key={g.title} className="flex justify-between gap-3"><span className="min-w-0 truncate">{g.title}</span><span className="tnum shrink-0 text-muted">{g.weekDone} of {g.weekPlanned}</span></li>)}
             </ul>
             <p className="mt-4 border-t border-line pt-3 text-xs text-muted">Never shared: your journal, mood, reflections, step details or habits.</p>
@@ -182,7 +182,7 @@ function MessageMenu({ author, onClose }: { author: string; onClose: () => void 
   const [mode, setMode] = useState<'menu' | 'report' | 'block'>('menu')
   const [reason, setReason] = useState<string | null>(null)
   return (
-    <div role="dialog" aria-label={`Options for ${author}`} className="fade-in mt-2 rounded-2xl bg-surface-2 p-3">
+    <div role="dialog" aria-label={`Options for ${author}`} className="fade-in mt-2 rounded-control bg-surface-2 p-3">
       {mode === 'menu' && (
         <div className="flex gap-2">
           <Button variant="secondary" className="min-h-11 flex-1 bg-surface text-sm" onClick={() => setMode('report')}>Report</Button>
@@ -194,7 +194,7 @@ function MessageMenu({ author, onClose }: { author: string; onClose: () => void 
         <fieldset>
           <legend className="mb-2 text-sm font-medium">Why are you reporting this?</legend>
           {REPORT_REASONS.map((r) => (
-            <label key={r} className="flex min-h-11 cursor-pointer items-center gap-3 text-[15px]">
+            <label key={r} className="flex min-h-11 cursor-pointer items-center gap-3 text-base">
               <input type="radio" name="reason" className="size-4 accent-[var(--accent)]" checked={reason === r} onChange={() => setReason(r)} />{r}
             </label>
           ))}
@@ -206,7 +206,7 @@ function MessageMenu({ author, onClose }: { author: string; onClose: () => void 
       )}
       {mode === 'block' && (
         <div>
-          <p className="text-[15px]">Block {author}? You won&rsquo;t see their messages. You can unblock from the Together tab.</p>
+          <p className="text-base">Block {author}? You won&rsquo;t see their messages. You can unblock from the Together tab.</p>
           <div className="mt-2 flex gap-2">
             <Button variant="ghost" className="min-h-11 flex-1 text-sm" onClick={onClose}>Cancel</Button>
             <Button variant="danger" className="min-h-11 flex-1 text-sm" onClick={async () => {
@@ -274,7 +274,7 @@ export function RoomScreen() {
               <p className="mb-1 flex items-center gap-2 text-sm"><span className="font-medium">{m.author}</span>{m.helper && <HelperBadge />}<span className="text-xs text-muted">{ago((now - m.at) / 60_000)}</span></p>
             )}
             <div className="flex max-w-[88%] items-start gap-1">
-              <p className={cx('rounded-[18px] px-4 py-2.5 text-[15px] leading-relaxed', m.mine ? 'bg-accent text-accent-ink' : 'bg-surface ring-1 ring-line')}>{m.text}</p>
+              <p className={cx('rounded-card px-4 py-2.5 text-base leading-relaxed', m.mine ? 'bg-accent text-accent-ink' : 'bg-surface ring-1 ring-line')}>{m.text}</p>
               {!m.mine && (
                 <button aria-label={`More options for ${m.author}'s message`} onClick={() => setMenuFor(menuFor === m.id ? null : m.id)} className="grid size-9 shrink-0 place-items-center rounded-full text-muted hoverable">⋯</button>
               )}
@@ -286,7 +286,7 @@ export function RoomScreen() {
       </ul>
 
       {showSupport && (
-        <section aria-labelledby="sup-h" className="fade-in mb-3 rounded-[22px] bg-surface p-4 ring-1 ring-line">
+        <section aria-labelledby="sup-h" className="fade-in mb-3 rounded-card bg-surface p-4 ring-1 ring-line">
           <div className="flex items-start justify-between gap-2">
             <h2 id="sup-h" className="font-display text-lg font-semibold">You don&rsquo;t have to go through this alone</h2>
             <button aria-label="Close support options" onClick={() => setShowSupport(false)} className="grid size-10 shrink-0 place-items-center rounded-full"><IconClose width={18} height={18} /></button>
@@ -303,7 +303,7 @@ export function RoomScreen() {
         <div className="flex gap-2">
           <label htmlFor="msg" className="sr-only">Message</label>
           <input id="msg" value={text} onChange={(e) => { setText(e.target.value); if (flag.kind !== 'ok') setFlag({ kind: 'ok' }) }} placeholder="Write a message" autoComplete="off" maxLength={500}
-            className="h-12 min-w-0 flex-1 rounded-2xl bg-surface px-4 text-ink ring-1 ring-line placeholder:text-muted/70 focus:ring-2 focus:ring-accent focus:outline-none" />
+            className="h-12 min-w-0 flex-1 rounded-control bg-surface px-4 text-ink ring-1 ring-line placeholder:text-muted/70 focus:ring-2 focus:ring-accent focus:outline-none" />
           <Button type="submit" className="min-h-12" disabled={!text.trim()}>Send</Button>
         </div>
       </form>

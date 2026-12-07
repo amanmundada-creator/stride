@@ -16,7 +16,7 @@ export function PrivateHeader() {
   )
 }
 
-const quietArea = 'w-full resize-none rounded-[22px] bg-quiet p-5 font-journal text-[19px] leading-relaxed text-ink ring-1 ring-line placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-line'
+const quietArea = 'w-full resize-none rounded-card bg-quiet p-5 font-journal text-lg leading-relaxed text-ink ring-1 ring-line placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-line'
 
 function PromptField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   const id = useId()
@@ -70,7 +70,7 @@ export function JournalEditor({ date, onSaved, onSkip, saveLabel = 'Save', above
     return (
       <div className="space-y-6">
         <PrivateHeader />
-        <h2 className="font-journal text-3xl">Unlock to write</h2>
+        <h2 className="font-sans text-2xl font-semibold">Unlock to write</h2>
         <UnlockForm compact />
         {onSkip && <Button variant="ghost" block onClick={onSkip}>Skip the journal tonight</Button>}
       </div>
@@ -95,7 +95,7 @@ export function JournalEditor({ date, onSaved, onSkip, saveLabel = 'Save', above
     >
       <PrivateHeader />
       {above && <div className="mt-5">{above}</div>}
-      <label htmlFor={id} className="mt-6 block font-journal text-[28px] leading-tight">How was today?</label>
+      <label htmlFor={id} className="mt-6 block font-journal text-2xl leading-tight">How was today?</label>
       <p className="mt-1 text-sm text-muted">{formatLong(date)}</p>
       <textarea
         id={id}

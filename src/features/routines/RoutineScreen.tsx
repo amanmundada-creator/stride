@@ -19,7 +19,7 @@ function Editor({ routine, onDone }: { routine: Routine; onDone: () => void }) {
   return (
     <form className="space-y-3" onSubmit={async (e) => { e.preventDefault(); await db.routines.put({ ...routine, items: items.filter((x) => x.label.trim()).map((x) => ({ ...x, label: x.label.trim() })) }); onDone() }}>
       {items.map((it, i) => (
-        <div key={it.id} className="rounded-2xl bg-surface p-3 ring-1 ring-line">
+        <div key={it.id} className="rounded-control bg-surface p-3 ring-1 ring-line">
           <div className="flex items-center gap-2">
             <label className="sr-only" htmlFor={`it-${it.id}`}>Step {i + 1}</label>
             <input id={`it-${it.id}`} value={it.label} maxLength={50} onChange={(e) => setItems((xs) => xs.map((x) => (x.id === it.id ? { ...x, label: e.target.value } : x)))}
@@ -29,13 +29,13 @@ function Editor({ routine, onDone }: { routine: Routine; onDone: () => void }) {
           <div className="mt-1 flex items-center gap-2">
             <label className="flex items-center gap-2 text-sm text-muted">Timer
               <select value={it.minutes} onChange={(e) => setItems((xs) => xs.map((x) => (x.id === it.id ? { ...x, minutes: Number(e.target.value) } : x)))}
-                className="h-10 rounded-xl bg-surface-2 px-2 text-ink">
+                className="h-10 rounded-control bg-surface-2 px-2 text-ink">
                 {[0, 1, 2, 3, 5, 10, 15, 20, 30].map((m) => <option key={m} value={m}>{m ? `${m} min` : 'None'}</option>)}
               </select>
             </label>
             <span className="flex-1" />
-            <button type="button" aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)} className="grid size-10 place-items-center rounded-xl bg-surface-2 disabled:opacity-30">↑</button>
-            <button type="button" aria-label="Move down" disabled={i === items.length - 1} onClick={() => move(i, 1)} className="grid size-10 place-items-center rounded-xl bg-surface-2 disabled:opacity-30">↓</button>
+            <button type="button" aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)} className="grid size-10 place-items-center rounded-control bg-surface-2 disabled:opacity-30">↑</button>
+            <button type="button" aria-label="Move down" disabled={i === items.length - 1} onClick={() => move(i, 1)} className="grid size-10 place-items-center rounded-control bg-surface-2 disabled:opacity-30">↓</button>
           </div>
         </div>
       ))}
@@ -90,7 +90,7 @@ export function RoutineScreen() {
             </ProgressRing>
             <p className="text-muted">{run?.completedAt ? (kind === 'morning' ? 'All done. Nice start.' : 'All done. Nice way to end the day.') : kind === 'morning' ? 'Small things, in order. No rush.' : 'Wind down, one thing at a time.'}</p>
           </div>
-          <ul data-list className="mt-5 divide-y divide-line overflow-hidden rounded-[22px] bg-surface ring-1 ring-line">
+          <ul data-list className="mt-5 divide-y divide-line overflow-hidden rounded-card bg-surface ring-1 ring-line">
             {routine.items.map((it) => {
               const on = done.has(it.id)
               const running = timer?.itemId === it.id
@@ -111,7 +111,7 @@ export function RoutineScreen() {
                         else setTimer({ ...timer!, endsAt: Date.now() + timer!.pausedMs!, pausedMs: null })
                       }}
                       aria-label={running ? (timer!.endsAt ? `Pause timer, ${mmss(left)} left` : 'Resume timer') : `Start ${it.minutes} minute timer`}
-                      className={cx('tnum h-12 min-w-20 shrink-0 rounded-2xl px-3 text-sm font-semibold', running ? 'bg-accent text-accent-ink' : 'bg-surface-2')}
+                      className={cx('tnum h-12 min-w-20 shrink-0 rounded-control px-3 text-sm font-semibold', running ? 'bg-accent text-accent-ink' : 'bg-surface-2')}
                     >
                       {running ? `${timer!.endsAt ? '❚❚' : '▶'} ${mmss(left)}` : `▶ ${it.minutes} min`}
                     </button>

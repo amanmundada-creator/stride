@@ -41,7 +41,7 @@ export function GoalBuilder({ onSaved, onCancel }: { onSaved: (g: YearlyGoal) =>
             <button
               key={c}
               onClick={() => { setCategory(c); setHours(CATEGORIES[c].hoursDefault || 3); setStep('questions') }}
-              className="flex min-h-24 flex-col items-start justify-start rounded-[20px] bg-surface p-4 text-left ring-1 ring-line hoverable"
+              className="flex min-h-24 flex-col items-start justify-start rounded-card bg-surface p-4 text-left ring-1 ring-line hoverable"
             >
               <span className="font-display text-lg font-semibold">{CATEGORIES[c].label}</span>
               <span className="text-sm text-muted">{CATEGORIES[c].blurb}</span>

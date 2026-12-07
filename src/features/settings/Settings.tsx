@@ -8,11 +8,12 @@ import { todayKey } from '../../shared/dates'
 import { setThemePref, useThemePref } from '../../app/theme'
 import { Button } from '../../ui/Button'
 import { Card } from '../../ui/Card'
-import { cx } from '../../ui/cx'
+import { SegmentedTabs } from '../../ui/SegmentedTabs'
 import { RemindersSettings } from '../reminders/RemindersSettings'
 import { BackupCard } from '../backup/BackupCard'
 import { ProgressCard } from '../badges/ProgressCard'
 import { IconArrow } from '../../ui/icons'
+import { TestModeSettings } from '../testmode/TestModeSettings'
 
 function Section({ title, children, id }: { title: string; children: React.ReactNode; id?: string }) {
   return (
@@ -20,19 +21,6 @@ function Section({ title, children, id }: { title: string; children: React.React
       <h2 className="mb-3 font-display text-lg font-semibold">{title}</h2>
       {children}
     </section>
-  )
-}
-
-function Segmented<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void }) {
-  return (
-    <div role="radiogroup" aria-label={label} className="grid auto-cols-fr grid-flow-col gap-1 rounded-2xl bg-surface-2 p-1">
-      {options.map((o) => (
-        <button key={o.value} role="radio" aria-checked={o.value === value} onClick={() => onChange(o.value)}
-          className={cx('h-11 rounded-xl text-sm font-medium transition-colors', o.value === value ? 'bg-surface text-ink ring-1 ring-line' : 'text-muted')}>
-          {o.label}
-        </button>
-      ))}
-    </div>
   )
 }
 
@@ -50,10 +38,14 @@ export function Settings() {
     <div className="pt-8 lg:max-w-[720px] lg:pt-12">
       <h1 className="font-display text-3xl font-semibold">You</h1>
       <p className="mt-1 text-muted">{profile.name}, {profile.age}{profile.demo && '. Demo data is loaded.'}</p>
+      <Section title="Test mode" id="test-mode">
+        <TestModeSettings />
+      </Section>
+
       <ProgressCard />
 
       <Section title="Appearance">
-        <Segmented<ThemePref> label="Theme" value={theme} onChange={setThemePref}
+        <SegmentedTabs<ThemePref> label="Theme" value={theme} onChange={setThemePref}
           options={[{ value: 'system', label: 'Auto' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]} />
       </Section>
 
@@ -62,7 +54,7 @@ export function Settings() {
       </Section>
 
       <Section title="Support">
-        <Link to="/support" className="flex items-center justify-between rounded-[22px] bg-surface p-5 ring-1 ring-line hoverable">
+        <Link to="/support" className="flex items-center justify-between rounded-card bg-surface p-5 ring-1 ring-line hoverable">
           <span>
             <span className="block font-medium">Someone to talk to</span>
             <span className="text-sm text-muted">Free, confidential helplines in India</span>
@@ -78,16 +70,16 @@ export function Settings() {
 
       <Section title="Journal lock">
         <p className="mb-3 text-sm text-muted">Lock the journal after this long without activity.</p>
-        <Segmented<string> label="Lock after" value={String(profile.lockAfterMinutes)} onChange={(v) => db.profile.update('me', { lockAfterMinutes: Number(v) })}
+        <SegmentedTabs<string> label="Lock after" value={String(profile.lockAfterMinutes)} onChange={(v) => db.profile.update('me', { lockAfterMinutes: Number(v) })}
           options={[{ value: '1', label: '1 min' }, { value: '5', label: '5 min' }, { value: '15', label: '15 min' }]} />
       </Section>
 
       <Section title="How your privacy works">
-        <Card className="space-y-3 text-[15px] leading-relaxed">
+        <Card className="space-y-3 text-base leading-relaxed">
           <p><strong>Everything lives on this device.</strong> There&rsquo;s no account and no cloud copy of your data. Your goals, steps, habits and journal stay in this browser unless you export them.</p>
           <p><strong>Your journal is encrypted.</strong> Before an entry is saved, it&rsquo;s scrambled with a key made from your passphrase. Without the passphrase it&rsquo;s unreadable. We never store the passphrase, so if you forget it, entries can&rsquo;t be recovered.</p>
           <p><strong>The AI coach never sees your journal or mood.</strong> For its written note, Stride sends only your goal titles, how many steps you planned and finished in the last two weeks, and your streak to Stride&rsquo;s server, which asks Claude (by Anthropic) to write it. Nothing is saved on the server. If the server isn&rsquo;t available, a built-in coach on your phone writes the note instead.</p>
-          <p><strong>No tracking.</strong> No analytics, no ads, no third-party scripts.</p>
+          <p><strong>No tracking.</strong> No analytics, no ads, no third-party scripts. If you join test mode, its counts stay on this device until you choose to copy or download your summary and send it yourself.</p>
           <p className="text-muted">Goals, steps and settings are stored unencrypted on this device so the app can show them without a passphrase.</p>
         </Card>
       </Section>

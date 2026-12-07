@@ -10,11 +10,11 @@ export function ReadingList({ resources }: { resources: Resource[] }) {
   const health = resources.some((r) => r.health)
   return (
     <div>
-      <ul className="divide-y divide-line overflow-hidden rounded-[22px] bg-surface ring-1 ring-line">
+      <ul className="divide-y divide-line overflow-hidden rounded-card bg-surface ring-1 ring-line">
         {resources.map((r) => (
           <li key={r.id} className="px-5 py-4">
             <h3 className="font-display text-lg leading-snug font-semibold">{r.title}</h3>
-            <p className="mt-1.5 max-w-[68ch] text-[15px] leading-relaxed text-muted">{r.body}</p>
+            <p className="mt-1.5 max-w-[68ch] text-base leading-relaxed text-muted">{r.body}</p>
           </li>
         ))}
       </ul>

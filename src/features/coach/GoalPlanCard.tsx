@@ -25,12 +25,12 @@ export function GoalPlanCard({ goalId }: { goalId: string }) {
   return (
     <Card className="mt-6">
       <h2 className="font-display text-xl font-semibold">Your plan</h2>
-      <p className="mt-1 text-[17px] font-medium">{plan.headline}</p>
+      <p className="mt-1 text-base font-medium">{plan.headline}</p>
       <div className="mt-4" aria-label={`Best days: ${plan.bestDays.join(', ')}`}>
         <div className="grid grid-cols-7 gap-1" aria-hidden>
           {DAYS.map((d) => {
             const on = plan.bestDays.includes(d)
-            return <span key={d} className={cx('grid h-10 place-items-center rounded-xl text-xs font-medium', on ? 'bg-accent text-accent-ink' : 'bg-surface-2 text-muted')}>{d.slice(0, 2)}</span>
+            return <span key={d} className={cx('grid h-10 place-items-center rounded-control text-xs font-medium', on ? 'bg-accent text-accent-ink' : 'bg-surface-2 text-muted')}>{d.slice(0, 2)}</span>
           })}
         </div>
         <p className="mt-2 text-xs text-muted">{plan.bestDaysFromHistory ? 'Days you most often get it done' : 'Suggested days to start with'}</p>
@@ -43,7 +43,7 @@ export function GoalPlanCard({ goalId }: { goalId: string }) {
         </div>
       )}
       {plan.tips.length > 0 && (
-        <ul className="mt-5 space-y-2.5 border-t border-line pt-4 text-[15px] leading-relaxed">
+        <ul className="mt-5 space-y-2.5 border-t border-line pt-4 text-base leading-relaxed">
           {plan.tips.map((t) => <li key={t}>{t}</li>)}
         </ul>
       )}
@@ -52,7 +52,7 @@ export function GoalPlanCard({ goalId }: { goalId: string }) {
           <IconChevron width={16} height={16} className="transition-transform duration-150 group-open:rotate-90" />
           How this plan was made
         </summary>
-        <ul className="mt-1 space-y-1.5 rounded-2xl bg-surface-2 p-4 text-sm text-muted">
+        <ul className="mt-1 space-y-1.5 rounded-control bg-surface-2 p-4 text-sm text-muted">
           {plan.howBuilt.map((h) => <li key={h}>{h}</li>)}
           <li>The coach only uses your goals and which steps you complete. Never your journal.</li>
         </ul>

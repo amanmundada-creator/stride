@@ -3,6 +3,7 @@ import type { DailyGoal, DateKey, Milestone, MoodEntry, YearlyGoal } from '../sh
 import type { JournalRecord } from '../journal/types'
 import type { CryptoMeta } from '../journal/crypto'
 import type { Suggestion } from '../ai/types'
+import type { TestStats } from '../features/testmode/types'
 
 export type ThemePref = 'system' | 'light' | 'dark'
 
@@ -76,6 +77,8 @@ export class StrideDB extends Dexie {
   focusSessions!: EntityTable<FocusSession, 'id'>
   weeklyReviews!: EntityTable<WeeklyReviewRecord, 'id'>
   chatPosts!: EntityTable<ChatPost, 'id'>
+  /** Test mode only. Written exclusively by features/testmode/testStats.ts. */
+  testStats!: EntityTable<TestStats, 'id'>
 
   constructor(name = 'stride') {
     super(name)
@@ -97,6 +100,7 @@ export class StrideDB extends Dexie {
       weeklyReviews: 'id, weekKey',
       chatPosts: 'id, roomId, at',
     })
+    this.version(4).stores({ testStats: 'id' })
   }
 }
 

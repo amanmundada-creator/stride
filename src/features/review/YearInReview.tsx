@@ -16,8 +16,8 @@ const one = (x: number) => x.toFixed(1)
 
 function Stat({ value, label }: { value: string | number; label: string }) {
   return (
-    <div className="rounded-[20px] bg-surface p-4 ring-1 ring-line">
-      <p className="tnum font-display text-[32px] leading-none font-semibold">{value}</p>
+    <div className="rounded-card bg-surface p-4 ring-1 ring-line">
+      <p className="tnum font-display text-3xl leading-none font-semibold">{value}</p>
       <p className="mt-2 text-sm text-muted">{label}</p>
     </div>
   )
@@ -84,7 +84,7 @@ function YearInReviewBody() {
             />
           </Card>
           {r.moodFullVsOther && (
-            <p className="mt-3 text-[15px] leading-relaxed text-muted">
+            <p className="mt-3 text-base leading-relaxed text-muted">
               On days you finished all three, your mood averaged <strong className="text-ink">{one(r.moodFullVsOther.full)}</strong>. On other days, <strong className="text-ink">{one(r.moodFullVsOther.other)}</strong>.
               {r.moodFullVsOther.full > r.moodFullVsOther.other + 0.2 && ' Small steps and good days tend to go together.'}
             </p>
@@ -97,7 +97,7 @@ function YearInReviewBody() {
           <h2 className="font-display text-xl font-semibold">Some of your best days</h2>
           <ul className="mt-3 space-y-2">
             {r.bestDays.map((d) => (
-              <li key={d.date} className="flex items-center gap-4 rounded-[20px] bg-surface p-4 ring-1 ring-line">
+              <li key={d.date} className="flex items-center gap-4 rounded-card bg-surface p-4 ring-1 ring-line">
                 {d.mood ? <span className="text-accent-text"><MoodFace level={d.mood} size={32} /></span> : null}
                 <span>
                   <span className="block font-medium">{formatLong(d.date)}</span>
@@ -121,7 +121,7 @@ function YearInReviewBody() {
             data={r.weekday.map((w) => ({ key: w.day, label: w.day, value: w.rate, tooltip: `${w.dayLong}: ${pct(w.rate)} · ${w.done} of ${w.planned} steps` }))}
           />
         </Card>
-        <p className="mt-3 text-[15px] text-muted">Overall you&rsquo;ve completed <strong className="text-ink">{pct(r.completionRate)}</strong> of the steps you set. Steady beats perfect.</p>
+        <p className="mt-3 text-base text-muted">Overall you&rsquo;ve completed <strong className="text-ink">{pct(r.completionRate)}</strong> of the steps you set. Steady beats perfect.</p>
       </section>
 
       <section className="mt-8">

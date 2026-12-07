@@ -16,7 +16,7 @@ function HabitCard({ def, value, week, today }: { def: HabitDef; value: number |
   const v = value ?? 0
   const met = metTarget(def, value)
   return (
-    <li className="rounded-[22px] bg-surface p-4 ring-1 ring-line">
+    <li className="rounded-card bg-surface p-4 ring-1 ring-line">
       <div className="flex items-center justify-between gap-3">
         <div>
           <p className="font-medium">{def.label}</p>
@@ -26,9 +26,9 @@ function HabitCard({ def, value, week, today }: { def: HabitDef; value: number |
           <Toggle checked={v === 1} onChange={(on) => setHabit(def.id, today, on ? 1 : 0)} label={`${def.label} today`} />
         ) : (
           <div className="flex items-center gap-2">
-            <button aria-label={`Less ${def.label}`} onClick={() => setHabit(def.id, today, Math.max(0, v - def.step))} className="grid size-11 place-items-center rounded-xl bg-surface-2"><IconMinus width={20} height={20} /></button>
+            <button aria-label={`Less ${def.label}`} onClick={() => setHabit(def.id, today, Math.max(0, v - def.step))} className="grid size-11 place-items-center rounded-control bg-surface-2"><IconMinus width={20} height={20} /></button>
             <output aria-live="polite" aria-label={`${def.label}: ${fmt(v, def)} ${def.unit}`} className={cx('tnum min-w-16 text-center font-display text-xl font-semibold', met && 'text-accent-text')}>{fmt(v, def)}</output>
-            <button aria-label={`More ${def.label}`} onClick={() => setHabit(def.id, today, Math.min(def.max, v + def.step))} className="grid size-11 place-items-center rounded-xl bg-surface-2"><IconPlus width={20} height={20} /></button>
+            <button aria-label={`More ${def.label}`} onClick={() => setHabit(def.id, today, Math.min(def.max, v + def.step))} className="grid size-11 place-items-center rounded-control bg-surface-2"><IconPlus width={20} height={20} /></button>
           </div>
         )}
       </div>
@@ -57,7 +57,7 @@ export function HabitsScreen() {
       <ul className="mt-4 space-y-2">
         {HABITS.map((def) => <HabitCard key={def.id} def={def} today={today} value={map.get(logId(def.id, today))} week={days.map((d) => map.get(logId(def.id, d)))} />)}
       </ul>
-      <div className="mt-6 rounded-[22px] border border-dashed border-line p-4">
+      <div className="mt-6 rounded-card border border-dashed border-line p-4">
         <p className="font-medium">Health sync</p>
         <p className="mt-1 text-sm text-muted">Demo only: fills in steps and sleep with simulated numbers. No health app or device is connected.</p>
         <Button variant="secondary" block className="mt-3" disabled={syncing} onClick={async () => {

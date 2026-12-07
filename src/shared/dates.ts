@@ -1,4 +1,5 @@
 import type { DateKey } from './types'
+import { now as clockNow } from './clock'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
@@ -11,7 +12,7 @@ export function fromKey(key: DateKey): Date {
   return new Date(y!, m! - 1, d!)
 }
 
-export function todayKey(now: Date = new Date()): DateKey {
+export function todayKey(now: Date = clockNow()): DateKey {
   return toKey(now)
 }
 

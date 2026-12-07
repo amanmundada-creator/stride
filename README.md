@@ -28,8 +28,8 @@ Without a key, everything works. The coach note is then written by the built-in 
 | `npm run dev:web` / `npm run dev:server` | Either half on its own |
 | `npm run build` | Production build, including the service worker |
 | `npm start` | Production server: serves `dist/` and `/api/coach` from one process |
-| `npm test` | Unit and integration tests (Vitest, 194 tests) |
-| `npm run test:e2e` | End-to-end tests (Playwright, mobile and desktop): onboarding → journal → plan |
+| `npm test` | Unit and integration tests (Vitest, 213 tests) |
+| `npm run test:e2e` | End-to-end tests (Playwright, mobile and desktop): onboarding → journal → plan, and test mode from consent to share |
 | `npm run typecheck` | App, AI boundary, server and service worker type checks |
 | `npm run lint` | ESLint, including the AI import boundary |
 
@@ -46,6 +46,71 @@ First-time end-to-end setup: `npx playwright install chromium`.
 | `BASE_PATH` | `/` | Build-time base path, for example `/stride/` for GitHub Pages. |
 
 Never commit `.env`; it is gitignored.
+
+---
+
+## Test mode (the Sean Ellis product-market-fit test)
+
+Stride can run a one-week test with real students. It answers one question: would they be **very disappointed** if they could no longer use Stride? If 40% or more say yes, that's the usual sign of product-market fit.
+
+### What a tester sees
+
+1. **Consent, on first launch** (and once on installs that existed before test mode). The screen says what's counted, what's never collected, and asks under-18s to decide with a parent or guardian. The choices are **I agree** or **Not now, use without test mode**. Nothing is counted before "I agree", and the test starts that day.
+2. **A tester ID** such as `T-4F9K2Q`. It's random, linked to nothing, and shown again in You → Test mode.
+3. **The app as normal.** In the background, a few counts are kept on the device.
+4. **Day 7:** a card on Today asks for the survey. It shows once: it goes away when the survey is answered or the tester taps "Not now". The survey is always reachable from You → Test mode → **Finish my test**, and can be retaken; answering again replaces the earlier answers and the retake is counted.
+5. **Share my test summary** (after the survey, or from You → Test mode). It shows a readable preview of exactly what's in the summary, then **Copy summary** or **Download file** (JSON). The note reads: "You choose whether to send this. It doesn't include anything you wrote in your journal or goals."
+
+Testers can turn test mode off in You → Test mode at any time. That stops counting and deletes the counts from the device.
+
+### How to run a test
+
+1. Deploy the app (for example GitHub Pages) and send testers the link. Ask them to add it to their home screen.
+2. A week later, testers tap "Finish my test", answer the survey, then copy or download their summary.
+3. Testers send the summary to you however suits them, for example pasted into WhatsApp or email, or the file attached. Stride never sends anything itself.
+
+**Developer fast-forward (to test day 7 without waiting):** in `npm run dev` only, a small **DEV** button sits at the bottom right. "+6 days" moves "today" forward so the day-7 card appears; "Reset" goes back. It's gated on Vite's `DEV` flag: a production build doesn't include the panel at all, and the clock offset is never read there.
+
+### What's counted, exactly
+
+Everything lives in one Dexie table (`testStats`). It is written only by `src/features/testmode/testStats.ts`, whose recorders accept only a date, a random step ID, a boolean, or nothing.
+
+| Summary field | Meaning |
+|---|---|
+| `testerId`, `appVersion`, `startDate`, `generatedOn` | Who (anonymously), which build, when the test started, when the summary was made |
+| `daysSinceStart` | Days since consent (day 1 = consent day, so day 7 shows 6) |
+| `daysOpened`, `daysOpenedUnprompted`, `daysOpenedFromReminder` | Distinct days Stride was opened. Opening from a reminder notification tap is *prompted*; every other open is *unprompted*. |
+| `daysWithGoalDone` | Days with at least one daily step done |
+| `goalsSet`, `goalsDone`, `completionRate` | Daily steps set (3 per planned day; editing a day doesn't count twice), steps done (unticking takes it back), done ÷ set |
+| `journalEntries` | Days with a saved journal entry: the count only |
+| `coachQuestions` | Coach interactions the tester started: opening a coach adjustment from Today, approving or skipping an adjustment, using a coach idea while planning, and opening a "Why am I seeing this?" |
+| `longestStreak`, `currentStreak` | Streaks during the test, with the app's usual rest-day grace |
+| `onboardingCompleted` | Finished setup (installs that join later count as finished) |
+| `survey` | The disappointment answer (very / somewhat / not), four optional text answers as typed (500 characters max each), and the retake count |
+
+**Never in the summary, an export, a log or a network request:** journal text, mood values, goal text and daily step text. Names, phone numbers and emails are never collected by test mode. The survey asks testers not to type them. The first name or nickname from onboarding stays on the device and isn't part of the summary.
+
+How that is enforced:
+
+- **Types:** `TestStats` has no field that could hold any of that text.
+- **Allow-list builder:** `buildSummary()` builds the summary field by field from `TestStats` only. On the dashboard side, `parseSummary()` drops anything extra in a pasted file.
+- **Tests:** `tests/testmode.test.ts` runs the real app paths with canary strings in a goal, three daily steps, a journal entry and a mood. It then checks that none of it reaches the summary, the readable preview or the stored stats, and that the summary's keys are exactly the allow-list. The end-to-end test also checks that no request leaves the app's own origin.
+
+The passphrase-encrypted backup (You → Your data) includes test progress, so a tester can move phones mid-test. The screen warns that a backup is not a summary and shouldn't be sent to anyone. Loading demo data keeps the consent decision, and demo data is never counted.
+
+### Reading the results: `results.html`
+
+Open `/results.html` on the deployed site (or `http://localhost:5190/results.html` in development). It isn't linked from the app. It runs entirely in that browser tab: summaries are parsed in memory and nothing is uploaded or saved.
+
+- **Add summaries:** paste one or many (any surrounding message text is ignored), or open several `.json` files at once. If the same tester sends twice, the newest summary counts. Items that aren't valid Stride summaries are skipped and counted.
+- **Headline:** the share of survey answers that are "very disappointed", against the 40% benchmark, with how many more would reach it. Testers who haven't answered are left out of the percentage.
+- **The split:** very / somewhat / not, as one segmented bar.
+- **Key numbers and averages per tester:** days opened, unprompted opens, days with a step done, completion rate, journal entries, coach interactions, longest streak.
+- **What "very disappointed" testers do differently:** the same averages for that group against everyone else who answered.
+- **Every tester:** a table with one row per tester.
+- **What testers wrote:** answers grouped by question, with "very disappointed" first.
+- **Export CSV:** one row per tester. Answers starting with `=`, `+`, `-` or `@` are prefixed with `'` so spreadsheets don't run them as formulas, and cells with commas, semicolons or quotes are quoted.
+- **Show sample data:** ten made-up testers, clearly labelled, for demos before real data arrives.
 
 ---
 
@@ -150,6 +215,7 @@ Every feature is free. `src/features/purchase/futurePurchase.ts` is a commented 
   - The server route: streaming, refusal, unsafe reply, 503 without key, size cap, bad input, rate limit and proxy trust.
   - Reminders: days, next occurrences, delivery mode.
   - Pattern learning, milestones, moderation, badges, backup, weekly drafts.
+- **Test mode (`tests/testmode.test.ts`):** summary privacy with canaries, nothing counted before consent, open/step/journal/coach counters, streaks, survey timing (day 7, once only, retakes), backup round trip including test progress, and dashboard maths (4 of 10 is 40%, an empty dataset doesn't crash, pasted text parsing, CSV escaping).
 - **End to end (Playwright, mobile 390px and desktop 1440px):**
   - Under-16 block.
   - Onboarding with the guardrail blocking an extreme diet goal.
@@ -167,8 +233,14 @@ Every feature is free. `src/features/purchase/futurePurchase.ts` is a commented 
 |---|---|
 | `frontend-design` | Visual direction, type and palette choices, and copy rules for every screen |
 | `impeccable` | Project context, PRODUCT.md, the design contract, the craft floor and app-screen mode rules. Also the design detector, a fresh-context **finish reviewer** (two review rounds, eight fixes) and the **documenter** that wrote DESIGN.md. Its direction roll (concept seed) was skipped because the brief pinned the identity. |
+| `impeccable` (test mode round) | The design detector on every changed screen (one off-scale radius, fixed), a fresh-context finish review (seven fixes applied: the Welcome ring no longer uses up Today's sunrise, no kicker labels, orange kept for progress only, band colour only on Today and Welcome, Figtree on the journal lock, day-7 card placement, radius tokens everywhere), and the documenter, which updated DESIGN.md |
 | `claude-api` | Model ID, streaming API, refusal-fallback parameters and error handling for `/api/coach`, taken from the skill's docs, not memory |
-| `security-review` | Review of the encryption, privacy and server changes. No vulnerabilities at the reporting bar; two hardening notes applied (trusted-proxy rate limiting, localhost binding). |
+| `security-review` | Review of the encryption, privacy and server changes. No vulnerabilities at the reporting bar; two hardening notes applied (trusted-proxy rate limiting, localhost binding). Run again on test mode: the stats module, summary builder, dashboard parsing and CSV export, the dev clock and the service-worker change. |
+| `emil-design-eng`, `animate` | Motion decisions: one session load entrance (the sunrise), the about-400ms goal-completion moment, 160ms tab crossfade, 280ms sheets, transitions rather than keyframes for anything tapped twice, reduced motion keeps fades and drops movement |
+| `mobile-native` | Phone platform details: tap delay, long-press selection on controls only, overscroll, safe areas, one theme colour per scheme, 16px inputs |
+| `dataviz` | The results dashboard: form choice (hero figure, meter with benchmark, tall segmented bar, emphasis comparison), and the chart colours, checked with its palette validator in light and dark |
+
+The screenshot review loop (390, 768 and 1280px, light and dark, for every screen) used Playwright scripts. Before and after shots are in `.impeccable/review/` (gitignored).
 
 Requested but not installed: `webapp-testing` (instead: Playwright, installed as a dev dependency, for end-to-end tests and screenshots, plus click-throughs in the built-in browser pane) and `product-self-knowledge` (`claude-api` covered the API facts).
 

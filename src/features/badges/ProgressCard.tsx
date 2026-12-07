@@ -46,7 +46,7 @@ export function ProgressCard() {
       <h2 className="mt-6 mb-3 font-display text-lg font-semibold">Badges <span className="text-sm font-normal text-muted">{badges.filter((b) => b.earned).length} of {badges.length}</span></h2>
       <ul className="grid grid-cols-2 gap-2">
         {badges.map((b) => (
-          <li key={b.id} className={cx('rounded-[18px] p-3.5 ring-1', b.earned ? 'bg-surface ring-line' : 'bg-transparent ring-line/70')}>
+          <li key={b.id} className={cx('rounded-card p-3.5 ring-1', b.earned ? 'bg-surface ring-line' : 'bg-transparent ring-line/70')}>
             <p className={cx('flex items-center gap-1.5 font-medium', !b.earned && 'text-muted')}>
               {b.earned && <IconCheck width={16} height={16} className="text-accent-text" />}{b.title}
             </p>

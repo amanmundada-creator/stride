@@ -34,7 +34,7 @@ export function ReminderBanners() {
         if (!r) return null
         const copy = copyFor(r)
         return (
-          <div key={f.id} role="status" className="fade-in flex items-center gap-3 rounded-2xl bg-accent-soft py-2 pr-1 pl-4 text-ink">
+          <div key={f.id} role="status" className="fade-in flex items-center gap-3 rounded-control bg-accent-soft py-2 pr-1 pl-4 text-ink">
             <IconBell className="shrink-0 text-accent-text" />
             <Link to={copy.to} className="min-w-0 flex-1 py-1" onClick={() => db.reminderFires.update(f.id, { dismissed: true })}>
               <p className="font-medium">{copy.title}</p>

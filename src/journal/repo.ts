@@ -5,6 +5,7 @@ import type { DateKey } from '../shared/types'
 import { decryptText, encryptText } from './crypto'
 import { keyStore } from './keyStore'
 import type { JournalContent, JournalEntry, JournalRecord } from './types'
+import { recordJournalSave } from '../features/testmode/testStats'
 
 function requireKey(): CryptoKey {
   const k = keyStore.get()
@@ -25,6 +26,8 @@ export async function saveEntry(date: DateKey, content: JournalContent, id?: str
     ciphertext: sealed.ciphertext,
   }
   await db.journalEntries.put(rec)
+  // Test mode counts that a day has an entry. Only the date is passed: never the content.
+  await recordJournalSave(date)
   return rec.id
 }
 

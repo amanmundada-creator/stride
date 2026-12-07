@@ -208,7 +208,8 @@ export async function seedDemo(iterations?: number) {
   }
 
   await db.transaction('rw', db.tables, async () => {
-    await Promise.all(db.tables.map((t) => t.clear()))
+    // Test mode's consent and counts survive switching to demo data (demo rows are never counted).
+    await Promise.all(db.tables.filter((t) => t.name !== 'testStats').map((t) => t.clear()))
     await db.profile.put(profile)
     await db.yearlyGoals.bulkAdd(goals)
     await db.milestones.bulkAdd(milestones)

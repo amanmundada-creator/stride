@@ -12,7 +12,8 @@ export function getThemePref(): ThemePref {
 export function applyTheme(pref = getThemePref()) {
   const dark = pref === 'dark' || (pref === 'system' && !!mq?.matches)
   document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#100c1c' : '#fffcf8')
+  // The status bar matches the dawn band at the top of Today, in the theme the student picked.
+  document.querySelectorAll('meta[name=theme-color]').forEach((m) => m.setAttribute('content', dark ? '#1e1145' : '#2a1670'))
 }
 
 export function setThemePref(pref: ThemePref) {

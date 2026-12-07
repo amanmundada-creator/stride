@@ -35,7 +35,7 @@ function Reflection({ wk }: { wk: string }) {
     void loadReview(wk).then((r) => { if (r) { setWorked(r.worked); setChange(r.change); setSaved(true) } })
   }, [wk, unlocked])
   if (!unlocked) return <div className="space-y-4"><PrivateHeader /><p className="text-muted">Your reflections are encrypted like your journal. Unlock to write.</p><UnlockForm compact /></div>
-  const area = 'w-full resize-none rounded-[20px] bg-quiet p-4 font-journal text-[18px] leading-relaxed ring-1 ring-line focus:outline-none focus:ring-2 focus:ring-line'
+  const area = 'w-full resize-none rounded-card bg-quiet p-4 font-journal text-lg leading-relaxed ring-1 ring-line focus:outline-none focus:ring-2 focus:ring-line'
   return (
     <form className="space-y-4" onSubmit={async (e) => { e.preventDefault(); await saveReview(wk, { worked: worked.trim(), change: change.trim() }); setSaved(true); toast('Review saved', 'Encrypted on this device') }}>
       <PrivateHeader />
@@ -57,7 +57,7 @@ function PatternsPanel() {
   return (
     <section className="mt-8" aria-labelledby="patterns-h">
       <h2 id="patterns-h" className="font-display text-xl font-semibold">Patterns from the last 4 weeks</h2>
-      <ul data-list className="mt-3 divide-y divide-line overflow-hidden rounded-[22px] bg-surface ring-1 ring-line">
+      <ul data-list className="mt-3 divide-y divide-line overflow-hidden rounded-card bg-surface ring-1 ring-line">
         {insights.map((p) => (
           <li key={p.kind} className="px-5 py-4">
             <p className="font-medium">{p.text}</p>
@@ -103,7 +103,7 @@ export function WeeklyReview() {
           <p className="mt-1 text-sm text-muted">{stats.best ? `Best day: ${formatLong(stats.best[0])}, with ${stats.best[1]} done.` : 'No steps finished yet this week, and that’s okay. Next week is a fresh start.'}</p>
           <ul className="mt-4 space-y-2 border-t border-line pt-4">
             {stats.perGoal.map(({ g, done, planned }) => (
-              <li key={g.id} className="flex justify-between gap-3 text-[15px]"><span className="min-w-0 truncate">{g.title}</span><span className="tnum shrink-0 text-muted">{done} of {planned}</span></li>
+              <li key={g.id} className="flex justify-between gap-3 text-base"><span className="min-w-0 truncate">{g.title}</span><span className="tnum shrink-0 text-muted">{done} of {planned}</span></li>
             ))}
           </ul>
         </Card>
@@ -133,7 +133,7 @@ export function WeeklyReview() {
           <>
             <ul className="mt-4 space-y-3">
               {draft.map((d) => (
-                <li key={d.date} className="rounded-[20px] bg-surface p-4 ring-1 ring-line">
+                <li key={d.date} className="rounded-card bg-surface p-4 ring-1 ring-line">
                   <p className="text-sm font-medium text-muted">{formatLong(d.date)}</p>
                   <ul className="mt-2 space-y-1">
                     {d.items.map((it, j) => (
@@ -176,7 +176,7 @@ export function SundayCard() {
   const reviewed = useLiveQuery(() => db.weeklyReviews.get(weekKey(today)), [today])
   if (fromKey(today).getDay() !== 0 || reviewed) return null
   return (
-    <Link to="/weekly" className="mt-3 flex items-center justify-between rounded-[20px] bg-accent-soft p-5 hoverable">
+    <Link to="/weekly" className="mt-3 flex items-center justify-between rounded-card bg-accent-soft p-5 hoverable">
       <span><span className="block font-medium">It&rsquo;s Sunday: weekly review</span><span className="text-sm text-muted">Look back, then draft next week</span></span>
     </Link>
   )

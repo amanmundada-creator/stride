@@ -1,4 +1,8 @@
-import { Navigate, createBrowserRouter } from 'react-router'
+import { Navigate, Outlet, createBrowserRouter } from 'react-router'
+import { TestModeGate } from '../features/testmode/TestModeGate'
+import { SurveyScreen } from '../features/testmode/SurveyScreen'
+import { ShareScreen } from '../features/testmode/ShareScreen'
+import { DevClock } from './DevClock'
 import { FlowLayout, RequireProfile, TabLayout } from './AppLayout'
 import { Onboarding } from '../features/onboarding/Onboarding'
 import { Today } from '../features/today/Today'
@@ -15,7 +19,9 @@ import { WeeklyReview } from '../features/weekly/WeeklyReview'
 import { CommunityHome, PartnerScreen, RoomScreen } from '../features/community/CommunityScreens'
 import { ResourcesLibrary } from '../features/resources/ResourcesScreen'
 
-export const router = createBrowserRouter([
+export const router = createBrowserRouter([{
+  element: <TestModeGate><Outlet />{DevClock && <DevClock />}</TestModeGate>,
+  children: [
   { path: '/welcome', element: <Onboarding /> },
   {
     element: <RequireProfile />,
@@ -48,8 +54,11 @@ export const router = createBrowserRouter([
           { path: 'together/partner', element: <PartnerScreen /> },
           { path: 'together/rooms/:id', element: <RoomScreen /> },
           { path: 'resources', element: <ResourcesLibrary /> },
+          { path: 'test/survey', element: <SurveyScreen /> },
+          { path: 'test/share', element: <ShareScreen /> },
         ],
       },
     ],
   },
-], { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' })
+  ],
+}], { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' })

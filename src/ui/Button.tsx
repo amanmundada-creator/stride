@@ -16,7 +16,7 @@ export function Button({ variant = 'primary', block, className, ...rest }: Butto
       type="button"
       {...rest}
       className={cx(
-        'inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl px-5 text-[16px] transition-[transform,background-color,filter] duration-150 ease-out active:scale-[0.98] disabled:opacity-45 disabled:active:scale-100',
+        'inline-flex min-h-13 items-center justify-center gap-2 rounded-control px-5 text-base transition-[transform,background-color,filter] duration-150 ease-out active:scale-[0.98] disabled:opacity-45 disabled:active:scale-100',
         styles[variant],
         block && 'w-full',
         className,

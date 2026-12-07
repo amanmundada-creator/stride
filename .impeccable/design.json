@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T16:06:34+00:00",
+  "generatedAt": "2026-12-07T09:55:02+00:00",
   "title": "Design System: Stride",
   "extensions": {
     "colorMeta": {
@@ -635,99 +635,299 @@
           "#eeecfe"
         ],
         "theme": "dark"
+      },
+      "chart-very": {
+        "role": "tertiary",
+        "displayName": "Dashboard Very (ordinal strongest)",
+        "canonical": "#3b1fb8",
+        "tonalRamp": [
+          "#150b41",
+          "#241371",
+          "#341ba1",
+          "#4323d2",
+          "#674ce1",
+          "#907ce9",
+          "#bcb0f2",
+          "#ece9fb"
+        ]
+      },
+      "chart-somewhat": {
+        "role": "tertiary",
+        "displayName": "Dashboard Somewhat (ordinal middle)",
+        "canonical": "#7a5cf0",
+        "tonalRamp": [
+          "#130646",
+          "#220b79",
+          "#3010ad",
+          "#3e15e0",
+          "#6340ed",
+          "#8d73f2",
+          "#baabf7",
+          "#ece8fd"
+        ]
+      },
+      "chart-not": {
+        "role": "tertiary",
+        "displayName": "Dashboard Not (ordinal lightest)",
+        "canonical": "#b3a2f7",
+        "tonalRamp": [
+          "#130646",
+          "#210b7a",
+          "#2f0fae",
+          "#3d13e1",
+          "#623eee",
+          "#8c72f3",
+          "#baaaf8",
+          "#ece8fd"
+        ]
+      },
+      "chart-compare-other": {
+        "role": "neutral",
+        "displayName": "Dashboard Comparison Grey",
+        "canonical": "#b9b3c6",
+        "tonalRamp": [
+          "#24212c",
+          "#3f394c",
+          "#59516c",
+          "#74698c",
+          "#9188a5",
+          "#aea8bd",
+          "#cfcbd8",
+          "#f2f0f4"
+        ]
+      },
+      "chart-good": {
+        "role": "tertiary",
+        "displayName": "Dashboard Benchmark Met",
+        "canonical": "#1f7a4d",
+        "tonalRamp": [
+          "#0f3d27",
+          "#1b6a43",
+          "#26965f",
+          "#32c37b",
+          "#58d597",
+          "#85e0b3",
+          "#b6ecd1",
+          "#ebfaf2"
+        ]
+      },
+      "dark-chart-very": {
+        "role": "tertiary",
+        "displayName": "Dashboard Very (dark)",
+        "canonical": "#d6cbff",
+        "tonalRamp": [
+          "#10004c",
+          "#1c0085",
+          "#2800bd",
+          "#3400f5",
+          "#5a2eff",
+          "#8666ff",
+          "#b7a3ff",
+          "#ebe5ff"
+        ]
+      },
+      "dark-chart-somewhat": {
+        "role": "tertiary",
+        "displayName": "Dashboard Somewhat (dark)",
+        "canonical": "#9f86ff",
+        "tonalRamp": [
+          "#10004c",
+          "#1b0085",
+          "#2700bd",
+          "#3300f5",
+          "#592eff",
+          "#8666ff",
+          "#b6a3ff",
+          "#ebe5ff"
+        ]
+      },
+      "dark-chart-not": {
+        "role": "tertiary",
+        "displayName": "Dashboard Not (dark)",
+        "canonical": "#6a4ae8",
+        "tonalRamp": [
+          "#150944",
+          "#240f76",
+          "#3315a7",
+          "#421cd9",
+          "#6645e7",
+          "#8f77ee",
+          "#bcaef5",
+          "#ece8fc"
+        ]
+      },
+      "dark-chart-compare-other": {
+        "role": "neutral",
+        "displayName": "Dashboard Comparison Grey (dark)",
+        "canonical": "#5a5270",
+        "tonalRamp": [
+          "#23202c",
+          "#3e384d",
+          "#58506d",
+          "#72678d",
+          "#8f86a7",
+          "#ada7be",
+          "#cecad8",
+          "#f1f0f4"
+        ]
+      },
+      "dark-chart-good": {
+        "role": "tertiary",
+        "displayName": "Dashboard Benchmark Met (dark)",
+        "canonical": "#5fd39a",
+        "tonalRamp": [
+          "#113c27",
+          "#1d6843",
+          "#29945f",
+          "#35c07c",
+          "#5bd297",
+          "#87deb3",
+          "#b7ebd2",
+          "#ebfaf2"
+        ]
       }
     },
     "typographyMeta": {
+      "hero": {
+        "displayName": "Hero",
+        "purpose": "The Welcome headline in the band only. 44/50, 56/60 at lg."
+      },
       "display": {
         "displayName": "Display",
-        "purpose": "The Today greeting in the dawn band only."
+        "purpose": "The Today greeting in the dawn band only. 34/40, 44/50 at lg."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Screen titles."
+        "purpose": "Screen titles, 34/40."
+      },
+      "headline-sm": {
+        "displayName": "Headline small",
+        "purpose": "Secondary page headings and phone-size survey questions, 28/34."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Section headings and goal names in lists."
+        "purpose": "Section headings, goal names, sheet titles, rail wordmark, 23/30."
+      },
+      "title-sm": {
+        "displayName": "Title small",
+        "purpose": "TopBar, Welcome mark, Day-7 card, 19/26."
       },
       "numeral": {
         "displayName": "Numeral",
-        "purpose": "Band streak, ring count, stepper values, percentages; always tabular."
+        "purpose": "Streak, ring count, stepper, tester ID, percentages; always tabular."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Default UI text."
+        "purpose": "Default UI text, 16/24; goal row titles at 500."
       },
-      "body-row": {
-        "displayName": "Body Row",
-        "purpose": "Goal row titles."
+      "body-lg": {
+        "displayName": "Body large",
+        "purpose": "Intro lines under a headline, 19/26."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Field labels, legends, sublines."
+        "purpose": "Field labels, legends, sublines, segmented tabs, 14/20."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Pills, tags, tab labels, fine print, 12/16."
       },
       "journal": {
         "displayName": "Journal",
-        "purpose": "Private entry text on the quiet ground."
+        "purpose": "Private entry text on the quiet ground; Figtree only."
       }
     },
     "shadows": [
       {
-        "name": "floating-toast",
-        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
-        "purpose": "Inverted toast floating above the page."
+        "name": "shadow-float",
+        "value": "0 1px 2px rgb(42 22 112 / 0.06), 0 12px 32px -8px rgb(42 22 112 / 0.22)",
+        "purpose": "Only on floating elements: toast, sheets/dialogs, the md floating pill tab bar, the dashboard chart tooltip."
+      },
+      {
+        "name": "segment-lift",
+        "value": "0 1px 2px rgb(42 22 112 / 0.08)",
+        "purpose": "Selected segment in segmented tabs, with a line ring."
       },
       {
         "name": "toggle-thumb",
         "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
-        "purpose": "Lift on the switch knob."
+        "purpose": "Lift on the switch knob (Tailwind shadow-sm)."
+      },
+      {
+        "name": "sheet-backdrop",
+        "value": "rgb(16 12 28 / 0.45)",
+        "purpose": "Backdrop behind open sheets, fading in."
       }
     ],
     "motion": [
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.23, 1, 0.32, 1)",
-        "purpose": "Default easing for all state transitions."
+        "purpose": "Default easing for UI transitions."
       },
       {
-        "name": "sunrise-sun",
-        "value": "transform 1100ms cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "The sun climbing in the SunriseRing; the one load sequence."
+        "name": "ease-drawer",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Bottom sheet entry on phones."
       },
       {
-        "name": "sunrise-arc",
-        "value": "stroke-dashoffset 900ms cubic-bezier(0.23, 1, 0.32, 1)",
-        "purpose": "Ring arc fill."
+        "name": "sunrise-entrance",
+        "value": "sun transform 1100ms cubic-bezier(0.16, 1, 0.3, 1); arc 900ms ease-out",
+        "purpose": "The one load entrance, first Today paint per browser session. Decorative rings never play or consume it."
       },
       {
-        "name": "check-fill",
-        "value": "background-color 180ms; check path 260ms after 60ms",
-        "purpose": "The goal check, the one authored interaction."
+        "name": "ring-answer",
+        "value": "arc stroke-dashoffset 400ms; sun transform 420ms; ease-out",
+        "purpose": "Ring and sun advancing after a tap."
+      },
+      {
+        "name": "goal-check",
+        "value": "check box 160ms; check path 240ms after 60ms; row tint 300ms; count tick 220ms; vibrate 12ms",
+        "purpose": "Completing a step, about 400ms, all transitions so double-taps retarget."
       },
       {
         "name": "press",
-        "value": "scale(0.98) 150ms; check circle scale(0.92)",
-        "purpose": "Tactile press on buttons and goal rows."
+        "value": "buttons scale(0.98) 150ms; .press scale(0.97) 140ms; check circle scale(0.9)",
+        "purpose": "Tactile press."
+      },
+      {
+        "name": "route-fade",
+        "value": "opacity 160ms ease-out",
+        "purpose": "Tab change crossfade, keyed by tab."
       },
       {
         "name": "toast-in",
-        "value": "280ms translateY(12px) to 0",
-        "purpose": "Toast entry."
+        "value": "240ms translateY(12px) to 0, ease-out",
+        "purpose": "Toast entry; clears after 3.2s."
+      },
+      {
+        "name": "fade-in",
+        "value": "200ms translateY(4px) to 0, ease-out",
+        "purpose": "Something appearing because of a tap."
+      },
+      {
+        "name": "sheet",
+        "value": "phone: translateY(100%) to 0, 280ms ease-drawer in, 200ms out; md: translateY(16px) scale(0.98) to none, 240ms in",
+        "purpose": "Sheets and dialogs."
       },
       {
         "name": "reduced-motion",
-        "value": "all durations 1ms",
-        "purpose": "prefers-reduced-motion collapses every transition and animation."
+        "value": "keep fades and colour, drop movement",
+        "purpose": "Count tick, fade-in and toast become plain fades; sun, arc and check path collapse to 1ms; sheets fade without sliding; press scales off."
       }
     ],
     "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px"
+      },
       {
         "name": "lg",
         "value": "1024px"
       }
     ],
     "focus": {
-      "value": "2px solid var(--accent-text); offset 3px; radius 10px",
+      "value": "2px solid var(--accent-text); offset 3px; radius var(--radius-control) 12px",
       "inList": "offset -3px",
       "onBand": "outline-color var(--band-ink)"
     },
@@ -751,13 +951,81 @@
         "--horizon": "rgb(255 246 236 / 0.55)",
         "--ring-ink": "var(--band-ink)",
         "--ring-muted": "var(--band-muted)"
+      },
+      "skyByHour": {
+        "dawn (5-10)": [
+          "#3b2496",
+          "#e0707a"
+        ],
+        "day (10-17)": [
+          "#5b45d9",
+          "#d8664f"
+        ],
+        "dusk (17-20)": [
+          "#2a1670",
+          "#f0603f"
+        ],
+        "night (20-5)": [
+          "#0f0930",
+          "#33207f",
+          "plus 7 fixed #fff6ec stars"
+        ]
       }
     },
     "sizes": {
-      "ring-mobile": "168px",
-      "ring-desktop": "232px",
-      "ring-welcome": "132px",
-      "rail": "240px"
+      "ring-phone": "168px",
+      "ring-md": "200px",
+      "ring-lg": "232px",
+      "ring-welcome": "148px / 220px md / 280px lg",
+      "rail": "240px",
+      "tab-bar-floating": "560px",
+      "sheet-max": "560px",
+      "content": "480px / 760px md / 1120px lg",
+      "flow": "480px / 640px md / 720px lg",
+      "dashboard": "1200px"
+    },
+    "typeScale": [
+      {
+        "size": "12px",
+        "lineHeight": "16px"
+      },
+      {
+        "size": "14px",
+        "lineHeight": "20px"
+      },
+      {
+        "size": "16px",
+        "lineHeight": "24px"
+      },
+      {
+        "size": "19px",
+        "lineHeight": "26px"
+      },
+      {
+        "size": "23px",
+        "lineHeight": "30px"
+      },
+      {
+        "size": "28px",
+        "lineHeight": "34px"
+      },
+      {
+        "size": "34px",
+        "lineHeight": "40px"
+      },
+      {
+        "size": "44px",
+        "lineHeight": "50px"
+      },
+      {
+        "size": "56px",
+        "lineHeight": "60px"
+      }
+    ],
+    "icons": {
+      "set": "Lucide",
+      "strokeWidth": 1.75,
+      "module": "src/ui/icons.tsx"
     }
   },
   "components": [
@@ -767,7 +1035,7 @@
       "refersTo": "button-primary",
       "description": "The main action on a screen; violet, 52px, gently rounded.",
       "html": "<button class=\"ds-btn-primary\">Save goal</button>",
-      "css": ".ds-btn-primary{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border:0;border-radius:16px;background:var(--accent,#6236ff);color:var(--accent-ink,#fff);font-size:16px;font-weight:600;transition:transform 150ms cubic-bezier(0.23,1,0.32,1),filter 150ms;cursor:pointer}.ds-btn-primary:active{transform:scale(.98);filter:brightness(.95)}.ds-btn-primary:focus-visible{outline:2px solid var(--accent-text,#5126f0);outline-offset:3px}"
+      "css": ".ds-btn-primary{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border:0;border-radius:12px;background:var(--accent,#6236ff);color:var(--accent-ink,#fff);font-size:16px;font-weight:600;transition:transform 150ms cubic-bezier(0.23,1,0.32,1),filter 150ms;cursor:pointer}.ds-btn-primary:active{transform:scale(.98);filter:brightness(.95)}.ds-btn-primary:focus-visible{outline:2px solid var(--accent-text,#5126f0);outline-offset:3px}"
     },
     {
       "name": "Secondary Button",
@@ -775,7 +1043,7 @@
       "refersTo": "button-secondary",
       "description": "Lower-emphasis action on a surface-2 fill.",
       "html": "<button class=\"ds-btn-secondary\">Not now</button>",
-      "css": ".ds-btn-secondary{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border:0;border-radius:16px;background:var(--surface-2,#f4eff9);color:var(--ink,#1a1430);font-size:16px;font-weight:500;transition:transform 150ms cubic-bezier(0.23,1,0.32,1),background-color 150ms;cursor:pointer}.ds-btn-secondary:hover{background:var(--line,#ebe4f0)}.ds-btn-secondary:active{transform:scale(.98)}.ds-btn-secondary:focus-visible{outline:2px solid var(--accent-text,#5126f0);outline-offset:3px}"
+      "css": ".ds-btn-secondary{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border:0;border-radius:12px;background:var(--surface-2,#f4eff9);color:var(--ink,#1a1430);font-size:16px;font-weight:500;transition:transform 150ms cubic-bezier(0.23,1,0.32,1),background-color 150ms;cursor:pointer}.ds-btn-secondary:hover{background:var(--line,#ebe4f0)}.ds-btn-secondary:active{transform:scale(.98)}.ds-btn-secondary:focus-visible{outline:2px solid var(--accent-text,#5126f0);outline-offset:3px}"
     },
     {
       "name": "Text Field",
@@ -783,15 +1051,15 @@
       "refersTo": "input-field",
       "description": "56px field with a 1px line ring that thickens to violet on focus.",
       "html": "<label class=\"ds-field\"><span>Goal name</span><input placeholder=\"Run 5K without stopping\"></label>",
-      "css": ".ds-field{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:block;color:var(--ink,#1a1430)}.ds-field span{display:block;margin-bottom:8px;font-size:14px;font-weight:500}.ds-field input{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;width:100%;height:56px;padding:0 16px;border:0;border-radius:16px;background:var(--surface,#fff);color:inherit;font-size:16px;box-shadow:0 0 0 1px var(--line,#ebe4f0);outline:none}.ds-field input::placeholder{color:var(--muted,#5d566b);opacity:.7}.ds-field input:focus{box-shadow:0 0 0 2px var(--accent,#6236ff)}"
+      "css": ".ds-field{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:block;color:var(--ink,#1a1430)}.ds-field span{display:block;margin-bottom:8px;font-size:14px;font-weight:500}.ds-field input{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;width:100%;height:56px;padding:0 16px;border:0;border-radius:12px;background:var(--surface,#fff);color:inherit;font-size:16px;box-shadow:0 0 0 1px var(--line,#ebe4f0);outline:none}.ds-field input::placeholder{color:var(--muted,#5d566b);opacity:.7}.ds-field input:focus{box-shadow:0 0 0 2px var(--accent,#6236ff)}"
     },
     {
       "name": "Goal List",
       "kind": "card",
       "refersTo": "list-row",
-      "description": "Today's three: flat rows divided inside one 22px panel; the check is the one authored moment.",
+      "description": "Today's three: 76px goal rows in one 20px card; done rows warm to sun-soft and mute their title.",
       "html": "<ul class=\"ds-list\"><li><button class=\"ds-row\" data-done=\"true\"><span class=\"ds-check\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M5 12.5l4.5 4.5L19 7.5\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span><b>Chemistry: revise p-block</b><small>Score 90%+ in Class 12 boards</small></span></button></li><li><button class=\"ds-row\"><span class=\"ds-check\"></span><span><b>Physics numericals, 45 min</b><small>Score 90%+ in Class 12 boards</small></span></button></li></ul>",
-      "css": ".ds-list{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;list-style:none;margin:0;padding:0;overflow:hidden;border-radius:22px;background:var(--surface,#fff);box-shadow:0 0 0 1px var(--line,#ebe4f0)}.ds-list li+li{border-top:1px solid var(--line,#ebe4f0)}.ds-row{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;gap:16px;width:100%;min-height:76px;padding:12px 16px;border:0;background:transparent;color:var(--ink,#1a1430);text-align:left;cursor:pointer}.ds-row:hover{background:var(--surface-2,#f4eff9)}.ds-row:focus-visible{outline:2px solid var(--accent-text,#5126f0);outline-offset:-3px}.ds-row b{display:block;font-size:17px;font-weight:500}.ds-row small{display:block;font-size:14px;color:var(--muted,#5d566b)}.ds-check{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--line,#ebe4f0);color:var(--accent-ink,#fff);transition:background-color 180ms cubic-bezier(0.23,1,0.32,1),border-color 180ms,transform 160ms}.ds-row:active .ds-check{transform:scale(.92)}.ds-row[data-done=true] .ds-check{background:var(--accent,#6236ff);border-color:var(--accent,#6236ff)}.ds-row[data-done=true] b{color:var(--muted,#5d566b);text-decoration:line-through}"
+      "css": ".ds-list{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;list-style:none;margin:0;padding:0;overflow:hidden;border-radius:20px;background:var(--surface,#fff);box-shadow:0 0 0 1px var(--line,#ebe4f0)}.ds-list li+li{border-top:1px solid var(--line,#ebe4f0)}.ds-row{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;gap:16px;width:100%;min-height:76px;padding:12px 16px;border:0;background:transparent;color:var(--ink,#1a1430);text-align:left;cursor:pointer}.ds-row:hover{background:var(--surface-2,#f4eff9)}.ds-row:focus-visible{outline:2px solid var(--accent-text,#5126f0);outline-offset:-3px}.ds-row b{display:block;font-size:16px;line-height:24px;font-weight:500}.ds-row small{display:block;font-size:14px;color:var(--muted,#5d566b)}.ds-check{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--line,#ebe4f0);color:var(--accent-ink,#fff);transition:background-color 160ms cubic-bezier(0.23,1,0.32,1),border-color 160ms,transform 160ms}.ds-row{transition:background-color 300ms cubic-bezier(0.23,1,0.32,1)}.ds-row[data-done=true]{background:color-mix(in oklab,var(--sun-soft,#ffe6d4) 55%,var(--surface,#fff))}.ds-row:active .ds-check{transform:scale(.9)}.ds-row[data-done=true] .ds-check{background:var(--accent,#6236ff);border-color:var(--accent,#6236ff)}.ds-row[data-done=true] b{color:var(--muted,#5d566b)}"
     },
     {
       "name": "Dawn Band",
@@ -799,7 +1067,7 @@
       "refersTo": "dawn-band",
       "description": "Signature: Today's one colour moment. Deep violet band with greeting, streak and the sunrise ring on its band palette; full bleed with 32px bottom corners on mobile, a 32px-rounded block at lg.",
       "html": "<header class=\"ds-band\"><div><p class=\"ds-band-date\">Friday, 4 December</p><h1>Good evening, Aarav</h1><p class=\"ds-streak\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1 2.6 2 3 0-3 0-5.5.5-8z\"/></svg><span>24</span> days</p><p class=\"ds-band-msg\">24 days, your longest yet. Nice and steady.</p><button class=\"ds-band-pill\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z\"/></svg>Rest day ready</button></div><div class=\"ds-sunring\" role=\"img\" aria-label=\"1 of 3 steps done today\" style=\"width:168px;height:168px\"><svg width=\"168\" height=\"168\" viewBox=\"0 0 168 168\"><defs><linearGradient id=\"dsbarc\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"168\" x2=\"168\" y2=\"0\" gradientTransform=\"rotate(-135 84 84)\"><stop offset=\"0\" stop-color=\"var(--ring-arc-start)\"/><stop offset=\"1\" stop-color=\"var(--ring-arc-end)\"/></linearGradient><linearGradient id=\"dsbsky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"var(--sky-top)\"/><stop offset=\"1\" stop-color=\"var(--sky-bottom)\"/></linearGradient><clipPath id=\"dsbabove\"><rect width=\"168\" height=\"100.8\"/></clipPath></defs><circle cx=\"84\" cy=\"84\" r=\"80.2\" fill=\"none\" stroke=\"var(--ring-track)\" stroke-width=\"7.6\"/><circle class=\"ds-arc\" cx=\"84\" cy=\"84\" r=\"80.2\" fill=\"none\" stroke=\"url(#dsbarc)\" stroke-width=\"7.6\" stroke-linecap=\"round\" stroke-dasharray=\"504\" stroke-dashoffset=\"336\" transform=\"rotate(135 84 84)\"/><circle cx=\"84\" cy=\"84\" r=\"69.7\" fill=\"url(#dsbsky)\"/><g clip-path=\"url(#dsbabove)\"><circle class=\"ds-sun\" cx=\"84\" cy=\"95.9\" r=\"21.8\" fill=\"var(--sun,#ff8a3d)\"/></g><line x1=\"26.8\" x2=\"141.2\" y1=\"100.8\" y2=\"100.8\" stroke=\"var(--horizon)\" stroke-width=\"1.7\" stroke-linecap=\"round\"/></svg><span class=\"ds-count\" style=\"top:106.7px;font-size:25.2px\">1<small style=\"font-size:15.1px\">/3</small></span></div></header>",
-      "css": ".ds-band{--ring-track:rgb(255 255 255 / .14);--ring-arc-start:#ff8a3d;--ring-arc-end:#c7b8ff;--sky-top:#3b2496;--sky-bottom:#e0707a;--horizon:rgb(255 246 236 / .55);--ring-ink:var(--band-ink,#fff6ec);--ring-muted:var(--band-muted,#c9bdf2);font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:48px;padding:40px 48px;border-radius:32px;background:var(--band,#2a1670);color:var(--band-ink,#fff6ec)}.ds-band h1{font-family:'Bricolage Grotesque Variable',ui-sans-serif,system-ui,sans-serif;margin:0;font-size:32px;font-weight:600;line-height:1.25;letter-spacing:-0.015em}.ds-band-date{margin:0;font-size:14px;color:var(--band-muted,#c9bdf2)}.ds-streak{font-family:'Bricolage Grotesque Variable',ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;gap:6px;margin:24px 0 0;font-size:24px;font-weight:600}.ds-streak svg{color:var(--band-sun-text,#ffb27a)}.ds-streak span{font-variant-numeric:tabular-nums}.ds-band-msg{margin:6px 0 0;max-width:34ch;font-size:15px;line-height:1.375;color:var(--band-muted,#c9bdf2)}.ds-band-pill{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:6px 12px;border:0;border-radius:9999px;background:rgb(255 255 255 / .12);color:var(--band-sun-text,#ffb27a);font-size:12px;font-weight:500}.ds-band :focus-visible{outline:2px solid var(--band-ink,#fff6ec);outline-offset:3px}.ds-sunring{position:relative;flex:none}.ds-sunring svg{display:block}.ds-arc{transition:stroke-dashoffset 900ms cubic-bezier(0.23,1,0.32,1)}.ds-sun{transition:transform 1100ms cubic-bezier(0.16,1,0.3,1)}.ds-sunring:hover .ds-sun{transform:translateY(-8px)}.ds-count{font-family:'Bricolage Grotesque Variable',ui-sans-serif,system-ui,sans-serif;position:absolute;left:0;right:0;text-align:center;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:var(--ring-ink)}.ds-count small{color:var(--ring-muted)}"
+      "css": ".ds-band{--ring-track:rgb(255 255 255 / .14);--ring-arc-start:#ff8a3d;--ring-arc-end:#c7b8ff;--sky-top:#3b2496;--sky-bottom:#e0707a;--horizon:rgb(255 246 236 / .55);--ring-ink:var(--band-ink,#fff6ec);--ring-muted:var(--band-muted,#c9bdf2);font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:48px;padding:40px 48px;border-radius:32px;background:var(--band,#2a1670);color:var(--band-ink,#fff6ec)}.ds-band h1{font-family:'Bricolage Grotesque Variable',ui-sans-serif,system-ui,sans-serif;margin:0;font-size:34px;font-weight:600;line-height:40px;letter-spacing:-0.015em}.ds-band-date{margin:0;font-size:14px;color:var(--band-muted,#c9bdf2)}.ds-streak{font-family:'Bricolage Grotesque Variable',ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;gap:6px;margin:28px 0 0;font-size:34px;font-weight:600}.ds-streak svg{color:var(--band-sun-text,#ffb27a)}.ds-streak span{font-variant-numeric:tabular-nums}.ds-band-msg{margin:6px 0 0;max-width:34ch;font-size:16px;line-height:1.375;color:var(--band-muted,#c9bdf2)}.ds-band-pill{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:6px 12px;border:0;border-radius:9999px;background:rgb(255 255 255 / .12);color:var(--band-sun-text,#ffb27a);font-size:12px;font-weight:500}.ds-band :focus-visible{outline:2px solid var(--band-ink,#fff6ec);outline-offset:3px}.ds-sunring{position:relative;flex:none}.ds-sunring svg{display:block}.ds-arc{transition:stroke-dashoffset 900ms cubic-bezier(0.23,1,0.32,1)}.ds-sun{transition:transform 1100ms cubic-bezier(0.16,1,0.3,1)}.ds-count{font-family:'Bricolage Grotesque Variable',ui-sans-serif,system-ui,sans-serif;position:absolute;left:0;right:0;text-align:center;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:var(--ring-ink)}.ds-count small{color:var(--ring-muted)}"
     },
     {
       "name": "Sunrise Ring (page)",
@@ -807,7 +1075,7 @@
       "refersTo": null,
       "description": "The ring on the plain page (welcome): its scoped variables default to the page palette; arc runs sun-arc to violet from the bottom-left.",
       "html": "<div class=\"ds-sunring ds-pagering\" role=\"img\" aria-label=\"1 of 3 steps done today\" style=\"width:132px;height:132px\"><svg width=\"132\" height=\"132\" viewBox=\"0 0 132 132\"><defs><linearGradient id=\"dsparc\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"132\" x2=\"132\" y2=\"0\" gradientTransform=\"rotate(-135 66 66)\"><stop offset=\"0\" stop-color=\"var(--ring-arc-start)\"/><stop offset=\"1\" stop-color=\"var(--ring-arc-end)\"/></linearGradient><linearGradient id=\"dspsky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"var(--sky-top)\"/><stop offset=\"1\" stop-color=\"var(--sky-bottom)\"/></linearGradient><clipPath id=\"dspabove\"><rect width=\"132\" height=\"79.2\"/></clipPath></defs><circle cx=\"66\" cy=\"66\" r=\"63\" fill=\"none\" stroke=\"var(--ring-track)\" stroke-width=\"6\"/><circle class=\"ds-arc\" cx=\"66\" cy=\"66\" r=\"63\" fill=\"none\" stroke=\"url(#dsparc)\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-dasharray=\"395.8\" stroke-dashoffset=\"263.9\" transform=\"rotate(135 66 66)\"/><circle cx=\"66\" cy=\"66\" r=\"54.7\" fill=\"url(#dspsky)\"/><g clip-path=\"url(#dspabove)\"><circle class=\"ds-sun\" cx=\"66\" cy=\"75.4\" r=\"17.2\" fill=\"var(--sun,#ff8a3d)\"/></g><line x1=\"21.1\" x2=\"110.9\" y1=\"79.2\" y2=\"79.2\" stroke=\"var(--horizon)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg><span class=\"ds-count\" style=\"top:83.8px;font-size:19.8px\">1<small style=\"font-size:11.9px\">/3</small></span></div>",
-      "css": ".ds-pagering{--ring-track:var(--surface-2,#f4eff9);--ring-arc-start:var(--sun-arc,#d95c12);--ring-arc-end:var(--accent,#6236ff);--sky-top:var(--accent-soft,#ede6ff);--sky-bottom:var(--sun-soft,#ffe6d4);--horizon:rgb(26 20 48 / .22);--ring-ink:var(--ink,#1a1430);--ring-muted:var(--muted,#5d566b)}.ds-sunring{position:relative;flex:none}.ds-sunring svg{display:block}.ds-arc{transition:stroke-dashoffset 900ms cubic-bezier(0.23,1,0.32,1)}.ds-sun{transition:transform 1100ms cubic-bezier(0.16,1,0.3,1)}.ds-sunring:hover .ds-sun{transform:translateY(-8px)}.ds-count{font-family:'Bricolage Grotesque Variable',ui-sans-serif,system-ui,sans-serif;position:absolute;left:0;right:0;text-align:center;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:var(--ring-ink)}.ds-count small{color:var(--ring-muted)}"
+      "css": ".ds-pagering{--ring-track:var(--surface-2,#f4eff9);--ring-arc-start:var(--sun-arc,#d95c12);--ring-arc-end:var(--accent,#6236ff);--sky-top:var(--accent-soft,#ede6ff);--sky-bottom:var(--sun-soft,#ffe6d4);--horizon:rgb(26 20 48 / .22);--ring-ink:var(--ink,#1a1430);--ring-muted:var(--muted,#5d566b)}.ds-sunring{position:relative;flex:none}.ds-sunring svg{display:block}.ds-arc{transition:stroke-dashoffset 400ms cubic-bezier(0.23,1,0.32,1)}.ds-sun{transition:transform 420ms cubic-bezier(0.23,1,0.32,1)}.ds-count{font-family:'Bricolage Grotesque Variable',ui-sans-serif,system-ui,sans-serif;position:absolute;left:0;right:0;text-align:center;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:var(--ring-ink)}.ds-count small{color:var(--ring-muted)}"
     },
     {
       "name": "Goal Progress Bar",
@@ -831,24 +1099,65 @@
       "refersTo": "nav-rail",
       "description": "Desktop navigation: a quiet surface column so the dawn band stays the one colour moment.",
       "html": "<nav class=\"ds-rail\"><div class=\"ds-brand\"><svg viewBox=\"0 0 32 32\" width=\"32\" height=\"32\"><clipPath id=\"dssm\"><rect width=\"32\" height=\"20\"/></clipPath><circle cx=\"16\" cy=\"21\" r=\"9\" fill=\"var(--sun,#ff8a3d)\" clip-path=\"url(#dssm)\"/><path d=\"M4 21h24\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>Stride</div><a class=\"ds-rail-item\" aria-current=\"page\" href=\"#\">Today</a><a class=\"ds-rail-item\" href=\"#\">Goals</a><a class=\"ds-rail-item\" href=\"#\">Journal</a><p class=\"ds-rail-foot\">Your journal stays on this device, locked with your passphrase.</p></nav>",
-      "css": ".ds-rail{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:flex;flex-direction:column;gap:4px;width:240px;padding:24px 16px;background:var(--surface,#fff);border-right:1px solid var(--line,#ebe4f0);color:var(--ink,#1a1430)}.ds-brand{font-family:'Bricolage Grotesque Variable',ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;gap:10px;padding:0 12px 32px;font-size:20px;font-weight:600;letter-spacing:-0.01em}.ds-rail-item{display:flex;align-items:center;height:48px;padding:0 12px;border-radius:16px;color:var(--muted,#5d566b);font-size:15px;font-weight:500;text-decoration:none;transition:background-color 150ms,color 150ms}.ds-rail-item:hover{background:var(--surface-2,#f4eff9);color:var(--ink,#1a1430)}.ds-rail-item[aria-current=page]{background:var(--accent-soft,#ede6ff);color:var(--accent-text,#5126f0)}.ds-rail-item:focus-visible{outline:2px solid var(--accent-text,#5126f0);outline-offset:3px;border-radius:10px}.ds-rail-foot{margin:32px 0 0;padding:0 12px;font-size:12px;line-height:1.625;color:var(--muted,#5d566b)}"
+      "css": ".ds-rail{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:flex;flex-direction:column;gap:4px;width:240px;padding:24px 16px;background:var(--surface,#fff);border-right:1px solid var(--line,#ebe4f0);color:var(--ink,#1a1430)}.ds-brand{font-family:'Bricolage Grotesque Variable',ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;gap:10px;padding:0 12px 32px;font-size:20px;font-weight:600;letter-spacing:-0.01em}.ds-rail-item{display:flex;align-items:center;height:48px;padding:0 12px;border-radius:12px;color:var(--muted,#5d566b);font-size:16px;font-weight:500;text-decoration:none;transition:background-color 150ms,color 150ms}.ds-rail-item:hover{background:var(--surface-2,#f4eff9);color:var(--ink,#1a1430)}.ds-rail-item[aria-current=page]{background:var(--accent-soft,#ede6ff);color:var(--accent-text,#5126f0)}.ds-rail-item:focus-visible{outline:2px solid var(--accent-text,#5126f0);outline-offset:3px;border-radius:12px}.ds-rail-foot{margin:32px 0 0;padding:0 12px;font-size:12px;line-height:1.625;color:var(--muted,#5d566b)}"
+    },
+    {
+      "name": "Segmented Tabs",
+      "kind": "chip",
+      "refersTo": "segmented-tabs",
+      "description": "Small exclusive choices (theme, lock time) as a radio group.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\" aria-label=\"Theme\"><button role=\"radio\" aria-checked=\"false\">System</button><button role=\"radio\" aria-checked=\"true\">Light</button><button role=\"radio\" aria-checked=\"false\">Dark</button></div>",
+      "css": ".ds-seg{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:12px;background:var(--surface-2,#f4eff9);max-width:360px}.ds-seg button{font-family:inherit;height:44px;border:0;border-radius:9px;background:transparent;color:var(--muted,#5d566b);font-size:14px;line-height:20px;font-weight:500;cursor:pointer;transition:color 150ms,background-color 150ms}.ds-seg button:hover{color:var(--ink,#1a1430)}.ds-seg button[aria-checked=true]{background:var(--surface,#fff);color:var(--ink,#1a1430);box-shadow:0 0 0 1px var(--line,#ebe4f0),0 1px 2px rgb(42 22 112 / .08)}.ds-seg button:focus-visible{outline:2px solid var(--accent-text,#5126f0);outline-offset:3px}"
+    },
+    {
+      "name": "Notice",
+      "kind": "card",
+      "refersTo": "notice",
+      "description": "Information to read (privacy note, reminder, guard advice): violet-soft, never orange.",
+      "html": "<div class=\"ds-notice\"><p><b>Only counts leave this phone.</b> Never your journal, goals or mood notes.</p></div>",
+      "css": ".ds-notice{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;max-width:420px;padding:20px;border-radius:20px;background:var(--accent-soft,#ede6ff);color:var(--ink,#1a1430);font-size:16px;line-height:24px}.ds-notice p{margin:0}"
+    },
+    {
+      "name": "Toast",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "Inverted floating confirmation; the float shadow is earned because it floats.",
+      "html": "<div class=\"ds-toast\"><p>This moved you 1% closer</p><small>Run a 5K &middot; step 12 of 108</small></div>",
+      "css": ".ds-toast{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:inline-block;padding:12px 20px;border-radius:12px;background:var(--ink,#1a1430);color:var(--bg,#fffcf8);box-shadow:var(--shadow-float,0 1px 2px rgb(42 22 112 / .06),0 12px 32px -8px rgb(42 22 112 / .22));animation:ds-toast-in 240ms cubic-bezier(0.23,1,0.32,1) both}.ds-toast p{margin:0;font-weight:500;font-size:16px;line-height:24px}.ds-toast small{display:block;font-size:14px;line-height:20px;opacity:.75}@keyframes ds-toast-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}"
+    },
+    {
+      "name": "Floating Tab Bar (md)",
+      "kind": "nav",
+      "refersTo": "nav-tab-bar-floating",
+      "description": "Tablet: the phone tab bar lifted into a 560px pill with the float shadow.",
+      "html": "<nav class=\"ds-tabbar\"><a aria-current=\"page\"><span><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/></svg></span>Today</a><a><span><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/></svg></span>Goals</a><a><span><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20\"/></svg></span>Journal</a></nav>",
+      "css": ".ds-tabbar{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:560px;padding:0 8px;border:1px solid var(--line,#ebe4f0);border-radius:9999px;background:color-mix(in srgb,var(--bg,#fffcf8) 92%,transparent);backdrop-filter:blur(12px);box-shadow:var(--shadow-float,0 1px 2px rgb(42 22 112 / .06),0 12px 32px -8px rgb(42 22 112 / .22))}.ds-tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:64px;color:var(--muted,#5d566b);font-size:12px;line-height:16px;font-weight:500;text-decoration:none;cursor:pointer;transition:color 150ms}.ds-tabbar a span{display:grid;place-items:center;width:48px;height:28px;border-radius:9999px;transition:background-color 150ms}.ds-tabbar a[aria-current=page]{color:var(--accent-text,#5126f0)}.ds-tabbar a[aria-current=page] span{background:var(--accent-soft,#ede6ff)}.ds-tabbar a:focus-visible{outline:2px solid var(--accent-text,#5126f0);outline-offset:-3px;border-radius:12px}"
+    },
+    {
+      "name": "Survey Progress",
+      "kind": "custom",
+      "refersTo": "progress-segment",
+      "description": "Survey step segments in sun-arc: progress, so orange is allowed.",
+      "html": "<div class=\"ds-steps\" role=\"progressbar\" aria-valuenow=\"2\" aria-valuemin=\"1\" aria-valuemax=\"5\"><p>Question 2 of 5</p><div><span class=\"on\"></span><span class=\"on\"></span><span></span><span></span><span></span></div></div>",
+      "css": ".ds-steps{font-family:'Figtree Variable',ui-sans-serif,system-ui,sans-serif;max-width:420px}.ds-steps p{margin:0 0 8px;font-size:14px;line-height:20px;color:var(--muted,#5d566b);font-variant-numeric:tabular-nums}.ds-steps div{display:flex;gap:6px}.ds-steps span{flex:1;height:6px;border-radius:9999px;background:var(--surface-2,#f4eff9);transition:background-color 200ms}.ds-steps span.on{background:var(--sun-arc,#d95c12)}"
     }
   ],
   "narrative": {
     "northStar": "The Day Is a Sunrise",
-    "overview": "Stride opens on a dawn band: a deep violet sky at the top of Today where the ring's sun rises over a horizon as the day's three steps are done. Everything else is morning: a warm-white page, white panels, a light rail. Electric violet does the work (actions, selection, the checked state); sunrise orange is reserved for progress, streak and the sun itself, so warmth always means \"you showed up.\" The band is the app's one big colour moment; every other surface stays calm so it keeps its weight.\n\nThe density is calm and phone-first: one column at 480px, large rows (76px goal rows, 52px buttons, 56px fields), generous 20px panel padding, and headings in Bricolage Grotesque that carry personality without shouting. Repeated things sit in flat, divided lists inside a single rounded panel instead of stacks of separate cards. Depth comes from tonal steps and 1px rings, not shadows.\n\nNight mode is not an inversion but the same sky later: a near-black violet page (#100c1c family), the same roles brightened, a deeper band, and the sun's soft tint shifting to a dusk rose rather than brown. The journal drops into its own quieter tone (the quiet ground, Figtree at reading size, no display face) so private writing feels set apart from the doing.",
+    "overview": "Stride opens on a dawn band: a deep violet sky at the top of Today where the ring's sun rises over a horizon as the day's three steps are done. Everything else is morning: a warm-white page, white cards, a light rail. Electric violet does the work (actions, selection, the checked state, notices); sunrise orange is reserved for progress, streak, rest day and the sun itself, so warmth always means \"you showed up.\" The band is the app's one big colour moment; every other surface stays calm so it keeps its weight. Before Today exists, the Welcome screen borrows the same band to introduce the sunrise.\n\nThe density is calm and phone-first: one column at 480px, large rows (76px goal rows, 56px list rows, 52px buttons, 56px fields), generous 20px card padding, and headings in Bricolage Grotesque that carry personality without shouting. All type sits on one roughly 1.2 scale (12 / 14 / 16 / 19 / 23 / 28 / 34 / 44 / 56) with paired line heights; nothing is set off-scale. Repeated things sit in flat, divided lists inside a single rounded card instead of stacks of separate cards. Depth comes from tonal steps and 1px rings; a single violet-tinted float shadow is kept for the few things that genuinely hover over the page.\n\nNight mode is not an inversion but the same sky later: a near-black violet page (#100c1c family), the same roles brightened, a deeper band, and the sun's soft tint shifting to a dusk rose rather than brown. The ring's own sky follows the clock too (dawn, day, dusk, night with stars). The journal drops into its own quieter tone (the quiet ground, Figtree at reading size, no display face) so private writing feels set apart from the doing.",
     "keyCharacteristics": [
       "Bold dawn palette: warm-white page, electric violet actions, sunrise orange for progress only, one deep violet dawn band.",
-      "The dawn band and its sunrise ring are the single memorable element; the ring's climb is the single load sequence.",
-      "Bricolage Grotesque for headings and numerals; Figtree for UI and journal text.",
-      "Flat divided lists in one 22px panel for repeated rows; pills for small controls; 32px corners for the band.",
-      "Flat by default: 1px rings and tonal surfaces, shadows only on floating elements.",
-      "One authored interaction moment: ticking a step (check draws, sun climbs)."
+      "The dawn band and its sunrise ring are the single memorable element; the sun's climb is the single load entrance, once per session.",
+      "Bricolage Grotesque for headings and numerals; Figtree for UI and journal text; one 1.2 type scale.",
+      "Radii by job: 12px controls, 20px cards and lists, 32px hero band and sheets, pills for chips and toggles.",
+      "Flat by default: 1px rings and tonal surfaces; the float shadow only on toast, sheets and the floating tab bar.",
+      "One authored interaction moment: completing a step (check draws, row warms, sun climbs, count ticks).",
+      "One icon set: Lucide at stroke 1.75; one illustration language: horizon, sun, soft hills."
     ],
     "rules": [
       {
         "name": "The One Sun Rule",
-        "body": "The orange family (sun, sun-arc, sun-soft, band-sun-text) appears only for progress, streak, rest day and the sun itself. A button, link or selected state is never orange.",
+        "body": "The orange family (sun, sun-arc, sun-soft, band-sun-text) appears only for progress, streak, rest day and the sun itself. A button, link, notice or selected state is never orange: notices use violet-soft or surface-2, and destructive warnings use danger.",
         "section": "colors"
       },
       {
@@ -858,43 +1167,53 @@
       },
       {
         "name": "The One Band Rule",
-        "body": "The deep violet band appears once, at the top of Today. The rail, panels and every other screen stay on the light page, so the band remains the one colour moment.",
+        "body": "The deep violet band appears on Today, and on Welcome before Today exists. The rail, cards, sheets and every other screen stay on the light page, so the band remains the one colour moment.",
         "section": "colors"
       },
       {
+        "name": "The One Scale Rule",
+        "body": "Every size comes from the 1.2 scale (12, 14, 16, 19, 23, 28, 34, 44, 56) with its paired line height. Arbitrary pixel sizes are not used; the ring's count is the only size computed from its container.",
+        "section": "typography"
+      },
+      {
         "name": "The Two Faces Rule",
-        "body": "Headings and numerals are Bricolage; everything else is Figtree. Numbers that change (streak, counts, percentages) always get tabular figures.",
+        "body": "Headings and numerals are Bricolage; everything else is Figtree. Numbers that change (streak, counts, percentages, tester IDs) always get tabular figures.",
         "section": "typography"
       },
       {
         "name": "The Quiet Page Rule",
-        "body": "Journal surfaces never use the display face; private writing is set in Figtree on the quiet ground.",
+        "body": "Journal surfaces never use the display face; private writing, and the titles above it, are set in Figtree on the quiet ground.",
         "section": "typography"
       },
       {
-        "name": "The Flat Panel Rule",
-        "body": "Panels, lists, cards and the dawn band carry a ring or nothing, never a shadow. A shadow means \"this floats over the page.\"",
+        "name": "The Flat Card Rule",
+        "body": "Cards, lists, notices and the dawn band carry a ring or nothing, never a shadow. A shadow means \"this floats over the page\": toast, sheet, the floating tab bar.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do use violet for every action and selection, and the orange family only for progress, streak, rest day and the sun.",
-      "Do draw progress strokes and bars on the page in sun-arc (3.3:1 or better on its track); keep sun for the disc fill and the band's arc.",
-      "Do put repeated rows in one 22px panel with line dividers.",
-      "Do set headings and numerals in Bricolage Grotesque with tabular figures for changing numbers, and everything else in Figtree.",
-      "Do keep tap targets large: 52px buttons, 56px fields, 76px goal rows, 48px nav items.",
-      "Do keep the sunrise as the only load sequence; every other motion answers a tap.",
-      "Do give every color role a dark value and swap it through the CSS custom property, not with per-component overrides.",
-      "Do color the ring by setting its scoped variables on a container (as the dawn band does), not by editing the ring."
+      "**Do** use violet for every action, selection and notice, and the orange family only for progress, streak, rest day and the sun.",
+      "**Do** draw progress strokes and bars on the page in sun-arc (3.3:1 or better on its track); keep sun for the disc fill and the band's arc.",
+      "**Do** put repeated rows in one 20px card with line dividers.",
+      "**Do** take every type size from the 1.2 scale with its line height; set headings and numerals in Bricolage Grotesque with tabular figures for changing numbers, and everything else in Figtree.",
+      "**Do** use the radius by job: 12px controls, 20px cards, 32px band and sheets, pills for chips and toggles.",
+      "**Do** keep tap targets large: 52px buttons, 56px fields, 56px list rows, 76px goal rows, 48px nav items, 44px segments.",
+      "**Do** keep the sunrise as the only load entrance, once per session; every other motion answers a tap.",
+      "**Do** keep the movement out under reduced motion but keep the fades and colour changes.",
+      "**Do** give every color role a dark value and swap it through the CSS custom property, not with per-component overrides.",
+      "**Do** color the ring by setting its scoped variables on a container (as the dawn band does), not by editing the ring.",
+      "**Do** use Lucide icons at stroke 1.75 through the shared icon module.",
+      "**Do** label chart values in text and validate any new chart palette; keep dashboard chart colours scoped to the results page."
     ],
     "donts": [
-      "Don't build stat-card dashboards of tiles, extra rings and grey cards; the dawn band's sunrise ring is the one memorable element.",
-      "Don't use orange for buttons, links, focus or selection.",
-      "Don't put shadows on panels, lists or the band; shadows are for floating elements only.",
-      "Don't use the dawn-band color for the rail, panels or other screens' headers; it appears once, on Today.",
-      "Don't use the display face on journal screens.",
-      "Don't let dark-mode warm tints go brown; sun-soft is a dusk rose.",
-      "Don't add ambient or decorative animation beyond the sunrise and the goal check."
+      "**Don't** build stat-card dashboards of tiles, extra rings and grey cards in the app; the dawn band's sunrise ring is the one memorable element.",
+      "**Don't** use orange for buttons, links, focus, selection or notices.",
+      "**Don't** put shadows on cards, lists, notices or the band; the float shadow is for the toast, sheets and the floating tab bar only.",
+      "**Don't** use the dawn-band color for the rail, cards, sheets or other screens' headers; it appears on Today, and on Welcome before Today exists.",
+      "**Don't** use danger for anything but destructive actions and their warnings.",
+      "**Don't** use the display face on journal screens.",
+      "**Don't** let dark-mode warm tints go brown; sun-soft is a dusk rose.",
+      "**Don't** add ambient or decorative animation beyond the sunrise and the goal check; tab changes are a 160ms crossfade, nothing more."
     ]
   }
 }

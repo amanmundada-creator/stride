@@ -8,6 +8,7 @@ import { JournalEditor } from '../../journal/JournalEditor'
 import { MoodPicker } from '../mood/MoodPicker'
 import { Button } from '../../ui/Button'
 import { TopBar } from '../../ui/TopBar'
+import { recordCoachQuestion } from '../testmode/testStats'
 import { cx } from '../../ui/cx'
 import { QuietBackdrop } from '../../ui/QuietBackdrop'
 import { CATEGORIES } from '../goals/categories'
@@ -25,7 +26,7 @@ function GoalSlot({ index, draft, goals, onChange }: { index: number; draft: Dra
   const linked = goals.find((g) => g.id === draft.yearlyGoalId)
   const inputId = `slot-${index}`
   return (
-    <div className="rounded-[22px] bg-surface p-4 ring-1 ring-line">
+    <div className="rounded-card bg-surface p-4 ring-1 ring-line">
       <label htmlFor={inputId} className="text-sm font-medium text-muted">Step {index + 1}</label>
       <input
         id={inputId}
@@ -63,7 +64,7 @@ function CoachIdeas({ ideas, goals, canUse, onUse }: { ideas: DailySuggestion[];
   return (
     <section aria-labelledby="ideas-h">
       <h2 id="ideas-h" className="mb-2 font-display text-lg font-semibold">Ideas for tomorrow</h2>
-      <ul data-list className="divide-y divide-line overflow-hidden rounded-[22px] bg-surface ring-1 ring-line">
+      <ul data-list className="divide-y divide-line overflow-hidden rounded-card bg-surface ring-1 ring-line">
         {ideas.map((s) => (
           <li key={s.title} className="py-3 pr-3 pl-5">
             <div className="flex items-center gap-3">
@@ -74,7 +75,7 @@ function CoachIdeas({ ideas, goals, canUse, onUse }: { ideas: DailySuggestion[];
               <button type="button" disabled={!canUse} onClick={() => onUse(s)} aria-label={`Use: ${s.title}`}
                 className="h-11 shrink-0 rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink disabled:opacity-40">Use</button>
             </div>
-            <button type="button" onClick={() => setWhy(why === s.title ? null : s.title)} aria-expanded={why === s.title}
+            <button type="button" onClick={() => { if (why !== s.title) void recordCoachQuestion(); setWhy(why === s.title ? null : s.title) }} aria-expanded={why === s.title}
               className="mt-1 min-h-9 text-left text-xs font-medium text-accent-text">Why am I seeing this?</button>
             {why === s.title && <p className="fade-in pb-1 text-sm text-muted">{s.why}</p>}
           </li>
@@ -153,10 +154,10 @@ export function PlanFlow() {
             ideas={ideas.filter((s) => !drafts.some((d) => d.title.trim() === s.title))}
             goals={goals}
             canUse={drafts.some((d) => !d.title.trim())}
-            onUse={(s) => setDrafts((ds) => {
+            onUse={(s) => { void recordCoachQuestion(); setDrafts((ds) => {
               const i = ds!.findIndex((d) => !d.title.trim())
               return i < 0 ? ds : ds!.map((d, j) => (j === i ? { title: s.title, yearlyGoalId: s.yearlyGoalId, source: 'ai' } : d))
-            })}
+            }) }}
           />
           {drafts.map((d, i) => (
             <GoalSlot key={i} index={i} draft={d} goals={goals} onChange={(nd) => setDrafts((ds) => ds!.map((x, j) => (j === i ? nd : x)))} />

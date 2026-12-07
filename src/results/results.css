@@ -1,0 +1,34 @@
+/* Dashboard-only chart colours. Validated with the dataviz skill's validator
+   (ordinal ramp, light on #ffffff and dark on #1a1530): very → somewhat → not
+   steps from strongest to lightest violet. Comparison uses emphasis: the
+   "very disappointed" group in the accent, everyone else in a neutral grey. */
+:root, [data-theme='light'] {
+  --seg-very: #3b1fb8;
+  --seg-somewhat: #7a5cf0;
+  --seg-not: #b3a2f7;
+  --seg-very-ink: #ffffff;
+  --seg-somewhat-ink: #ffffff;
+  --seg-not-ink: #1a1430;
+  --cmp-very: #6236ff;
+  --cmp-other: #b9b3c6;
+  --meter-track: #ede6ff;
+  --meter-fill: #6236ff;
+  --good: #1f7a4d;
+}
+[data-theme='dark'] {
+  --seg-very: #d6cbff;
+  --seg-somewhat: #9f86ff;
+  --seg-not: #6a4ae8;
+  --seg-very-ink: #100c1c;
+  --seg-somewhat-ink: #100c1c;
+  --seg-not-ink: #ffffff;
+  --cmp-very: #9f86ff;
+  --cmp-other: #5a5270;
+  --meter-track: #2a2152;
+  --meter-fill: #9f86ff;
+  --good: #5fd39a;
+}
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}

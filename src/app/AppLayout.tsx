@@ -5,6 +5,7 @@ import { keyStore } from '../journal/keyStore'
 import { useReminderClock } from '../features/reminders/ReminderBanners'
 import { IconGoals, IconJournal, IconToday, IconTogether, IconYou } from '../ui/icons'
 import { cx } from '../ui/cx'
+import { SunMark } from '../ui/SunMark'
 
 const tabs = [
   { to: '/', label: 'Today', Icon: IconToday, end: true },
@@ -33,16 +34,7 @@ export function RequireProfile() {
   return <Outlet />
 }
 
-/** The brand mark: a sun on the horizon, drawn small. */
-export function SunMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden>
-      <clipPath id="sunmark-clip"><rect width="32" height="20" /></clipPath>
-      <circle cx="16" cy="21" r="9" fill="var(--sun)" clipPath="url(#sunmark-clip)" />
-      <path d="M4 21h24" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-    </svg>
-  )
-}
+export { SunMark }
 
 /** Desktop only: a quiet rail, so the dawn band on Today stays the one colour moment. Phones get the bottom tab bar. */
 function Rail() {
@@ -60,7 +52,7 @@ function Rail() {
               end={end}
               className={({ isActive }) =>
                 cx(
-                  'flex h-12 items-center gap-3 rounded-2xl px-3 text-[15px] font-medium transition-colors duration-150',
+                  'flex h-12 items-center gap-3 rounded-control px-3 text-base font-medium transition-colors duration-150',
                   isActive ? 'bg-accent-soft text-accent-text' : 'text-muted hover:bg-surface-2 hover:text-ink',
                 )
               }
@@ -76,26 +68,32 @@ function Rail() {
   )
 }
 
+/** Switching tabs crossfades in 160ms (opacity only), keyed by the tab, not every sub-route. */
+function RouteFade({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation()
+  const tab = '/' + (pathname.split('/')[1] ?? '')
+  return <div key={tab} className="route-fade">{children}</div>
+}
+
 export function TabLayout() {
   return (
     <div className="min-h-dvh lg:pl-60">
       <Rail />
-      <main className="mx-auto max-w-[480px] px-5 pb-32 lg:max-w-[1120px] lg:px-10 lg:pb-16">
-        <Outlet />
+      <main className="mx-auto max-w-[480px] px-5 pb-32 md:max-w-[760px] md:px-8 lg:max-w-[1120px] lg:px-10 lg:pb-16">
+        <RouteFade><Outlet /></RouteFade>
       </main>
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-20 mx-auto max-w-[480px] border-t border-line bg-bg/92 backdrop-blur-md lg:hidden"
-        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+        className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg/92 backdrop-blur-md md:inset-x-auto md:bottom-4 md:left-1/2 md:w-[560px] md:-translate-x-1/2 md:rounded-full md:border md:pb-0 md:shadow-[var(--shadow-float)] lg:hidden pb-[env(safe-area-inset-bottom)]"
       >
-        <ul className="grid grid-cols-5">
+        <ul className="mx-auto grid max-w-[480px] grid-cols-5 md:max-w-none md:px-2">
           {tabs.map(({ to, label, Icon, end }) => (
             <li key={to}>
               <NavLink
                 to={to}
                 end={end}
                 className={({ isActive }) =>
-                  cx('group flex h-16 flex-col items-center justify-center gap-1 text-[11.5px] font-medium transition-colors', isActive ? 'text-accent-text' : 'text-muted')
+                  cx('group flex h-16 flex-col items-center justify-center gap-1 text-xs font-medium transition-colors duration-150', isActive ? 'text-accent-text' : 'text-muted')
                 }
               >
                 {({ isActive }) => (
@@ -119,7 +117,7 @@ export function FlowLayout() {
   return (
     <div className="min-h-dvh lg:pl-60">
       <Rail />
-      <div className="mx-auto max-w-[480px] px-5 pb-10 lg:max-w-[720px] lg:px-10">
+      <div className="mx-auto max-w-[480px] px-5 pb-10 md:max-w-[640px] md:px-8 lg:max-w-[720px] lg:px-10">
         <Outlet />
       </div>
     </div>

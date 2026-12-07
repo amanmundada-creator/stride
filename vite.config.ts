@@ -20,6 +20,8 @@ export default defineConfig({
       injectManifest: {
         // Precache the app shell, icons and the Latin font files so it works fully offline.
         globPatterns: ['**/*.{js,css,html,ico,png,svg}', '**/*-latin-wght-normal-*.woff2'],
+        // The dashboard isn't part of the installed app.
+        globIgnores: ['results.html', '**/results-*.js', '**/results-*.css'],
       },
       includeAssets: ['favicon.svg', 'apple-touch-icon-180x180.png'],
       manifest: {
@@ -41,6 +43,8 @@ export default defineConfig({
       },
     }),
   ],
+  // Two pages: the app, and the researcher dashboard (results.html, outside the app's navigation).
+  build: { rollupOptions: { input: { main: 'index.html', results: 'results.html' } } },
   // The coach server (server/index.ts) runs on 8787; the dev server forwards /api to it.
   server: { port: 5190, proxy: { '/api': 'http://localhost:8787' } },
   test: {

@@ -25,7 +25,7 @@ export function RemindersSettings({ reminders }: { reminders: Reminder[] }) {
 
   return (
     <div>
-      <ul data-list className="divide-y divide-line overflow-hidden rounded-[22px] bg-surface ring-1 ring-line">
+      <ul data-list className="divide-y divide-line overflow-hidden rounded-card bg-surface ring-1 ring-line">
         {reminders.map((r) => (
           <li key={r.id} className="px-4 py-3">
             <div className="flex items-center gap-3">
@@ -33,13 +33,13 @@ export function RemindersSettings({ reminders }: { reminders: Reminder[] }) {
                 <>
                   <label htmlFor={`rl-${r.id}`} className="sr-only">Reminder name</label>
                   <input id={`rl-${r.id}`} value={r.label} maxLength={40} onChange={(e) => patch(r.id, { label: e.target.value })}
-                    className="h-11 min-w-0 flex-1 rounded-xl bg-transparent px-1 font-medium focus:bg-surface-2 focus:outline-none" />
+                    className="h-11 min-w-0 flex-1 rounded-control bg-transparent px-1 font-medium focus:bg-surface-2 focus:outline-none" />
                 </>
               ) : (
                 <span className="min-w-0 flex-1 font-medium">{r.label}</span>
               )}
               <input type="time" aria-label={`${r.label} time`} value={r.time} onChange={(e) => e.target.value && patch(r.id, { time: e.target.value })}
-                className="h-11 rounded-xl bg-surface-2 px-3 text-ink" />
+                className="h-11 rounded-control bg-surface-2 px-3 text-ink" />
               <Toggle checked={r.enabled} onChange={(v) => patch(r.id, { enabled: v })} label={`${r.label} on`} />
             </div>
             {r.kind === 'custom' && (

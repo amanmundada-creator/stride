@@ -11,7 +11,7 @@ export function Field({ label, hint, error, className, ...rest }: InputHTMLAttri
         aria-invalid={error ? true : undefined}
         aria-describedby={hint || error ? `${id}-d` : undefined}
         {...rest}
-        className="h-14 w-full rounded-2xl bg-surface px-4 text-ink ring-1 ring-line placeholder:text-muted/70 focus:ring-2 focus:ring-accent focus:outline-none"
+        className="h-14 w-full rounded-control bg-surface px-4 text-ink ring-1 ring-line placeholder:text-muted/70 focus:ring-2 focus:ring-accent focus:outline-none"
       />
       {(hint || error) && (
         <p id={`${id}-d`} className={cx('mt-2 text-sm', error ? 'text-danger' : 'text-muted')}>{error ?? hint}</p>

@@ -23,18 +23,18 @@ export function YourDay() {
     { to: '/routine/evening', label: 'Evening', sub: status?.evening ? 'Done' : 'Routine', done: status?.evening },
   ]
   return (
-    <section className="mt-8 lg:mt-4">
+    <section className="mt-8 md:mt-4">
       <h2 className="mb-4 font-display text-xl font-semibold">Your day</h2>
       {/* A day line, morning to evening: one track, four stops. */}
       <ol className="relative grid grid-cols-4">
         <span aria-hidden className="absolute top-[15px] right-[12.5%] left-[12.5%] h-0.5 rounded-full bg-line" />
         {tiles.map((t) => (
           <li key={t.to} className="relative">
-            <Link to={t.to} className="group flex min-h-[88px] flex-col items-center rounded-2xl px-1 pb-2 text-center">
+            <Link to={t.to} className="group flex min-h-[88px] flex-col items-center rounded-control px-1 pb-2 text-center">
               <span className={cx('relative grid size-8 place-items-center rounded-full ring-2 transition-colors duration-150', t.done ? 'bg-accent text-accent-ink ring-accent' : 'bg-bg text-muted ring-line group-hover:ring-accent')}>
                 {t.done ? <IconCheck width={16} height={16} /> : <span className="size-2 rounded-full bg-current" />}
               </span>
-              <span className="mt-2 text-[15px] leading-tight font-medium">{t.label}</span>
+              <span className="mt-2 text-base leading-tight font-medium">{t.label}</span>
               <span className="mt-0.5 max-w-full truncate text-xs text-muted">{t.sub}</span>
             </Link>
           </li>

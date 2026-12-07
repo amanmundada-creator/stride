@@ -20,7 +20,7 @@ export function Choice<T extends string>({ label, options, value, onChange, colu
             <label
               key={o.value}
               className={cx(
-                'flex min-h-14 cursor-pointer flex-col justify-center rounded-2xl px-4 py-3 ring-1 transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent-text',
+                'flex min-h-14 cursor-pointer flex-col justify-center rounded-control px-4 py-3 ring-1 transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent-text',
                 on ? 'bg-accent-soft ring-accent' : 'bg-surface ring-line hoverable',
               )}
             >
