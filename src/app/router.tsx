@@ -4,6 +4,7 @@ import { SurveyScreen } from '../features/testmode/SurveyScreen'
 import { ShareScreen } from '../features/testmode/ShareScreen'
 import { DevClock } from './DevClock'
 import { CoachChat } from '../features/coach/CoachChat'
+import { ErrorScreen } from './ErrorScreen'
 import { RewardsScreen } from '../features/rewards/RewardsScreen'
 import { FlowLayout, RequireProfile, TabLayout } from './AppLayout'
 import { Onboarding } from '../features/onboarding/Onboarding'
@@ -23,6 +24,7 @@ import { ResourcesLibrary } from '../features/resources/ResourcesScreen'
 
 export const router = createBrowserRouter([{
   element: <TestModeGate><Outlet />{DevClock && <DevClock />}</TestModeGate>,
+  errorElement: <ErrorScreen />,
   children: [
   { path: '/welcome', element: <Onboarding /> },
   {

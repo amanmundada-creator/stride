@@ -25,7 +25,7 @@ export function useReminderClock() {
 
 export function ReminderBanners() {
   const profile = useProfile()
-  const fires = useLiveQuery(() => db.reminderFires.where('date').equals(todayKey()).filter((f) => !f.dismissed).toArray(), [])
+  const fires = useLiveQuery(() => db.reminderFires.where('date').equals(todayKey()).toArray().then((l) => l.filter((f) => !f.dismissed)), [])
   if (!profile || !fires?.length) return null
   return (
     <div className="space-y-2">

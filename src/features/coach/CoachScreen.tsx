@@ -95,7 +95,7 @@ export function CoachTeaser() {
 function CoachTeaserInner() {
   const today = todayKey()
   useEffect(() => { void refreshWeekly(today) }, [today])
-  const pending = useLiveQuery(() => db.suggestions.where('weekKey').equals(weekKey(today)).filter((s) => s.status === 'pending').count(), [today])
+  const pending = useLiveQuery(() => db.suggestions.where('weekKey').equals(weekKey(today)).toArray().then((l) => l.filter((s) => s.status === 'pending').length), [today])
   if (!pending) return null
   return (
     <Link to="/weekly#adjustments" onClick={() => void recordCoachQuestion()} className="fade-in mt-8 flex items-center justify-between gap-4 rounded-card bg-surface p-5 md:mt-0 ring-1 ring-line hoverable">

@@ -8,7 +8,7 @@ import { IllustrationPlan } from '../../ui/Illustrations'
 import { now } from '../../shared/clock'
 import { useBreakpoint } from '../../ui/useBreakpoint'
 import { useToast } from '../../ui/Toast'
-import { IconArrow, IconFlame, IconMoon } from '../../ui/icons'
+import { IconArrow, IconFlame, IconMoon, IconPlus } from '../../ui/icons'
 import { cx } from '../../ui/cx'
 import { toggleDailyGoal } from '../daily/dailyRepo'
 import { formatPercent, progressFor } from '../goals/goalsRepo'
@@ -131,7 +131,9 @@ export function Today() {
 
         <div className="mb-3 flex items-center justify-between gap-4">
           <h2 className="font-display text-xl font-semibold">Today&rsquo;s three</h2>
-          {todays.length > 0 && <Link to="/plan?for=today" className="-mr-3 inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-accent-text hoverable">Change</Link>}
+          {todays.length > 0 && (
+            <Link to="/plan?for=today" className="inline-flex min-h-11 items-center rounded-full bg-accent-soft px-4 text-sm font-semibold text-accent-text hoverable">Change steps</Link>
+          )}
         </div>
         {todays.length ? (
           <>
@@ -141,14 +143,16 @@ export function Today() {
             {doneCount === 3 && <p className="fade-in mt-3 text-muted">All three done. That&rsquo;s a good day.</p>}
           </>
         ) : (
-          <Link to="/plan?for=today" className="flex items-center gap-4 rounded-card bg-surface p-4 pr-5 ring-1 ring-line hoverable">
+          <div className="flex flex-col gap-4 rounded-card bg-surface p-5 ring-1 ring-line sm:flex-row sm:items-center">
             <IllustrationPlan className="h-20 w-28 shrink-0" />
             <span className="min-w-0 flex-1">
               <span className="block font-medium">Nothing set for today yet</span>
-              <span className="text-sm text-muted">Pick three small steps now. It takes a minute.</span>
+              <span className="text-sm text-muted">Pick three small steps. Link them to a yearly goal, or keep them just for today.</span>
             </span>
-            <IconArrow className="shrink-0 text-accent-text" />
-          </Link>
+            <Link to="/plan?for=today" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-control bg-accent px-5 font-semibold text-accent-ink press">
+              <IconPlus width={18} height={18} /> Add today&rsquo;s steps
+            </Link>
+          </div>
         )}
 
         {bp === 'base' && <div className="mt-6"><Day7Card /></div>}

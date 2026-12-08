@@ -12,15 +12,18 @@ export function ProgressCard() {
   const streak = useStreak()
   const steps = useAllDailyGoals()
   const counts = useLiveQuery(async () => {
-    const [journal, focus, runs, habitLogs, reviews] = await Promise.all([
-      db.journalEntries.orderBy('date').uniqueKeys(),
+    // Plain reads, then de-duplicate here: Safari can fail on key cursors ("Unable to open cursor").
+    const [journalRows, focus, runs, habitRows, reviews] = await Promise.all([
+      db.journalEntries.toArray(),
       db.focusSessions.count(),
       db.routineRuns.toArray(),
-      db.habitLogs.orderBy('date').uniqueKeys(),
+      db.habitLogs.toArray(),
       db.weeklyReviews.count(),
     ])
+    const journal = new Set(journalRows.map((r) => r.date))
+    const habitLogs = new Set(habitRows.map((r) => r.date))
     const done = runs.filter((r) => r.completedAt)
-    return { journalDays: journal.length, focusSessions: focus, routinesDone: done.length, morningRoutines: done.filter((r) => r.kind === 'morning').length, habitDays: habitLogs.length, weeklyReviews: reviews }
+    return { journalDays: journal.size, focusSessions: focus, routinesDone: done.length, morningRoutines: done.filter((r) => r.kind === 'morning').length, habitDays: habitLogs.size, weeklyReviews: reviews }
   }, [])
   const data = useMemo(() => {
     if (!streak || !counts || !steps) return null

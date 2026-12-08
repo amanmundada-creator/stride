@@ -21,7 +21,7 @@ function QuietShell({ children }: { children: React.ReactNode }) {
 
 export function JournalHome() {
   const unlocked = useUnlocked()
-  const records = useLiveQuery(() => db.journalEntries.orderBy('date').reverse().toArray(), [])
+  const records = useLiveQuery(() => db.journalEntries.orderBy('date').toArray().then((r) => r.reverse()), [])
   const [entries, setEntries] = useState<JournalEntry[]>([])
   const [query, setQuery] = useState('')
   const results = useMemo(() => searchEntries(entries, query), [entries, query])

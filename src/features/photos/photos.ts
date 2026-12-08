@@ -34,7 +34,7 @@ export function photoStreak(photos: Pick<StepPhoto, 'date' | 'check'>[], today: 
 export const usePhotoMeta = () => useLiveQuery(() => db.stepPhotos.toArray(), [])
 /** Photos count only while their step is still ticked. */
 export async function currentPhotoStreak() {
-  const [photos, done] = await Promise.all([db.stepPhotos.toArray(), db.dailyGoals.filter((g) => !!g.completedAt).primaryKeys()])
+  const [photos, done] = await Promise.all([db.stepPhotos.toArray(), db.dailyGoals.toArray().then((all) => all.filter((g) => !!g.completedAt).map((g) => g.id))])
   const doneIds = new Set(done)
   return photoStreak(photos.filter((p) => doneIds.has(p.stepId)), todayKey())
 }

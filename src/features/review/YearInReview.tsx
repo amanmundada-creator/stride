@@ -32,7 +32,7 @@ function YearInReviewBody() {
   const goals = useGoals()
   const moods = useLiveQuery(() => db.moods.toArray(), [])
   // Only dates are read from the journal table; entries stay encrypted.
-  const journalDates = useLiveQuery(() => db.journalEntries.orderBy('date').keys() as Promise<string[]>, [])
+  const journalDates = useLiveQuery(() => db.journalEntries.orderBy('date').toArray().then((r) => r.map((e) => e.date)), [])
   const today = todayKey()
   const r = useMemo(
     () => (daily && goals && moods && journalDates ? computeReview({ dailyGoals: daily, moods, goals, journalDates, today }) : null),
