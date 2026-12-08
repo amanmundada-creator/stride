@@ -22,7 +22,7 @@ describe('validateSummary', () => {
   })
   it.each([
     ['no goals', { ...base(), goals: [] }],
-    ['bad purpose', { ...base(), purpose: 'chat' }],
+    ['bad purpose', { ...base(), purpose: 'gossip' }],
     ['done > planned', { ...base(), last14: { ...base().last14, done: 99 } }],
     ['bad category', { ...base(), goals: [{ ...base().goals[0], category: 'weightloss' }] }],
     ['six weekdays', { ...base(), last14: { ...base().last14, byWeekday: week(1, 1).slice(1) } }],

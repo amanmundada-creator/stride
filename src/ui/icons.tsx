@@ -2,7 +2,7 @@
 // so every screen keeps working; new screens can import from here too.
 import type { SVGProps } from 'react'
 import {
-  ArrowRight, Bell, BookLock, Check, ChevronLeft, ChevronRight, CircleUser, ClipboardCheck, Copy, Download,
+  ArrowRight, Bell, BookLock, Camera, Check, CircleAlert, ChevronLeft, ChevronRight, CircleUser, ClipboardCheck, Copy, Download,
   Flame, FlaskConical, Lock, Minus, Moon, Plus, Share, ShieldCheck, Snowflake, Sun, Target, Upload, Users, X,
   type LucideIcon,
 } from 'lucide-react'
@@ -39,3 +39,5 @@ export const IconShield = make(ShieldCheck)
 export const IconFlask = make(FlaskConical)
 export const IconSurvey = make(ClipboardCheck)
 export const IconShare = make(Share)
+export const IconCamera = make(Camera)
+export const IconAlert = make(CircleAlert)

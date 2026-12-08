@@ -28,7 +28,7 @@ Without a key, everything works. The coach note is then written by the built-in 
 | `npm run dev:web` / `npm run dev:server` | Either half on its own |
 | `npm run build` | Production build, including the service worker |
 | `npm start` | Production server: serves `dist/` and `/api/coach` from one process |
-| `npm test` | Unit and integration tests (Vitest, 213 tests) |
+| `npm test` | Unit and integration tests (Vitest, 226 tests) |
 | `npm run test:e2e` | End-to-end tests (Playwright, mobile and desktop): onboarding → journal → plan, and test mode from consent to share |
 | `npm run typecheck` | App, AI boundary, server and service worker type checks |
 | `npm run lint` | ESLint, including the AI import boundary |
@@ -46,6 +46,46 @@ First-time end-to-end setup: `npx playwright install chromium`.
 | `BASE_PATH` | `/` | Build-time base path, for example `/stride/` for GitHub Pages. |
 
 Never commit `.env`; it is gitignored.
+
+---
+
+## Daily steps, the coach chat, photo proof and rewards
+
+### Daily steps you can change
+
+- Today's three can be changed any time from **Today → Change**.
+- A step doesn't have to belong to a yearly goal: pick **Just for today** when planning. In the data this is `yearlyGoalId: ""`. Per-goal progress, coach summaries and weekly stats only count linked steps; totals and streaks count every step.
+
+### Ask your coach (AI chat)
+
+Students pay once before they get the app, so there is no paywall inside it. The AI coach is on for everyone, and a switch in **You → Coach** turns it off; the built-in, rule-based coach then does everything on the device.
+
+- **Where:** "Ask your coach" on Today, or `/coach/chat`.
+- **What Claude sees:** the student's typed messages and the coach's earlier replies (last 12 turns, 600 characters per message), plus the same `CoachSummary` the coach notes use (goal titles and categories, 14-day step counts, streak). Never the journal, reflections or mood.
+- **Safety:**
+  - The chat has the same rules as the notes (no calorie or weight-loss targets, doctor or trainer for health, no shaming).
+  - Every reply passes `isSafeCoachText`.
+  - A self-harm or crisis message is answered with Tele-MANAS (14416), 112 and a link to Support. This happens on the device before anything is sent, and the server checks again without calling the model.
+- **Where it's kept:** the conversation lives only in this browser (`localStorage`, cleared by "Delete everything" or the chat's Clear button).
+- **Offline, or GitHub Pages:** the chat says the AI coach can't be reached. Nothing breaks.
+
+### Photo proof and the photo streak
+
+- **Taking a photo:** tap the camera on one of today's steps. The photo is taken **live in Stride with the camera** (`getUserMedia`). There is no gallery or file upload, so old or downloaded pictures can't be used. It's resized to 1024px, saved as a JPEG on the device, and the step is ticked. A retake replaces it.
+- **Optional AI check (both modes, as chosen):** with **You → Coach → Check my step photos with AI** on (off by default), the photo and that step's words go to `POST /api/photo-check`. Claude decides whether the photo plausibly shows the step (structured JSON output). A photo that doesn't match is ringed red, shows the reason, and doesn't count. If the check can't run (offline, no server, no key), the photo counts under the camera-only rule. The server stores nothing and never logs bodies.
+- **Photo streak:** consecutive days with at least one counting photo on a step that is still ticked. Today without a photo doesn't break it until the day ends. It shows as a chip in Today's dawn band.
+- **Rewards (You → Rewards, `/rewards`):** unlocked by the **longest** photo streak, so a missed day never takes one away. All on the device, no money involved.
+
+| Streak | Reward |
+|---|---|
+| 3 days | First flame badge |
+| 7 days | Monsoon sky for the sunrise ring |
+| 14 days | Two weeks of proof badge |
+| 30 days | Golden hour sky |
+| 60 days | Aurora sky |
+| 100 days | Midnight sun sky |
+
+Each reward sky keeps the ring's count at 4.5:1 contrast or better and the sun at 3:1. Photos are stored in two Dexie tables: `stepPhotos` (details) and `photoBlobs` (the image bytes, so lists stay light). They are included in the encrypted backup.
 
 ---
 
@@ -159,6 +199,16 @@ Mood never reaches the coach in any form. When a student seems to be struggling,
 - **Encrypted backup:** encrypts the whole database with the passphrase.
 - **Forgetting the passphrase means the journal can't be recovered**, and onboarding says so.
 
+### Server routes
+
+| Route | Sends to Claude | Limits |
+|---|---|---|
+| `POST /api/coach` | Coach summary (goal titles, step counts, streak) | 8 KB, allow-list, rate limit |
+| `POST /api/coach/chat` | Coach summary plus the student's chat messages | 24 KB, 12 turns, 600 chars per message, crisis short-circuit |
+| `POST /api/photo-check` | One JPEG plus that step's words (only when the student opted in) | 1 MB, JPEG only, base64 checked, structured output |
+
+All three share one rate limiter (8 requests a minute per caller), secure headers and `no-store`, and none of them logs request bodies. All use `claude-opus-5-5` with server-side refusal fallbacks (`fallbacks: "default"`).
+
 ### The coach
 
 - **Plans, weekly adjustments, daily ideas, week drafts and patterns** are rule-based and run on the device. Each suggestion carries a "Why am I seeing this?" line built from the student's own numbers, and nothing changes until the student approves it.
@@ -261,7 +311,9 @@ Requested but not installed: `webapp-testing` (instead: Playwright, installed as
 | Health sync | **Mocked:** simulated steps and sleep |
 | Accountability partner | **Mocked:** any `STR-XXXX` code pairs you with "Riya". The "What Riya sees" preview is your real share data. |
 | Helper rooms, verified helpers, report and block | **Mocked:** seeded messages and canned replies. The self-harm, profanity and contact-sharing checks are real. |
-| Payments | **None.** One commented placeholder only. |
+| Payments | **None in the app.** Students pay once before they get the app; there is no paywall or checkout inside it. |
+| AI coach chat and photo check | **Real code.** Need `ANTHROPIC_API_KEY` and the server; tested with a fake Claude client. On the build machine (no key) the chat showed its offline reply, and screenshots used canned replies. |
+| Camera-only photo proof, photo streak, rewards | **Real** (local). The live camera was tested with Chromium's fake camera, not a phone. |
 
 ## Before a real launch
 
@@ -270,4 +322,5 @@ Requested but not installed: `webapp-testing` (instead: Playwright, installed as
 - **Reminders:** reliable reminders while the app is closed need Web Push from a backend.
 - **Helper rooms:** need trained, vetted helpers, human moderation and a safeguarding policy.
 - **Professional review:** have the wellbeing copy, helplines (re-check Tele-MANAS and iCall details periodically) and health resources reviewed by professionals.
-- **GitHub Pages:** it has no server, so a Pages deployment always uses the rule-based coach.
+- **GitHub Pages:** it has no server, so a Pages deployment always uses the rule-based coach, the chat shows its offline reply, and photo checks are skipped (photos still count under the camera-only rule).
+- **Photos of students:** if the AI photo check is used, photos of minors (and anyone else in frame) go to your server and to Anthropic. Get parental consent that covers it, and keep the server's no-logging rule.

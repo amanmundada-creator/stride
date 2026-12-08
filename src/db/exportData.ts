@@ -2,7 +2,7 @@ import { db } from './schema'
 import { toBase64 } from '../journal/crypto'
 import { keyStore } from '../journal/keyStore'
 
-const BINARY_KEYS = new Set(['iv', 'salt', 'ciphertext'])
+const BINARY_KEYS = new Set(['iv', 'salt', 'ciphertext', 'image'])
 
 /** JSON with binary fields written as { base64 }. */
 export async function dumpTables(): Promise<Record<string, unknown[]>> {
@@ -24,7 +24,7 @@ export function fromBase64(b64: string): Uint8Array<ArrayBuffer> {
 export const binaryReviver = (k: string, v: unknown) => {
   if (v && typeof v === 'object' && 'base64' in v && Object.keys(v).length === 1 && BINARY_KEYS.has(k)) {
     const bytes = fromBase64((v as { base64: string }).base64)
-    return k === 'ciphertext' ? bytes.buffer : bytes
+    return k === 'ciphertext' || k === 'image' ? bytes.buffer : bytes
   }
   return v
 }

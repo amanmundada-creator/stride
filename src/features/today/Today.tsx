@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { useAllDailyGoals, useDailyGoals, useGoals, useProfile } from '../../db/hooks'
 import { addDays, formatLong, todayKey } from '../../shared/dates'
 import type { DailyGoal, YearlyGoal } from '../../shared/types'
-import { SunriseRing, skyFor } from '../../ui/SunriseRing'
+import { SunriseRing, skyFor, type Sky } from '../../ui/SunriseRing'
 import { IllustrationPlan } from '../../ui/Illustrations'
 import { now } from '../../shared/clock'
 import { useBreakpoint } from '../../ui/useBreakpoint'
@@ -21,6 +21,11 @@ import { CoachTeaser } from '../coach/CoachScreen'
 import { SundayCard } from '../weekly/WeeklyReview'
 import { YourDay } from './YourDay'
 import { Day7Card } from '../testmode/Day7Card'
+import { AskCoachCard } from '../coach/CoachChat'
+import { StepPhoto } from '../photos/StepPhoto'
+import { usePhotoStreak } from '../photos/photos'
+import { isSkyUnlocked } from '../rewards/rewards'
+import { IconCamera } from '../../ui/icons'
 
 function greeting(h: number) {
   if (h < 5) return 'Still up'
@@ -32,12 +37,12 @@ function greeting(h: number) {
 function GoalRow({ goal, yearly, onToggle }: { goal: DailyGoal; yearly?: YearlyGoal; onToggle: () => void }) {
   const done = !!goal.completedAt
   return (
-    <li>
+    <li className="goal-row flex items-center" data-done={done}>
       <button
         onClick={onToggle}
         data-done={done}
         aria-pressed={done}
-        className="goal-row flex min-h-[76px] w-full items-center gap-4 px-4 py-3 text-left hoverable"
+        className="goal-toggle flex min-h-[76px] min-w-0 flex-1 items-center gap-4 py-3 pr-2 pl-4 text-left hoverable"
       >
         <span className={cx('check-box grid size-9 shrink-0 place-items-center rounded-full border-2', done ? 'border-accent bg-accent' : 'border-line')}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -49,6 +54,7 @@ function GoalRow({ goal, yearly, onToggle }: { goal: DailyGoal; yearly?: YearlyG
           {yearly && <span className="block truncate text-sm text-muted">{yearly.title}</span>}
         </span>
       </button>
+      <StepPhoto step={goal} />
     </li>
   )
 }
@@ -66,7 +72,9 @@ export function Today() {
   const byId = useMemo(() => new Map(goals?.map((g) => [g.id, g])), [goals])
   const doneCount = todays?.filter((g) => g.completedAt).length ?? 0
   const hour = now().getHours()
-  const sky = skyFor(hour)
+  const photoStreak = usePhotoStreak()
+  // A reward sky the student picked, if it's still theirs; otherwise the time-of-day sky.
+  const sky = isSkyUnlocked(profile?.ringSky, photoStreak?.longest ?? 0) ? profile!.ringSky as Sky : skyFor(hour)
   const bp = useBreakpoint()
 
   const onToggle = async (g: DailyGoal) => {
@@ -90,9 +98,14 @@ export function Today() {
         <span className="tnum">{streak.current}</span> day{streak.current === 1 ? '' : 's'}
       </p>
       <p className="mt-1.5 max-w-[34ch] text-base leading-snug text-band-muted">{streakMessage(streak, today)}</p>
-      <p className={cx('mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium', streak.freezeAvailableThisWeek ? 'bg-white/12 text-band-sun-text' : 'bg-white/8 text-band-muted')}>
-        <IconMoon width={14} height={14} /> {streak.freezeAvailableThisWeek ? 'Rest day ready' : 'Rest day used'}
-      </p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <p className={cx('inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 text-sm font-medium', streak.freezeAvailableThisWeek ? 'bg-white/12 text-band-sun-text' : 'bg-white/8 text-band-muted')}>
+          <IconMoon width={14} height={14} /> {streak.freezeAvailableThisWeek ? 'Rest day ready' : 'Rest day used'}
+        </p>
+        <Link to="/rewards" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white/12 px-3.5 text-sm font-medium text-band-ink hover:bg-white/20">
+          <IconCamera width={14} height={14} /> {photoStreak?.current ? <><span aria-hidden>{photoStreak.current} day{photoStreak.current === 1 ? '' : 's'}</span><span className="sr-only">{photoStreak.current}-day photo streak</span></> : 'Photos'}
+        </Link>
+      </div>
     </>
   )
   const banners = <div className="space-y-3"><WellbeingCard /><ReminderBanners /></div>
@@ -116,7 +129,10 @@ export function Today() {
       <div className="min-w-0">
         <div className="mb-6 md:hidden">{banners}</div>
 
-        <h2 className="mb-3 font-display text-xl font-semibold">Today&rsquo;s three</h2>
+        <div className="mb-3 flex items-center justify-between gap-4">
+          <h2 className="font-display text-xl font-semibold">Today&rsquo;s three</h2>
+          {todays.length > 0 && <Link to="/plan?for=today" className="-mr-3 inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-accent-text hoverable">Change</Link>}
+        </div>
         {todays.length ? (
           <>
             <ul data-list className="divide-y divide-line overflow-hidden rounded-card bg-surface ring-1 ring-line">
@@ -142,6 +158,7 @@ export function Today() {
         <div className="hidden md:mb-4 md:block">{banners}</div>
         {bp !== 'base' && <Day7Card />}
         <CoachTeaser />
+        <AskCoachCard />
         <SundayCard />
         <YourDay />
 

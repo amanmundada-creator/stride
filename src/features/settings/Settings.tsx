@@ -14,6 +14,7 @@ import { BackupCard } from '../backup/BackupCard'
 import { ProgressCard } from '../badges/ProgressCard'
 import { IconArrow } from '../../ui/icons'
 import { TestModeSettings } from '../testmode/TestModeSettings'
+import { CoachSettings } from '../coach/CoachSettings'
 
 function Section({ title, children, id }: { title: string; children: React.ReactNode; id?: string }) {
   return (
@@ -43,6 +44,20 @@ export function Settings() {
       </Section>
 
       <ProgressCard />
+
+      <Section title="Photo streak">
+        <Link to="/rewards" className="flex items-center justify-between rounded-card bg-surface p-5 ring-1 ring-line hoverable">
+          <span>
+            <span className="block font-medium">Rewards</span>
+            <span className="text-sm text-muted">Your photo streak, what it unlocks, and your ring sky</span>
+          </span>
+          <IconArrow className="text-accent-text" />
+        </Link>
+      </Section>
+
+      <Section title="Coach">
+        <CoachSettings profile={profile} />
+      </Section>
 
       <Section title="Appearance">
         <SegmentedTabs<ThemePref> label="Theme" value={theme} onChange={setThemePref}
@@ -78,7 +93,7 @@ export function Settings() {
         <Card className="space-y-3 text-base leading-relaxed">
           <p><strong>Everything lives on this device.</strong> There&rsquo;s no account and no cloud copy of your data. Your goals, steps, habits and journal stay in this browser unless you export them.</p>
           <p><strong>Your journal is encrypted.</strong> Before an entry is saved, it&rsquo;s scrambled with a key made from your passphrase. Without the passphrase it&rsquo;s unreadable. We never store the passphrase, so if you forget it, entries can&rsquo;t be recovered.</p>
-          <p><strong>The AI coach never sees your journal or mood.</strong> For its written note, Stride sends only your goal titles, how many steps you planned and finished in the last two weeks, and your streak to Stride&rsquo;s server, which asks Claude (by Anthropic) to write it. Nothing is saved on the server. If the server isn&rsquo;t available, a built-in coach on your phone writes the note instead.</p>
+          <p><strong>The AI coach never sees your journal or mood.</strong> For its notes and the chat, Stride sends only your goal titles, how many steps you planned and finished in the last two weeks, your streak, and the messages you type to the coach to Stride&rsquo;s server, which asks Claude (by Anthropic) to answer. Nothing is saved on the server. If the server isn&rsquo;t available, a built-in coach on your phone writes the note instead.</p>
           <p><strong>No tracking.</strong> No analytics, no ads, no third-party scripts. If you join test mode, its counts stay on this device until you choose to copy or download your summary and send it yourself.</p>
           <p className="text-muted">Goals, steps and settings are stored unencrypted on this device so the app can show them without a passphrase.</p>
         </Card>

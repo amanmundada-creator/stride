@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import type { CoachPurpose } from '../../ai/coachNote'
 import { buildCoachSummary } from './buildCoachSummary'
 import { streamCoachNote, type NoteSource } from './coachClient'
+import { ruleBasedNote } from '../../ai/coachNote'
+import { db } from '../../db/schema'
 
 /** A short note from the coach, streamed from the Claude API through our server, with a rule-based fallback. */
 export function CoachNote({ purpose, title = 'A note from your coach' }: { purpose: CoachPurpose; title?: string }) {
@@ -14,6 +16,10 @@ export function CoachNote({ purpose, title = 'A note from your coach' }: { purpo
     void (async () => {
       const summary = await buildCoachSummary(purpose)
       if (!summary) return setState('empty')
+      // AI coach switched off in Settings: the built-in coach writes the note, nothing is sent.
+      if ((await db.profile.get('me'))?.aiCoach === false) {
+        setText(ruleBasedNote(summary)); setSource('rules'); return setState('done')
+      }
       const r = await streamCoachNote(summary, (partial) => { setState('streaming'); setText(partial) }, ctl.signal)
       if (ctl.signal.aborted) return
       setText(r.text)
@@ -43,7 +49,7 @@ export function CoachNote({ purpose, title = 'A note from your coach' }: { purpo
       {basedOn && <p className="mt-3 border-t border-line pt-3 text-sm text-muted">{basedOn}</p>}
       {source && (
         <p className="mt-2 text-xs text-muted">
-          {source === 'claude' ? 'Written by Claude from your goals, step counts and streak.' : 'Written by Stride’s built-in coach (the AI coach is offline).'} Never your journal or mood.
+          {source === 'claude' ? 'Written by Claude from your goals, step counts and streak.' : 'Written by Stride’s built-in coach.'} Never your journal or mood.
         </p>
       )}
     </section>

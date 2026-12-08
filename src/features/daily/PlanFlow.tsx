@@ -38,6 +38,16 @@ function GoalSlot({ index, draft, goals, onChange }: { index: number; draft: Dra
       />
       {draft.title.trim().length >= 3 && <GuardNotice compact result={checkGoalSafety(draft.title)} />}
       <div role="radiogroup" aria-label={`Which yearly goal does step ${index + 1} move forward?`} className="mt-2 flex flex-wrap gap-2">
+        {/* A step doesn't have to belong to a yearly goal: an empty link means "just for today". */}
+        <button
+          type="button"
+          role="radio"
+          aria-checked={!draft.yearlyGoalId}
+          onClick={() => onChange({ ...draft, yearlyGoalId: '' })}
+          className={cx('h-11 rounded-full px-4 text-sm font-medium ring-1 transition-colors', !draft.yearlyGoalId ? 'bg-accent text-accent-ink ring-accent' : 'bg-surface-2 text-ink ring-line')}
+        >
+          Just for today
+        </button>
         {goals.map((g) => {
           const on = g.id === draft.yearlyGoalId
           return (
@@ -47,7 +57,7 @@ function GoalSlot({ index, draft, goals, onChange }: { index: number; draft: Dra
               role="radio"
               aria-checked={on}
               onClick={() => onChange({ ...draft, yearlyGoalId: g.id })}
-              className={cx('h-10 max-w-full truncate rounded-full px-4 text-sm font-medium ring-1 transition-colors', on ? 'bg-accent text-accent-ink ring-accent' : 'bg-surface-2 text-ink ring-line')}
+              className={cx('h-11 max-w-full truncate rounded-full px-4 text-sm font-medium ring-1 transition-colors', on ? 'bg-accent text-accent-ink ring-accent' : 'bg-surface-2 text-ink ring-line')}
             >
               {g.title}
             </button>
@@ -58,12 +68,12 @@ function GoalSlot({ index, draft, goals, onChange }: { index: number; draft: Dra
   )
 }
 
-function CoachIdeas({ ideas, goals, canUse, onUse }: { ideas: DailySuggestion[]; goals: YearlyGoal[]; canUse: boolean; onUse: (s: DailySuggestion) => void }) {
+function CoachIdeas({ ideas, goals, canUse, onUse, forToday }: { ideas: DailySuggestion[]; goals: YearlyGoal[]; canUse: boolean; onUse: (s: DailySuggestion) => void; forToday?: boolean }) {
   const [why, setWhy] = useState<string | null>(null)
   if (!ideas.length) return null
   return (
     <section aria-labelledby="ideas-h">
-      <h2 id="ideas-h" className="mb-2 font-display text-lg font-semibold">Ideas for tomorrow</h2>
+      <h2 id="ideas-h" className="mb-2 font-display text-lg font-semibold">{forToday ? 'Ideas for today' : 'Ideas for tomorrow'}</h2>
       <ul data-list className="divide-y divide-line overflow-hidden rounded-card bg-surface ring-1 ring-line">
         {ideas.map((s) => (
           <li key={s.title} className="py-3 pr-3 pl-5">
@@ -113,7 +123,7 @@ export function PlanFlow() {
     })
   }, [goals, drafts, target])
 
-  const ready = drafts?.every((d) => d.title.trim() && d.yearlyGoalId && checkGoalSafety(d.title).level !== 'block')
+  const ready = drafts?.every((d) => d.title.trim() && checkGoalSafety(d.title).level !== 'block')
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -148,9 +158,10 @@ export function PlanFlow() {
             setStep('done')
           }}
         >
-          <p className="text-muted">{formatLong(target)}. Pick three small steps, each tied to a yearly goal. Small enough that you&rsquo;d do them on a tired day.</p>
-          <CoachNote purpose="plan_tomorrow" title="Your coach on tomorrow" />
+          <p className="text-muted">{formatLong(target)}. Pick three small steps, small enough that you&rsquo;d do them on a tired day. Link a step to a yearly goal if it moves one forward, or keep it just for today.</p>
+          <CoachNote purpose="plan_tomorrow" title={forToday ? 'Your coach on today' : 'Your coach on tomorrow'} />
           <CoachIdeas
+            forToday={forToday}
             ideas={ideas.filter((s) => !drafts.some((d) => d.title.trim() === s.title))}
             goals={goals}
             canUse={drafts.some((d) => !d.title.trim())}

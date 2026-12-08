@@ -39,6 +39,7 @@ export interface Milestone {
 export interface DailyGoal {
   id: string
   date: DateKey
+  /** The yearly goal this step moves forward, or "" for a step that stands on its own. */
   yearlyGoalId: string
   title: string
   order: number // 0, 1, 2

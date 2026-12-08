@@ -6,7 +6,8 @@
 // completion counts, and the streak. Never journal text, never mood.
 import { isSafeCoachText } from './guardrails'
 
-export type CoachPurpose = 'weekly_review' | 'plan_tomorrow'
+/** 'chat' is the coach chat: same summary, used as background for the student's questions. */
+export type CoachPurpose = 'weekly_review' | 'plan_tomorrow' | 'chat'
 
 export interface CoachSummary {
   purpose: CoachPurpose
@@ -40,7 +41,7 @@ const str = (v: unknown, max: number) => (typeof v === 'string' ? stripControl(v
 export function validateSummary(input: unknown): CoachSummary | null {
   if (!input || typeof input !== 'object') return null
   const o = input as Record<string, unknown>
-  const purpose = o.purpose === 'weekly_review' || o.purpose === 'plan_tomorrow' ? o.purpose : null
+  const purpose = o.purpose === 'weekly_review' || o.purpose === 'plan_tomorrow' || o.purpose === 'chat' ? o.purpose : null
   if (!purpose || !Array.isArray(o.goals) || o.goals.length < 1 || o.goals.length > 12) return null
   const goals: CoachSummary['goals'] = []
   for (const g of o.goals as unknown[]) {

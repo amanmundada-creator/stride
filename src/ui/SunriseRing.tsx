@@ -1,9 +1,12 @@
 import { useEffect, useId, useRef, useState } from 'react'
 
-export type Sky = 'dawn' | 'day' | 'dusk' | 'night'
+export type TimeSky = 'dawn' | 'day' | 'dusk' | 'night'
+/** Skies unlocked with photo streaks (see features/rewards). */
+export type RewardSky = 'monsoon' | 'golden' | 'aurora' | 'midnight-sun'
+export type Sky = TimeSky | RewardSky
 
 /** Which sky to paint for an hour of the day (local time). */
-export function skyFor(hour: number): Sky {
+export function skyFor(hour: number): TimeSky {
   if (hour >= 5 && hour < 10) return 'dawn'
   if (hour >= 10 && hour < 17) return 'day'
   if (hour >= 17 && hour < 20) return 'dusk'
@@ -17,6 +20,11 @@ const SKIES: Record<Sky, { top: string; bottom: string }> = {
   day: { top: '#5b45d9', bottom: '#d8664f' },
   dusk: { top: '#2a1670', bottom: '#f0603f' },
   night: { top: '#0f0930', bottom: '#33207f' },
+  // Reward skies. Each keeps the count under the ring at 4.5:1 or better and the sun at 3:1.
+  monsoon: { top: '#1f3a6b', bottom: '#3f7f8c' },
+  golden: { top: '#6b2440', bottom: '#b5602a' },
+  aurora: { top: '#0d2b3a', bottom: '#1f8a6e' },
+  'midnight-sun': { top: '#141a4a', bottom: '#b8475a' },
 }
 
 // Star positions (fractions of the sky disc), fixed so they never jump between renders.
@@ -118,7 +126,7 @@ export function SunriseRing({ done, total = 3, size = 168, label, decorative, sk
 
         {/* Sky, stars (night only), sun and horizon inside the ring. */}
         <circle cx={cx} cy={cx} r={inner} fill={`url(#sky-${id})`} />
-        {sky === 'night' && STARS.map(([fx, fy, o], i) => (
+        {(sky === 'night' || sky === 'aurora' || sky === 'midnight-sun') && STARS.map(([fx, fy, o], i) => (
           <circle key={i} cx={cx - inner + fx * inner * 2} cy={cx - inner + fy * inner * 2} r={Math.max(0.8, size * 0.007)} fill="#fff6ec" opacity={o} />
         ))}
         <g clipPath={`url(#above-${id})`}>

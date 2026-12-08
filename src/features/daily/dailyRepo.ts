@@ -3,12 +3,13 @@ import { newId } from '../../shared/id'
 import type { DailyGoal, DateKey } from '../../shared/types'
 import { recordPlan, recordStepToggle } from '../testmode/testStats'
 
+/** yearlyGoalId '' means the step stands on its own (not linked to a yearly goal). */
 export interface DraftGoal { title: string; yearlyGoalId: string; source?: 'user' | 'ai' }
 
 /** Exactly three goals per day. Replaces whatever was set for that day before. */
 export async function setDailyGoals(date: DateKey, drafts: DraftGoal[]) {
   if (drafts.length !== 3) throw new Error('A day has exactly 3 goals')
-  if (drafts.some((d) => !d.title.trim() || !d.yearlyGoalId)) throw new Error('Each goal needs a title and a yearly goal')
+  if (drafts.some((d) => !d.title.trim())) throw new Error('Each step needs a title')
   let saved: DailyGoal[] = []
   await db.transaction('rw', db.dailyGoals, async () => {
     const existing = await db.dailyGoals.where('date').equals(date).sortBy('order')

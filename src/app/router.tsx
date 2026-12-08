@@ -3,6 +3,8 @@ import { TestModeGate } from '../features/testmode/TestModeGate'
 import { SurveyScreen } from '../features/testmode/SurveyScreen'
 import { ShareScreen } from '../features/testmode/ShareScreen'
 import { DevClock } from './DevClock'
+import { CoachChat } from '../features/coach/CoachChat'
+import { RewardsScreen } from '../features/rewards/RewardsScreen'
 import { FlowLayout, RequireProfile, TabLayout } from './AppLayout'
 import { Onboarding } from '../features/onboarding/Onboarding'
 import { Today } from '../features/today/Today'
@@ -47,6 +49,8 @@ export const router = createBrowserRouter([{
           { path: 'support', element: <Support /> },
           { path: 'review', element: <YearInReview /> },
           { path: 'coach', element: <Navigate to="/weekly#adjustments" replace /> },
+          { path: 'coach/chat', element: <CoachChat /> },
+          { path: 'rewards', element: <RewardsScreen /> },
           { path: 'routine/:kind', element: <RoutineScreen /> },
           { path: 'habits', element: <HabitsScreen /> },
           { path: 'focus', element: <FocusScreen /> },

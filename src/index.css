@@ -202,7 +202,7 @@ button, [role='radio'], summary { -webkit-touch-callout: none; user-select: none
 [data-done='true'] .check-path { stroke-dashoffset: 0; }
 .goal-row { transition: background-color 300ms var(--ease-out); }
 .goal-row[data-done='true'] { background-color: color-mix(in oklab, var(--sun-soft) 55%, var(--surface)); }
-.goal-row:active .check-box { transform: scale(0.9); }
+.goal-toggle:active .check-box { transform: scale(0.9); }
 
 .ring-progress { transition: stroke-dashoffset 400ms var(--ease-out); }
 
@@ -269,7 +269,7 @@ dialog.sheet[open]::backdrop { background: rgb(16 12 28 / 0.45); }
   .sun-arc, [data-entrance='true'] .sun-arc { transition-duration: 1ms, 200ms; }
   dialog.sheet, dialog.sheet[open] { transform: none; }
   @starting-style { dialog.sheet[open] { transform: none; opacity: 0; } }
-  .goal-row:active .check-box { transform: none; }
+  .goal-toggle:active .check-box { transform: none; }
   .check-path { transition-duration: 1ms; transition-delay: 0ms; }
 }
 

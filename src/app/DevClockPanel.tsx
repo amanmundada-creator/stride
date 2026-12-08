@@ -10,7 +10,7 @@ export default function DevClockPanel() {
   const off = devDayOffset()
   const go = (n: number) => { setDevDayOffset(n); window.location.reload() }
   return (
-    <div className="fixed right-3 bottom-24 z-50 text-xs lg:bottom-4" data-dev-clock>
+    <div className="fixed top-3 right-3 z-50 text-xs" data-dev-clock>
       {open ? (
         <div className="w-56 space-y-2 rounded-control bg-[#111] p-3 text-white shadow-[var(--shadow-float)]">
           <p className="font-semibold">Dev clock (not in production)</p>

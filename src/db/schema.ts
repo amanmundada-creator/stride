@@ -32,6 +32,12 @@ export interface Profile {
   inviteCode?: string
   partner?: Partner
   blockedUsers?: string[]
+  /** AI coach (Claude) for coach notes and the chat. Missing means on. */
+  aiCoach?: boolean
+  /** Send step photos to the server for a Claude check. Missing means off: the student opts in. */
+  photoCheck?: boolean
+  /** A ring sky unlocked with photo streaks; missing means the time-of-day sky. */
+  ringSky?: string
 }
 
 export interface RoutineItem { id: string; label: string; minutes: number }
@@ -45,6 +51,18 @@ export interface FocusSession { id: string; date: DateKey; minutes: number; dail
 
 /** Sunday review. The reflection text is encrypted with the journal key, like journal entries. */
 export interface WeeklyReviewRecord { id: string; weekKey: string; createdAt: number; updatedAt: number; iv: Uint8Array<ArrayBuffer>; ciphertext: ArrayBuffer }
+
+/** Proof photo for a completed step. The image itself lives in photoBlobs so lists stay light. */
+export interface StepPhoto {
+  id: string
+  stepId: string
+  date: DateKey
+  takenAt: number
+  /** unchecked: camera-only rules (counts). matched / not_matched: the opt-in Claude check ran. */
+  check: 'unchecked' | 'checking' | 'matched' | 'not_matched'
+  reason?: string
+}
+export interface PhotoBlob { id: string; image: ArrayBuffer }
 
 export interface ChatPost { id: string; roomId: string; author: string; text: string; at: number; helper?: boolean; mine?: boolean }
 
@@ -79,6 +97,8 @@ export class StrideDB extends Dexie {
   chatPosts!: EntityTable<ChatPost, 'id'>
   /** Test mode only. Written exclusively by features/testmode/testStats.ts. */
   testStats!: EntityTable<TestStats, 'id'>
+  stepPhotos!: EntityTable<StepPhoto, 'id'>
+  photoBlobs!: EntityTable<PhotoBlob, 'id'>
 
   constructor(name = 'stride') {
     super(name)
@@ -101,6 +121,7 @@ export class StrideDB extends Dexie {
       chatPosts: 'id, roomId, at',
     })
     this.version(4).stores({ testStats: 'id' })
+    this.version(5).stores({ stepPhotos: 'id, stepId, date', photoBlobs: 'id' })
   }
 }
 
